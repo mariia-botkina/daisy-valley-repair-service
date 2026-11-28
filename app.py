@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from uuid import uuid4
+from accounts import initialise_accounts, account_from_cookie, create_session, logout, credentials, password_hash, verify_password
 
 DB = os.environ.get('DB_PATH', 'data/tickets.db')
 TOKENS = {'demo-token-a': 'A', 'demo-token-b': 'B'}
@@ -72,6 +73,7 @@ def initialise():
             for column, definition in columns.items():
                 if column not in existing:
                     db.execute(f'ALTER TABLE {table} ADD COLUMN {column} {definition}')
+        initialise_accounts(db)
         db.executemany('INSERT OR IGNORE INTO tenants (id,name,plan,allowance) VALUES (?,?,?,?)',
                        [('A', 'Pin’s Workshop', 'basic', 3), ('B', 'Kopatych’s Workshop', 'plus', 10)])
         db.execute("UPDATE tenants SET photo_limit=3, visit_history_limit=20 WHERE plan='plus'")
@@ -82,6 +84,7 @@ def initialise():
 def ticket_view(db, row, customer=False):
     ticket = dict(row)
     ticket.pop('tenant_id')
+    ticket.pop('account_id', None)
     args = (row['tenant_id'], row['id'])
     ticket['photos'] = [dict(r) for r in db.execute(
         'SELECT id,name,mime_type,length(content) AS bytes FROM photos WHERE tenant_id=? AND ticket_id=? ORDER BY rowid', args)]
@@ -101,12 +104,14 @@ def record_visit(db, tenant, limit):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def reply(self, status, payload):
+    def reply(self, status, payload, cookie=None):
         body = json.dumps(payload, ensure_ascii=False).encode()
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
+        if cookie:
+            self.send_header('Set-Cookie', cookie)
         self.end_headers()
         self.wfile.write(body)
 
@@ -125,6 +130,13 @@ class Handler(BaseHTTPRequestHandler):
     def handle_api(self):
         path = self.path.split('?', 1)[0].rstrip('/') or '/'
         method = self.command
+        if method in ('POST', 'PATCH'):
+            origin = self.headers.get('Origin')
+            host = self.headers.get('Host', '')
+            if origin and origin not in ('http://' + host, 'https://' + host):
+                return self.reply(403, {'error': 'cross_origin_request_rejected'})
+            if self.headers.get('Content-Type', '').split(';')[0].lower() != 'application/json':
+                return self.reply(415, {'error': 'json_content_type_required'})
         assets = {'/': ('index.html', 'text/html; charset=utf-8'),
                   '/staff': ('staff.html', 'text/html; charset=utf-8'),
                   '/ui.css': ('ui.css', 'text/css; charset=utf-8'),
@@ -150,7 +162,67 @@ class Handler(BaseHTTPRequestHandler):
                     directory.append({'slug': slug, 'name': plan['name'], 'photo_limit': plan['photo_limit'],
                                       'accepting_requests': used < plan['allowance']})
             return self.reply(200, {'workshops': directory})
+        if path.startswith('/account'):
+            with connect() as db:
+                account = account_from_cookie(db, self.headers.get('Cookie'))
+                if path in ('/account/register', '/account/login') and method == 'POST':
+                    data = self.body()
+                    if data is None:
+                        return
+                    registering = path.endswith('/register')
+                    data = credentials(data, registering)
+                    if data is None:
+                        return self.reply(400, {'error': 'valid_email_name_and_password_10_to_128_required'})
+                    if registering:
+                        salt = secrets.token_hex(16)
+                        hashed = password_hash(data['password'], salt)
+                        try:
+                            cursor = db.execute('INSERT INTO customer_accounts (name,email,password_salt,password_hash) VALUES (?,?,?,?)',
+                                                (data['name'].strip(), data['email'], salt, hashed))
+                        except sqlite3.IntegrityError:
+                            return self.reply(409, {'error': 'email_already_registered'})
+                        account = {'id': cursor.lastrowid, 'name': data['name'].strip(), 'email': data['email']}
+                    else:
+                        row = db.execute('SELECT * FROM customer_accounts WHERE email=?', (data['email'],)).fetchone()
+                        if not verify_password(row, data['password']):
+                            return self.reply(401, {'error': 'incorrect_email_or_password'})
+                        account = {k: row[k] for k in ('id', 'name', 'email')}
+                    cookie = create_session(db, account['id'])
+                    db.commit()
+                    return self.reply(201 if registering else 200, {'account': account}, cookie)
+                if path == '/account/logout' and method == 'POST':
+                    cookie = logout(db, self.headers.get('Cookie'))
+                    db.commit()
+                    return self.reply(200, {'message': 'signed_out'}, cookie)
+                if not account:
+                    return self.reply(401, {'error': 'sign_in_required'})
+                if path == '/account' and method == 'GET':
+                    return self.reply(200, {'account': account})
+                if path == '/account/requests' and method == 'GET':
+                    rows = db.execute('SELECT * FROM tickets WHERE account_id=? ORDER BY rowid DESC', (account['id'],)).fetchall()
+                    return self.reply(200, {'tickets': [ticket_view(db, r, customer=True) for r in rows]})
+                if path == '/account/claim' and method == 'POST':
+                    data = self.body()
+                    if data is None:
+                        return
+                    if set(data) != {'tracking_key'} or not isinstance(data['tracking_key'], str) or len(data['tracking_key']) > 200:
+                        return self.reply(400, {'error': 'invalid_legacy_key'})
+                    db.execute('BEGIN IMMEDIATE')
+                    legacy = db.execute('SELECT * FROM customer_sessions WHERE token_hash=?',
+                                        (hashlib.sha256(data['tracking_key'].encode()).hexdigest(),)).fetchone()
+                    row = db.execute('SELECT * FROM tickets WHERE id=?', (legacy['ticket_id'],)).fetchone() if legacy else None
+                    if not row or row['account_id'] not in (None, account['id']):
+                        return self.reply(404, {'error': 'legacy_request_not_found'})
+                    db.execute('UPDATE tickets SET account_id=? WHERE id=? AND tenant_id=?', (account['id'], row['id'], row['tenant_id']))
+                    db.execute('DELETE FROM customer_sessions WHERE token_hash=?', (legacy['token_hash'],))
+                    db.commit()
+                    return self.reply(200, {'message': 'request_linked', 'ticket_id': row['id']})
+                return self.reply(404, {'error': 'route_not_found'})
         if path == '/customer/session' and method == 'POST':
+            with connect() as db:
+                account = account_from_cookie(db, self.headers.get('Cookie'))
+            if not account:
+                return self.reply(401, {'error': 'sign_in_required'})
             data = self.body()
             if data is None:
                 return
@@ -164,8 +236,8 @@ class Handler(BaseHTTPRequestHandler):
                 used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant_id,)).fetchone()[0]
                 if used >= plan['allowance']:
                     return self.reply(409, {'error': 'workshop_not_accepting_requests'})
-                db.execute('INSERT INTO customer_sessions (token_hash,tenant_id) VALUES (?,?)',
-                           (hashlib.sha256(secret.encode()).hexdigest(), tenant_id))
+                db.execute('INSERT INTO customer_sessions (token_hash,tenant_id,account_id) VALUES (?,?,?)',
+                           (hashlib.sha256(secret.encode()).hexdigest(), tenant_id, account['id']))
                 record_visit(db, tenant_id, plan['visit_history_limit'])
                 db.commit()
             return self.reply(201, {'token': secret, 'workshop': {'name': plan['name'], 'slug': data['workshop'], 'photo_limit': plan['photo_limit']}})
@@ -176,22 +248,31 @@ class Handler(BaseHTTPRequestHandler):
         tenant = TOKENS.get(secret)
         customer_session = None
         with connect() as db:
-            if tenant is None and secret:
-                customer_session = db.execute('SELECT * FROM customer_sessions WHERE token_hash=?',
-                                              (hashlib.sha256(secret.encode()).hexdigest(),)).fetchone()
-                if customer_session:
-                    tenant = customer_session['tenant_id']
+            account = account_from_cookie(db, self.headers.get('Cookie'))
+            is_customer = tenant is None and account is not None
             if tenant is None:
-                return self.reply(401, {'error': 'invalid_token'})
-            is_customer = customer_session is not None
-            if is_customer and (path in ('/me', '/visits') or method == 'PATCH' or (path == '/tickets' and method == 'GET')):
-                return self.reply(403, {'error': 'staff_access_required'})
-            if path == '/customer/request':
-                if not is_customer:
-                    return self.reply(403, {'error': 'customer_tracking_key_required'})
-                if method != 'GET' or not customer_session['ticket_id']:
-                    return self.reply(404, {'error': 'ticket_not_found'})
-                path = '/tickets/' + customer_session['ticket_id']
+                if not account:
+                    return self.reply(401, {'error': 'sign_in_required'})
+                if path in ('/me', '/visits') or method == 'PATCH' or (path == '/tickets' and method == 'GET'):
+                    return self.reply(403, {'error': 'staff_access_required'})
+                if path == '/customer/request':
+                    return self.reply(410, {'error': 'use_account_dashboard'})
+                if secret:
+                    customer_session = db.execute('SELECT * FROM customer_sessions WHERE token_hash=? AND account_id=?',
+                        (hashlib.sha256(secret.encode()).hexdigest(), account['id'])).fetchone()
+                    if not customer_session:
+                        return self.reply(401, {'error': 'invalid_intake_session'})
+                    tenant = customer_session['tenant_id']
+                elif path.startswith('/tickets/'):
+                    owner_row = db.execute('SELECT tenant_id FROM tickets WHERE id=? AND account_id=?',
+                                           (path.split('/')[2], account['id'])).fetchone()
+                    if not owner_row:
+                        return self.reply(404, {'error': 'ticket_not_found'})
+                    tenant = owner_row['tenant_id']
+                elif path == '/tickets' and method == 'POST':
+                    return self.reply(409, {'error': 'choose_workshop_first'})
+                else:
+                    return self.reply(404, {'error': 'route_not_found'})
             plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant,)).fetchone()
             if path == '/me' and method == 'GET':
                 count = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]
@@ -225,7 +306,7 @@ class Handler(BaseHTTPRequestHandler):
                     if is_customer:
                         bound = db.execute('SELECT ticket_id FROM customer_sessions WHERE token_hash=?', (customer_session['token_hash'],)).fetchone()[0]
                         if bound is not None:
-                            return self.reply(409, {'error': 'one_request_per_tracking_key'})
+                            return self.reply(409, {'error': 'intake_already_submitted'})
                     used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]
                     if used >= plan['allowance']:
                         return self.reply(409, {'error': 'plan_limit_reached', 'limit': plan['allowance'], 'used': used})
@@ -234,6 +315,7 @@ class Handler(BaseHTTPRequestHandler):
                                (ticket_id, tenant, data['title'].strip(), 'submitted', data['customer'].strip(), data['contact'].strip(), data['address'].strip(), data['description'].strip(), stamp))
                     db.execute('INSERT INTO events (tenant_id,ticket_id,status,note,created_at) VALUES (?,?,?,?,?)', (tenant, ticket_id, 'submitted', '', stamp))
                     if is_customer:
+                        db.execute('UPDATE tickets SET account_id=? WHERE id=? AND tenant_id=?', (account['id'], ticket_id, tenant))
                         db.execute('UPDATE customer_sessions SET ticket_id=? WHERE token_hash=?', (ticket_id, customer_session['token_hash']))
                     db.commit()
                     return self.reply(201, ticket_view(db, db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone(), customer=is_customer))
@@ -241,7 +323,7 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts) in (2, 3, 4) and parts[0] == 'tickets':
                 ticket_id = parts[1]
                 row = db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()
-                if row is None or (is_customer and customer_session['ticket_id'] != ticket_id):
+                if row is None or (is_customer and row['account_id'] != account['id']):
                     return self.reply(404, {'error': 'ticket_not_found'})
                 if len(parts) == 2:
                     if method == 'GET':

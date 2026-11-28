@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "checked_at": "2026-11-28T12:46:08.929081+00:00",
+  "account_cookie_and_requests_survive_recreation": true,
+  "password_stored_as_salted_pbkdf2_hash": true,
+  "session_stored_as_hash": true,
+  "expired_session_rejected": true,
+  "login_restores_requests": true,
+  "legacy_request_linked_without_history_change": true,
+  "legacy_key_consumed": true
+}

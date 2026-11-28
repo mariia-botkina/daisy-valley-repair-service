@@ -1,46 +1,64 @@
 {
-  "run_at": "2026-11-28T12:27:31.105346+00:00",
+  "run_at": "2026-11-28T12:51:54.966143+00:00",
   "results": [
     {
-      "check": "Public customer site",
-      "expected": "Public directory and intake need no staff token; forged tenant routing rejected",
-      "actual": "Customer page and directory available, no staff credential in page; bad session inputs: 400",
+      "check": "Public site and signed-out access",
+      "expected": "Browse workshops publicly; sign in to submit or view requests; no raw tracking-key screen",
+      "actual": "Directory: 200; account/list/intake: 401; account UI present, old key UI absent",
       "result": "PASS"
     },
     {
-      "check": "Customer submission",
-      "expected": "Customer selects a workshop, submits details and pictures, then tracks own request; staff receives it",
-      "actual": "A and B submissions: 201; own picture and tracking: 200; request present in staff queue",
+      "check": "Registration and login",
+      "expected": "Validate input, normalise unique email, use private cookie session, reject incorrect login",
+      "actual": "Invalid input: 400; duplicate: 409; incorrect/unknown login: same 401; HttpOnly/Strict/7-day cookie verified",
+      "result": "PASS"
+    },
+    {
+      "check": "Account dashboard and submission",
+      "expected": "One account can send multiple requests to different workshops, upload pictures and see its own history",
+      "actual": "Alice sees exactly her 3 requests across A and B; own photo: 200; staff receives customer submission",
       "result": "PASS"
     },
     {
       "check": "Customer privacy",
-      "expected": "Tracking key grants only one request, including within the same workshop; foreign photos hidden",
-      "actual": "Same-tenant and cross-tenant reads/uploads: 404; other customer intact; unknown key: 401; staff token is not a tracking key: 403",
+      "expected": "Same-workshop and cross-workshop records/pictures stay private; an intake nonce alone is not login",
+      "actual": "Foreign reads/uploads: 404; other account unchanged; no-cookie and wrong-account nonce: 401",
       "result": "PASS"
     },
     {
-      "check": "Customer/staff permissions",
-      "expected": "Customer cannot list queue, inspect plans/analytics, update status or reuse key for another request",
-      "actual": "All staff-only actions: 403; second create: 409; original status unchanged",
+      "check": "Staff permissions and ownership",
+      "expected": "Customer cannot list workshop queue, inspect plans/analytics, alter status, reuse a submission nonce or claim another owner\u2019s request",
+      "actual": "Staff actions: 403; reused nonce: 409; attempted ownership transfer: 404; original state kept",
       "result": "PASS"
     },
     {
-      "check": "Track staff progress",
-      "expected": "Staff alone updates repair; customer sees all stages or an explained rejection",
-      "actual": "A customer sees all 6 stages; B customer sees rejection reason",
+      "check": "Staff replies in account",
+      "expected": "Customer sees each staff-controlled repair stage or rejection reason in the account",
+      "actual": "All 6 A stages and B rejection reason visible; no customer update controls",
       "result": "PASS"
     },
     {
-      "check": "Public plan limit",
-      "expected": "Public intake cannot bypass allowance; directory shows closed/full workshop",
-      "actual": "A remains at 3 records; new intake: 409; A closed, B available",
+      "check": "Account flow respects plans",
+      "expected": "Account submissions cannot bypass the configured workshop allowance",
+      "actual": "A remains at 3; further intake: 409; public directory marks A full",
       "result": "PASS"
     },
     {
-      "check": "Concurrent customer submission",
-      "expected": "One customer key cannot create two records under concurrent requests",
-      "actual": "One created, one rejected, B count=2",
+      "check": "Concurrent account submission",
+      "expected": "Double submission of one form cannot create duplicate requests",
+      "actual": "One create: 201; second: 409",
+      "result": "PASS"
+    },
+    {
+      "check": "Sign-out and return login",
+      "expected": "Sign-out revokes the cookie server-side; later login restores all owned requests",
+      "actual": "Signed out and replayed cookie: 401; subsequent sign-in restores the same list",
+      "result": "PASS"
+    },
+    {
+      "check": "Browser request protection",
+      "expected": "Cross-origin or non-JSON writes must not mutate an authenticated account",
+      "actual": "Cross-origin: 403; text/plain: 415; session remains valid",
       "result": "PASS"
     }
   ],

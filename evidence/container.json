@@ -1,9 +1,9 @@
 {
   "staff_checks": {
-    "container_id": "c2de97f7fd2bf8e33d1655485772b7218a7c75478965c970f2d97257dd35c88d",
-    "image_id": "sha256:8f7684bac15629bd936235cdf75ecd444eb7120c2a2fc379c301c42b186f4602",
+    "container_id": "2fc7a451fb9bfb97938c06986843d149371fb90d7f28b6f75ba1e03749079fa9",
+    "image_id": "sha256:4ac1b68e255f209d3dd4308627e6bc8b0a7d767ef6bdd8f64ca4a7461d185ca9",
     "image": "cloud-work6-tickets:local",
-    "created": "2026-11-28T12:22:31.218925095Z",
+    "created": "2026-11-28T12:44:54.156267258Z",
     "status": "running",
     "ports": {
       "8080/tcp": [
@@ -14,11 +14,11 @@
       ]
     }
   },
-  "customer_checks": {
-    "container_id": "87bc2224b55f70edb7f300ea2ac7f78609e679c4e797ed62234318238227a035",
-    "image_id": "sha256:8f7684bac15629bd936235cdf75ecd444eb7120c2a2fc379c301c42b186f4602",
+  "account_checks": {
+    "container_id": "90aae1734c6ad325c5368206aca361da14bddfc0e5cad72923652fcf0b2230f2",
+    "image_id": "sha256:4ac1b68e255f209d3dd4308627e6bc8b0a7d767ef6bdd8f64ca4a7461d185ca9",
     "image": "cloud-work6-tickets:local",
-    "created": "2026-11-28T12:27:27.684316094Z",
+    "created": "2026-11-28T12:51:51.455195424Z",
     "status": "running",
     "ports": {
       "8080/tcp": [

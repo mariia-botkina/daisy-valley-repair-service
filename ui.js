@@ -17,22 +17,30 @@ function notice(text, error = false) {
 async function request(path, method = 'GET', data, token = '') {
   const headers = {'Content-Type': 'application/json'};
   if (token) headers.Authorization = 'Bearer ' + token;
-  const response = await fetch(path, {method, headers, body: data === undefined ? undefined : JSON.stringify(data)});
+  const response = await fetch(path, {method, headers, credentials: 'same-origin', body: data === undefined ? undefined : JSON.stringify(data)});
   const result = await response.json();
   if (!response.ok) {
     const messages = {
-      invalid_token: 'This key or token is not valid.',
+      invalid_token: 'This staff token is not valid.',
+      sign_in_required: 'Please sign in to your account first.',
+      incorrect_email_or_password: 'Email or password is incorrect.',
+      email_already_registered: 'This email already has an account. Please sign in.',
+      valid_email_name_and_password_10_to_128_required: 'Enter your name, a valid email and a password of 10 to 128 characters.',
+      invalid_intake_session: 'This request form has expired. Choose a workshop again.',
+      choose_workshop_first: 'Choose a workshop before submitting.',
       staff_access_required: 'This action is only available to workshop staff.',
-      ticket_not_found: 'No request was found for this tracking key.',
+      ticket_not_found: 'This request was not found in your account.',
       workshop_not_accepting_requests: 'This workshop is not accepting new requests. Please choose another one.',
       plan_limit_reached: 'The workshop’s request allowance is full. No request was created.',
-      one_request_per_tracking_key: 'This tracking key is already linked to a request.',
+      intake_already_submitted: 'This form has already been submitted. Check My requests.',
       photo_limit_reached: 'The picture allowance for this request has been reached.',
       photos_only_before_review: 'Pictures can only be added before the workshop reviews the request.',
       invalid_status_transition: 'This stage is no longer available. Refresh the list.',
       rejection_reason_required: 'Please explain why the repair cannot be accepted.'
     };
-    throw Error(messages[result.error] || result.error || 'Request failed');
+    const error = Error(messages[result.error] || result.error || 'Request failed');
+    error.status = response.status;
+    throw error;
   }
   return result;
 }
