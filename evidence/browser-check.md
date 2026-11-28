@@ -12,3 +12,7 @@ Checked on 28 November 2026 against the Docker demo at `http://127.0.0.1:18082`.
 Result: PASS. [Screenshot](browser-workflow.jpg).
 
 This was a separate demo database, not the database used by the automated HTTP checks. The 1×1 photo is intentionally blank and is not a real customer image.
+
+## Visual update
+
+On 28 November 2026 the demo was rebuilt with an inline SVG illustration of Pin, a workshop header, paper-style request cards, plan badges and an allowance bar. The browser check confirmed workshop switching, list refresh and the existing returned scooter request. The API and repair workflow were unchanged. [Updated screenshot](browser-redesign.jpg).

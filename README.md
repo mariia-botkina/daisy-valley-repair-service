@@ -119,7 +119,7 @@ Saved evidence:
 - [Full HTTP requests and responses](evidence/http-transcript.json), including the synthetic tokens and test PNG.
 - [Test container and image identifiers](evidence/container.json).
 - [Persistence check](evidence/persistence.json).
-- [Browser check](evidence/browser-check.md) and [screenshot](evidence/browser-workflow.jpg).
+- [Browser check](evidence/browser-check.md), [workflow screenshot](evidence/browser-workflow.jpg) and [updated appearance](evidence/browser-redesign.jpg).
 
 ## Implementation changes and remaining submission item
 
