@@ -1,0 +1,15 @@
+{
+  "container_id": "45a842a1a96021fb459edeb38acfc9cb42ab5cd281236cb759938af9e5ae8b7c",
+  "image_id": "sha256:26f139cb2023cd4613b64e3cb287bfd9dde3ee27511545a3ba2a5c32619af12e",
+  "image": "cloud-work6-tickets:local",
+  "created": "2026-11-28T10:59:38.24236825Z",
+  "status": "running",
+  "ports": {
+    "8080/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "18080"
+      }
+    ]
+  }
+}

@@ -1,0 +1,686 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": []
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Fix printer A"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
+      "title": "Fix printer A",
+      "status": "open"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/1f325760-ea23-46bd-8e76-7915917cc0d7",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
+      "title": "Fix printer A",
+      "status": "open"
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/1f325760-ea23-46bd-8e76-7915917cc0d7",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "closed"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
+      "title": "Fix printer A",
+      "status": "closed"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": [
+        {
+          "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
+          "title": "Fix printer A",
+          "status": "closed"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Fix printer B"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+      "title": "Fix printer B",
+      "status": "open"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+      "title": "Fix printer B",
+      "status": "open"
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "closed"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+      "title": "Fix printer B",
+      "status": "closed"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": [
+        {
+          "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+          "title": "Fix printer B",
+          "status": "closed"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": [
+        {
+          "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+          "title": "Fix printer B",
+          "status": "closed"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "open"
+    },
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+      "title": "Fix printer B",
+      "status": "closed"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": [
+        {
+          "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
+          "title": "Fix printer A",
+          "status": "closed"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Test request 2"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "719e8cbd-3322-4bce-a857-a0f5d5bf2158",
+      "title": "Test request 2",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Test request 3"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "9ee851dc-d1f1-412e-b797-7da55bb0da29",
+      "title": "Test request 3",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Test request 2"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "06fa277b-6f8c-4ba6-b276-60f9c2579d1a",
+      "title": "Test request 2",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Test request 3"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "b8796ab7-75c3-4434-bb28-500131f10b39",
+      "title": "Test request 3",
+      "status": "open"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": [
+        {
+          "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
+          "title": "Fix printer A",
+          "status": "closed"
+        },
+        {
+          "id": "719e8cbd-3322-4bce-a857-a0f5d5bf2158",
+          "title": "Test request 2",
+          "status": "open"
+        },
+        {
+          "id": "9ee851dc-d1f1-412e-b797-7da55bb0da29",
+          "title": "Test request 3",
+          "status": "open"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Fourth request"
+    },
+    "status": 409,
+    "response_body": {
+      "error": "plan_limit_reached",
+      "limit": 3,
+      "used": 3
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": [
+        {
+          "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
+          "title": "Fix printer A",
+          "status": "closed"
+        },
+        {
+          "id": "719e8cbd-3322-4bce-a857-a0f5d5bf2158",
+          "title": "Test request 2",
+          "status": "open"
+        },
+        {
+          "id": "9ee851dc-d1f1-412e-b797-7da55bb0da29",
+          "title": "Test request 3",
+          "status": "open"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Fourth request"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "7c94885d-eec0-4363-a7eb-7f873e289af5",
+      "title": "Fourth request",
+      "status": "open"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/me",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "B",
+      "name": "Workshop B",
+      "plan": "plus",
+      "allowance": 10,
+      "used": 4
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer wrong-token",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 401,
+    "response_body": {
+      "error": "invalid_token"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Forged",
+      "tenant_id": "B"
+    },
+    "status": 400,
+    "response_body": {
+      "error": "provide_title_only",
+      "max_length": 200
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/me",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "B",
+      "name": "Workshop B",
+      "plan": "plus",
+      "allowance": 10,
+      "used": 4
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 1"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "f4170649-181c-4369-ac4d-52d2861869ae",
+      "title": "Concurrent 1",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 9"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "c5a4878a-4195-43bc-9cb2-3d808e2acc7f",
+      "title": "Concurrent 9",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 0"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "66fa5004-b516-424b-ab98-61bb5fb0d7b4",
+      "title": "Concurrent 0",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 2"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "ec369bbf-dcb8-4d91-8c9d-8b09f9710126",
+      "title": "Concurrent 2",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 3"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "050c8dd8-7c87-4c43-8c9c-cc2df62b1885",
+      "title": "Concurrent 3",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 5"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "6a38b571-f6d6-406d-bfdc-f7d926aef518",
+      "title": "Concurrent 5",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 7"
+    },
+    "status": 409,
+    "response_body": {
+      "error": "plan_limit_reached",
+      "limit": 10,
+      "used": 10
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 6"
+    },
+    "status": 409,
+    "response_body": {
+      "error": "plan_limit_reached",
+      "limit": 10,
+      "used": 10
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 4"
+    },
+    "status": 409,
+    "response_body": {
+      "error": "plan_limit_reached",
+      "limit": 10,
+      "used": 10
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 8"
+    },
+    "status": 409,
+    "response_body": {
+      "error": "plan_limit_reached",
+      "limit": 10,
+      "used": 10
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/me",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "B",
+      "name": "Workshop B",
+      "plan": "plus",
+      "allowance": 10,
+      "used": 10
+    }
+  }
+]
