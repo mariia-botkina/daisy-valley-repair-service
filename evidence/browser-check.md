@@ -16,3 +16,7 @@ This was a separate demo database, not the database used by the automated HTTP c
 ## Visual update
 
 On 28 November 2026 the demo was rebuilt with an inline SVG illustration of Pin, a workshop header, paper-style request cards, plan badges and an allowance bar. The browser check confirmed workshop switching, list refresh and the existing returned scooter request. The API and repair workflow were unchanged. [Updated screenshot](browser-redesign.jpg).
+
+## Populated demo
+
+The sample-data command was run on the existing demo volume. It kept the previous returned scooter, added two A cases and eight B cases, and skipped a third new A case to respect the 3-ticket allowance. The browser showed B’s eight cases, generated item illustrations, descriptions, last repair notes and different statuses. [Screenshot](browser-demo-data.jpg). Counts and isolation were also checked through the API: [demo-data.json](demo-data.json). The seed was separately checked for fresh and already-used databases and repeated runs: [seed-check.json](seed-check.json).

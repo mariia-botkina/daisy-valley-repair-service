@@ -22,6 +22,20 @@ On its first start the service creates tables and the two tenants; tickets and v
 
 To update an existing demo container, rebuild the image, remove only the old container with `docker rm -f cloud-work6-tickets`, then repeat the run command with the same volume.
 
+## Fill the demo with fictional cases
+
+To populate an existing demo without resetting its data:
+
+```sh
+docker exec cloud-work6-tickets python seed_demo.py
+```
+
+On a fresh database this adds 3 requests to Pin’s workshop and 8 to Kopatych’s. The cases include a scooter, a torch, a watering can, radios and clocks. There are requests awaiting review, accepted, picked up, in repair, ready, returned and rejected, with customer details and timestamped notes. Each seeded case has a small generated PNG illustration of the item; these are synthetic fixtures, not real photographs.
+
+The script respects each plan’s ticket allowance and keeps existing records and edits. If some allowance is already used, it reports which samples were skipped. Running it again does not duplicate cases or add more visits. Basic can be full after seeding; use Plus to try adding a new request, or use an empty temporary container. No reset or delete command runs as part of seeding.
+
+The script also adds 12 fictional visits for A and 37 for B to demonstrate the 5/20 history retention difference. Existing totals are kept, and retained history is sorted by timestamp. Do not run this command on the fresh container used by the automated acceptance checks.
+
 ## Plans and demo credentials
 
 | Organisation | Plan | Stored tickets | Photos per ticket | Recent website visits retained | Token |
@@ -113,11 +127,14 @@ docker rm -f cloud-work6-check
 
 Wait for health to return `{"status":"ok"}` before running the script. A failed assertion exits with an error. Running the checks again requires a fresh container.
 
+The seed can be checked independently without touching your demo database: `python3 tests/seed_check.py`. It uses temporary databases.
+
 Saved evidence:
 
 - [Results with expected and actual outcomes](evidence/results.md).
 - [Full HTTP requests and responses](evidence/http-transcript.json), including the synthetic tokens and test PNG.
 - [Test container and image identifiers](evidence/container.json).
+- [Demo seeding checks](evidence/seed-check.json), [populated cases](evidence/demo-data.json) and [screenshot](evidence/browser-demo-data.jpg).
 - [Persistence check](evidence/persistence.json).
 - [Browser check](evidence/browser-check.md), [workflow screenshot](evidence/browser-workflow.jpg) and [updated appearance](evidence/browser-redesign.jpg).
 

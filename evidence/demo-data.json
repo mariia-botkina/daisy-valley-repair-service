@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-11-28T11:36:09.892327+00:00",
+  "tenants": {
+    "A": {
+      "used": 3,
+      "allowance": 3,
+      "cases": [
+        {
+          "id": "demo-hedgehog-torch",
+          "title": "Фонарик Ёжика гаснет на ходу",
+          "status": "repairing",
+          "photos": 1,
+          "history_entries": 4
+        },
+        {
+          "id": "demo-krosh-scooter",
+          "title": "Самокат Кроша: заедает тормоз",
+          "status": "submitted",
+          "photos": 1,
+          "history_entries": 1
+        },
+        {
+          "id": "1e5ec85a-aba9-4314-94e1-5c0f15cec75e",
+          "title": "Самокат Кроша",
+          "status": "returned",
+          "photos": 1,
+          "history_entries": 6
+        }
+      ]
+    },
+    "B": {
+      "used": 8,
+      "allowance": 10,
+      "cases": [
+        {
+          "id": "demo-krosh-clock",
+          "title": "Секундомер Кроша сбрасывает результат",
+          "status": "repairing",
+          "photos": 1,
+          "history_entries": 4
+        },
+        {
+          "id": "demo-nyusha-can",
+          "title": "Маленькая лейка Нюши",
+          "status": "returned",
+          "photos": 1,
+          "history_entries": 6
+        },
+        {
+          "id": "demo-bibi-scooter",
+          "title": "Самокат Биби: ослаб руль",
+          "status": "picked_up",
+          "photos": 1,
+          "history_entries": 3
+        },
+        {
+          "id": "demo-kar-karych-torch",
+          "title": "Старинный фонарь Кар-Карыча",
+          "status": "rejected",
+          "photos": 1,
+          "history_entries": 2
+        },
+        {
+          "id": "demo-losyash-radio",
+          "title": "Приёмник Лосяша: не работает ручка громкости",
+          "status": "accepted",
+          "photos": 1,
+          "history_entries": 2
+        },
+        {
+          "id": "demo-barash-radio",
+          "title": "Радио Бараша шипит вместо музыки",
+          "status": "submitted",
+          "photos": 1,
+          "history_entries": 1
+        },
+        {
+          "id": "demo-sovunya-clock",
+          "title": "Кухонный таймер Совуньи застревает",
+          "status": "ready",
+          "photos": 1,
+          "history_entries": 5
+        },
+        {
+          "id": "demo-kopatych-can",
+          "title": "Лейка Копатыча протекает по шву",
+          "status": "repairing",
+          "photos": 1,
+          "history_entries": 4
+        }
+      ]
+    }
+  },
+  "seeded_tenant_isolation": {
+    "status": 404,
+    "response": {
+      "error": "ticket_not_found"
+    },
+    "result": "PASS"
+  }
+}

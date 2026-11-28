@@ -137,12 +137,12 @@ class Handler(BaseHTTPRequestHandler):
                     db.execute('BEGIN IMMEDIATE')
                     db.execute('INSERT INTO visits (tenant_id,created_at) VALUES (?,?)', (tenant, now()))
                     db.execute('UPDATE tenants SET total_visits=total_visits+1 WHERE id=?', (tenant,))
-                    db.execute('DELETE FROM visits WHERE tenant_id=? AND id NOT IN (SELECT id FROM visits WHERE tenant_id=? ORDER BY id DESC LIMIT ?)',
+                    db.execute('DELETE FROM visits WHERE tenant_id=? AND id NOT IN (SELECT id FROM visits WHERE tenant_id=? ORDER BY created_at DESC, id DESC LIMIT ?)',
                                (tenant, tenant, plan['visit_history_limit']))
                     db.commit()
                 if method in ('GET', 'POST'):
                     total = db.execute('SELECT total_visits FROM tenants WHERE id=?', (tenant,)).fetchone()[0]
-                    rows = db.execute('SELECT id,created_at FROM visits WHERE tenant_id=? ORDER BY id DESC', (tenant,))
+                    rows = db.execute('SELECT id,created_at FROM visits WHERE tenant_id=? ORDER BY created_at DESC, id DESC', (tenant,))
                     return self.reply(201 if method == 'POST' else 200,
                                       {'total': total, 'history_limit': plan['visit_history_limit'], 'visits': [dict(r) for r in rows]})
             if path == '/tickets':
