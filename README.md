@@ -71,6 +71,8 @@ Wait for the health endpoint to return `{"status":"ok"}` before running the scri
 
 The saved run is in [evidence/results.md](evidence/results.md). Full requests and responses, including the synthetic credentials, are in [evidence/http-transcript.json](evidence/http-transcript.json). Checks cover both workflows, rejected cross-tenant reads and updates, an unchanged B record, the plan boundary, invalid credentials, tenant spoofing and concurrent creates.
 
+A separate [persistence check](evidence/persistence.json) created a ticket, removed the container, and started a new container using the same named volume. The ticket and usage count were preserved. The temporary container and volume were removed after that check.
+
 ## Practical Work 5 and changes
 
 The independently written design brief for Practical Work 5 has not been supplied yet. It is not generated or included here. The workshop topic and limits in this implementation are provisional until compared with that brief. A final comparison of design and implementation still needs to be added after the brief is available.

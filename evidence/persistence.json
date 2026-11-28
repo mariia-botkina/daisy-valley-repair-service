@@ -1,0 +1,74 @@
+{
+  "result": "PASS",
+  "check": "Record survives container removal and recreation with the same named volume; seed does not overwrite data",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "request": null,
+      "status": 200,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "request": null,
+      "status": 200,
+      "response": {
+        "id": "A",
+        "name": "Workshop A",
+        "plan": "basic",
+        "allowance": 3,
+        "used": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/tickets",
+      "request": {
+        "title": "Synthetic persistence check"
+      },
+      "status": 201,
+      "response": {
+        "id": "8f7326c7-963f-4d6e-9d5d-40ebe614c7ed",
+        "title": "Synthetic persistence check",
+        "status": "open"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "request": null,
+      "status": 200,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/8f7326c7-963f-4d6e-9d5d-40ebe614c7ed",
+      "request": null,
+      "status": 200,
+      "response": {
+        "id": "8f7326c7-963f-4d6e-9d5d-40ebe614c7ed",
+        "title": "Synthetic persistence check",
+        "status": "open"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "request": null,
+      "status": 200,
+      "response": {
+        "id": "A",
+        "name": "Workshop A",
+        "plan": "basic",
+        "allowance": 3,
+        "used": 1
+      }
+    }
+  ]
+}
