@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "check": "Record survives container removal and recreation with the same named volume; seed does not overwrite data",
+  "check": "Ticket fields, photo bytes, status history, visit history and usage survive container removal and recreation with the same volume",
   "requests": [
     {
       "method": "GET",
@@ -12,29 +12,111 @@
       }
     },
     {
-      "method": "GET",
-      "path": "/me",
-      "request": null,
-      "status": 200,
+      "method": "POST",
+      "path": "/tickets",
+      "request": {
+        "title": "Synthetic persistence check",
+        "customer": "Krosh",
+        "contact": "krosh@example.test",
+        "address": "Synthetic address: Daisy Valley 1",
+        "description": "The wheel is stuck. Please review before pickup."
+      },
+      "status": 201,
       "response": {
-        "id": "A",
-        "name": "Workshop A",
-        "plan": "basic",
-        "allowance": 3,
-        "used": 0
+        "id": "174d4fc6-89d7-4da4-8fed-beb33400096e",
+        "title": "Synthetic persistence check",
+        "status": "submitted",
+        "customer": "Krosh",
+        "contact": "krosh@example.test",
+        "address": "Synthetic address: Daisy Valley 1",
+        "description": "The wheel is stuck. Please review before pickup.",
+        "created_at": "2026-11-28T11:22:57.557619+00:00",
+        "photos": [],
+        "history": [
+          {
+            "status": "submitted",
+            "note": "",
+            "created_at": "2026-11-28T11:22:57.557619+00:00"
+          }
+        ],
+        "next_statuses": [
+          "accepted",
+          "rejected"
+        ]
       }
     },
     {
       "method": "POST",
-      "path": "/tickets",
+      "path": "/tickets/174d4fc6-89d7-4da4-8fed-beb33400096e/photos",
       "request": {
-        "title": "Synthetic persistence check"
+        "name": "test.png",
+        "mime_type": "image/png",
+        "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
       },
       "status": 201,
       "response": {
-        "id": "8f7326c7-963f-4d6e-9d5d-40ebe614c7ed",
+        "id": "1e4c53f7-31b0-46b8-b0d8-d9b901dd47e4",
+        "name": "test.png",
+        "mime_type": "image/png",
+        "bytes": 68
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/tickets/174d4fc6-89d7-4da4-8fed-beb33400096e",
+      "request": {
+        "status": "accepted",
+        "note": "Synthetic pickup agreed"
+      },
+      "status": 200,
+      "response": {
+        "id": "174d4fc6-89d7-4da4-8fed-beb33400096e",
         "title": "Synthetic persistence check",
-        "status": "open"
+        "status": "accepted",
+        "customer": "Krosh",
+        "contact": "krosh@example.test",
+        "address": "Synthetic address: Daisy Valley 1",
+        "description": "The wheel is stuck. Please review before pickup.",
+        "created_at": "2026-11-28T11:22:57.557619+00:00",
+        "photos": [
+          {
+            "id": "1e4c53f7-31b0-46b8-b0d8-d9b901dd47e4",
+            "name": "test.png",
+            "mime_type": "image/png",
+            "bytes": 68
+          }
+        ],
+        "history": [
+          {
+            "status": "submitted",
+            "note": "",
+            "created_at": "2026-11-28T11:22:57.557619+00:00"
+          },
+          {
+            "status": "accepted",
+            "note": "Synthetic pickup agreed",
+            "created_at": "2026-11-28T11:22:57.562221+00:00"
+          }
+        ],
+        "next_statuses": [
+          "picked_up"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/visits",
+      "request": null,
+      "status": 201,
+      "response": {
+        "total": 1,
+        "history_limit": 5,
+        "visits": [
+          {
+            "id": 1,
+            "created_at": "2026-11-28T11:22:57.564213+00:00"
+          }
+        ]
       }
     },
     {
@@ -48,13 +130,69 @@
     },
     {
       "method": "GET",
-      "path": "/tickets/8f7326c7-963f-4d6e-9d5d-40ebe614c7ed",
+      "path": "/tickets/174d4fc6-89d7-4da4-8fed-beb33400096e",
       "request": null,
       "status": 200,
       "response": {
-        "id": "8f7326c7-963f-4d6e-9d5d-40ebe614c7ed",
+        "id": "174d4fc6-89d7-4da4-8fed-beb33400096e",
         "title": "Synthetic persistence check",
-        "status": "open"
+        "status": "accepted",
+        "customer": "Krosh",
+        "contact": "krosh@example.test",
+        "address": "Synthetic address: Daisy Valley 1",
+        "description": "The wheel is stuck. Please review before pickup.",
+        "created_at": "2026-11-28T11:22:57.557619+00:00",
+        "photos": [
+          {
+            "id": "1e4c53f7-31b0-46b8-b0d8-d9b901dd47e4",
+            "name": "test.png",
+            "mime_type": "image/png",
+            "bytes": 68
+          }
+        ],
+        "history": [
+          {
+            "status": "submitted",
+            "note": "",
+            "created_at": "2026-11-28T11:22:57.557619+00:00"
+          },
+          {
+            "status": "accepted",
+            "note": "Synthetic pickup agreed",
+            "created_at": "2026-11-28T11:22:57.562221+00:00"
+          }
+        ],
+        "next_statuses": [
+          "picked_up"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/174d4fc6-89d7-4da4-8fed-beb33400096e/photos/1e4c53f7-31b0-46b8-b0d8-d9b901dd47e4",
+      "request": null,
+      "status": 200,
+      "response": {
+        "id": "1e4c53f7-31b0-46b8-b0d8-d9b901dd47e4",
+        "name": "test.png",
+        "mime_type": "image/png",
+        "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/visits",
+      "request": null,
+      "status": 200,
+      "response": {
+        "total": 1,
+        "history_limit": 5,
+        "visits": [
+          {
+            "id": 1,
+            "created_at": "2026-11-28T11:22:57.564213+00:00"
+          }
+        ]
       }
     },
     {
@@ -64,9 +202,12 @@
       "status": 200,
       "response": {
         "id": "A",
-        "name": "Workshop A",
+        "name": "Pin Repair",
         "plan": "basic",
         "allowance": 3,
+        "photo_limit": 1,
+        "visit_history_limit": 5,
+        "total_visits": 1,
         "used": 1
       }
     }

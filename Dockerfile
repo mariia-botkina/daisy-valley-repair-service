@@ -1,6 +1,6 @@
 FROM python:3.14-slim
 WORKDIR /app
-COPY app.py .
+COPY app.py index.html ./
 RUN useradd --uid 10001 --create-home student && mkdir /app/data && chown student:student /app/data
 USER student
 ENV DB_PATH=/app/data/tickets.db

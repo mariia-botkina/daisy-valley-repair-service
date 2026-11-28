@@ -13,6 +13,119 @@
     }
   },
   {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Krosh scooter",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+      "title": "Krosh scooter",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.299449+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.299449+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab/photos",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    },
+    "status": 201,
+    "response_body": {
+      "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+      "name": "test.png",
+      "mime_type": "image/png",
+      "bytes": 68
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab/photos/3668dd9a-a639-400b-bc95-039b91698bbe",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+      "title": "Krosh scooter",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.299449+00:00",
+      "photos": [
+        {
+          "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.299449+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
     "method": "GET",
     "url": "http://127.0.0.1:18080/tickets",
     "headers": {
@@ -29,90 +142,63 @@
     "method": "POST",
     "url": "http://127.0.0.1:18080/tickets",
     "headers": {
-      "Authorization": "Bearer demo-token-a",
+      "Authorization": "Bearer demo-token-b",
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Krosh: broken scooter"
+      "title": "Hedgehog torch",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
     },
     "status": 201,
     "response_body": {
-      "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
-      "title": "Krosh: broken scooter",
-      "status": "open"
-    }
-  },
-  {
-    "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets/03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
-    "headers": {
-      "Authorization": "Bearer demo-token-a",
-      "Content-Type": "application/json"
-    },
-    "request_body": null,
-    "status": 200,
-    "response_body": {
-      "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
-      "title": "Krosh: broken scooter",
-      "status": "open"
-    }
-  },
-  {
-    "method": "PATCH",
-    "url": "http://127.0.0.1:18080/tickets/03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
-    "headers": {
-      "Authorization": "Bearer demo-token-a",
-      "Content-Type": "application/json"
-    },
-    "request_body": {
-      "status": "closed"
-    },
-    "status": 200,
-    "response_body": {
-      "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
-      "title": "Krosh: broken scooter",
-      "status": "closed"
-    }
-  },
-  {
-    "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Authorization": "Bearer demo-token-a",
-      "Content-Type": "application/json"
-    },
-    "request_body": null,
-    "status": 200,
-    "response_body": {
-      "tickets": [
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [],
+      "history": [
         {
-          "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
-          "title": "Krosh: broken scooter",
-          "status": "closed"
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
         }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
       ]
     }
   },
   {
     "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051/photos",
     "headers": {
       "Authorization": "Bearer demo-token-b",
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Hedgehog: broken torch"
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
     },
     "status": 201,
     "response_body": {
-      "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
-      "title": "Hedgehog: broken torch",
-      "status": "open"
+      "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+      "name": "test.png",
+      "mime_type": "image/png",
+      "bytes": 68
     }
   },
   {
     "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051/photos/e86f9489-64da-4098-a5ff-bcc00982fc39",
     "headers": {
       "Authorization": "Bearer demo-token-b",
       "Content-Type": "application/json"
@@ -120,31 +206,15 @@
     "request_body": null,
     "status": 200,
     "response_body": {
-      "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
-      "title": "Hedgehog: broken torch",
-      "status": "open"
-    }
-  },
-  {
-    "method": "PATCH",
-    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
-    "headers": {
-      "Authorization": "Bearer demo-token-b",
-      "Content-Type": "application/json"
-    },
-    "request_body": {
-      "status": "closed"
-    },
-    "status": 200,
-    "response_body": {
-      "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
-      "title": "Hedgehog: broken torch",
-      "status": "closed"
+      "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
     }
   },
   {
     "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
     "headers": {
       "Authorization": "Bearer demo-token-b",
       "Content-Type": "application/json"
@@ -152,37 +222,38 @@
     "request_body": null,
     "status": 200,
     "response_body": {
-      "tickets": [
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [
         {
-          "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
-          "title": "Hedgehog: broken torch",
-          "status": "closed"
+          "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
         }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
       ]
     }
   },
   {
     "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Authorization": "Bearer demo-token-b",
-      "Content-Type": "application/json"
-    },
-    "request_body": null,
-    "status": 200,
-    "response_body": {
-      "tickets": [
-        {
-          "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
-          "title": "Hedgehog: broken torch",
-          "status": "closed"
-        }
-      ]
-    }
-  },
-  {
-    "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
     "headers": {
       "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
@@ -195,13 +266,13 @@
   },
   {
     "method": "PATCH",
-    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
     "headers": {
       "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
     },
     "request_body": {
-      "status": "open"
+      "status": "accepted"
     },
     "status": 404,
     "response_body": {
@@ -210,7 +281,37 @@
   },
   {
     "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051/photos/e86f9489-64da-4098-a5ff-bcc00982fc39",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051/photos",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    },
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
     "headers": {
       "Authorization": "Bearer demo-token-b",
       "Content-Type": "application/json"
@@ -218,9 +319,33 @@
     "request_body": null,
     "status": 200,
     "response_body": {
-      "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
-      "title": "Hedgehog: broken torch",
-      "status": "closed"
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [
+        {
+          "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
     }
   },
   {
@@ -235,79 +360,559 @@
     "response_body": {
       "tickets": [
         {
-          "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
-          "title": "Krosh: broken scooter",
-          "status": "closed"
+          "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+          "title": "Krosh scooter",
+          "status": "submitted",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T11:15:28.299449+00:00",
+          "photos": [
+            {
+              "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+              "name": "test.png",
+              "mime_type": "image/png",
+              "bytes": 68
+            }
+          ],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T11:15:28.299449+00:00"
+            }
+          ],
+          "next_statuses": [
+            "accepted",
+            "rejected"
+          ]
         }
       ]
     }
   },
   {
     "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab/photos",
     "headers": {
       "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Test request 2"
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
     },
-    "status": 201,
+    "status": 409,
     "response_body": {
-      "id": "d275b621-49c9-4357-a44f-63811f7d43cd",
-      "title": "Test request 2",
-      "status": "open"
+      "error": "photo_limit_reached",
+      "limit": 1
     }
   },
   {
     "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051/photos",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    },
+    "status": 201,
+    "response_body": {
+      "id": "050a28b1-1441-489f-a225-865d27d17578",
+      "name": "test.png",
+      "mime_type": "image/png",
+      "bytes": 68
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051/photos",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    },
+    "status": 201,
+    "response_body": {
+      "id": "9a34c2b4-57e5-425e-8209-4d7b42de6ed4",
+      "name": "test.png",
+      "mime_type": "image/png",
+      "bytes": 68
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051/photos",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    },
+    "status": 409,
+    "response_body": {
+      "error": "photo_limit_reached",
+      "limit": 3
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+      "title": "Krosh scooter",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.299449+00:00",
+      "photos": [
+        {
+          "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.299449+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [
+        {
+          "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "050a28b1-1441-489f-a225-865d27d17578",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "9a34c2b4-57e5-425e-8209-4d7b42de6ed4",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab",
     "headers": {
       "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Test request 3"
+      "status": "returned"
     },
-    "status": 201,
+    "status": 409,
     "response_body": {
-      "id": "132706cf-2ada-4fb5-8685-7f44bfed53ab",
-      "title": "Test request 3",
-      "status": "open"
+      "error": "invalid_status_transition",
+      "allowed": [
+        "accepted",
+        "rejected"
+      ]
     }
   },
   {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab",
     "headers": {
-      "Authorization": "Bearer demo-token-b",
+      "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Test request 2"
+      "status": "accepted",
+      "note": "Synthetic repair update"
     },
-    "status": 201,
+    "status": 200,
     "response_body": {
-      "id": "a3be7ea9-d590-47b4-a5d4-eb36a538c4ef",
-      "title": "Test request 2",
-      "status": "open"
+      "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+      "title": "Krosh scooter",
+      "status": "accepted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.299449+00:00",
+      "photos": [
+        {
+          "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.299449+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.328091+00:00"
+        }
+      ],
+      "next_statuses": [
+        "picked_up"
+      ]
     }
   },
   {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab",
     "headers": {
-      "Authorization": "Bearer demo-token-b",
+      "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Test request 3"
+      "status": "picked_up",
+      "note": "Synthetic repair update"
     },
-    "status": 201,
+    "status": 200,
     "response_body": {
-      "id": "02b8a3e5-63fe-4099-b658-5a0903a13704",
-      "title": "Test request 3",
-      "status": "open"
+      "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+      "title": "Krosh scooter",
+      "status": "picked_up",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.299449+00:00",
+      "photos": [
+        {
+          "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.299449+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.328091+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.329547+00:00"
+        }
+      ],
+      "next_statuses": [
+        "repairing"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "repairing",
+      "note": "Synthetic repair update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+      "title": "Krosh scooter",
+      "status": "repairing",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.299449+00:00",
+      "photos": [
+        {
+          "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.299449+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.328091+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.329547+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.331022+00:00"
+        }
+      ],
+      "next_statuses": [
+        "ready"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "ready",
+      "note": "Synthetic repair update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+      "title": "Krosh scooter",
+      "status": "ready",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.299449+00:00",
+      "photos": [
+        {
+          "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.299449+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.328091+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.329547+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.331022+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.332318+00:00"
+        }
+      ],
+      "next_statuses": [
+        "returned"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "returned",
+      "note": "Synthetic repair update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+      "title": "Krosh scooter",
+      "status": "returned",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.299449+00:00",
+      "photos": [
+        {
+          "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.299449+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.328091+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.329547+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.331022+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.332318+00:00"
+        },
+        {
+          "status": "returned",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.333745+00:00"
+        }
+      ],
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+      "title": "Krosh scooter",
+      "status": "returned",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.299449+00:00",
+      "photos": [
+        {
+          "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.299449+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.328091+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.329547+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.331022+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.332318+00:00"
+        },
+        {
+          "status": "returned",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.333745+00:00"
+        }
+      ],
+      "next_statuses": []
     }
   },
   {
@@ -322,19 +927,562 @@
     "response_body": {
       "tickets": [
         {
-          "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
-          "title": "Krosh: broken scooter",
-          "status": "closed"
+          "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+          "title": "Krosh scooter",
+          "status": "returned",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T11:15:28.299449+00:00",
+          "photos": [
+            {
+              "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+              "name": "test.png",
+              "mime_type": "image/png",
+              "bytes": 68
+            }
+          ],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T11:15:28.299449+00:00"
+            },
+            {
+              "status": "accepted",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.328091+00:00"
+            },
+            {
+              "status": "picked_up",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.329547+00:00"
+            },
+            {
+              "status": "repairing",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.331022+00:00"
+            },
+            {
+              "status": "ready",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.332318+00:00"
+            },
+            {
+              "status": "returned",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.333745+00:00"
+            }
+          ],
+          "next_statuses": []
+        }
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "returned"
+    },
+    "status": 409,
+    "response_body": {
+      "error": "invalid_status_transition",
+      "allowed": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "accepted",
+      "note": "Synthetic repair update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "accepted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [
+        {
+          "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
         },
         {
-          "id": "d275b621-49c9-4357-a44f-63811f7d43cd",
-          "title": "Test request 2",
-          "status": "open"
+          "id": "050a28b1-1441-489f-a225-865d27d17578",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
         },
         {
-          "id": "132706cf-2ada-4fb5-8685-7f44bfed53ab",
-          "title": "Test request 3",
-          "status": "open"
+          "id": "9a34c2b4-57e5-425e-8209-4d7b42de6ed4",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.336841+00:00"
+        }
+      ],
+      "next_statuses": [
+        "picked_up"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "picked_up",
+      "note": "Synthetic repair update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "picked_up",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [
+        {
+          "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "050a28b1-1441-489f-a225-865d27d17578",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "9a34c2b4-57e5-425e-8209-4d7b42de6ed4",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.336841+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.338556+00:00"
+        }
+      ],
+      "next_statuses": [
+        "repairing"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "repairing",
+      "note": "Synthetic repair update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "repairing",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [
+        {
+          "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "050a28b1-1441-489f-a225-865d27d17578",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "9a34c2b4-57e5-425e-8209-4d7b42de6ed4",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.336841+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.338556+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.340119+00:00"
+        }
+      ],
+      "next_statuses": [
+        "ready"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "ready",
+      "note": "Synthetic repair update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "ready",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [
+        {
+          "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "050a28b1-1441-489f-a225-865d27d17578",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "9a34c2b4-57e5-425e-8209-4d7b42de6ed4",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.336841+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.338556+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.340119+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.341463+00:00"
+        }
+      ],
+      "next_statuses": [
+        "returned"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "returned",
+      "note": "Synthetic repair update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "returned",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [
+        {
+          "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "050a28b1-1441-489f-a225-865d27d17578",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "9a34c2b4-57e5-425e-8209-4d7b42de6ed4",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.336841+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.338556+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.340119+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.341463+00:00"
+        },
+        {
+          "status": "returned",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.342842+00:00"
+        }
+      ],
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+      "title": "Hedgehog torch",
+      "status": "returned",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.312194+00:00",
+      "photos": [
+        {
+          "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "050a28b1-1441-489f-a225-865d27d17578",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        },
+        {
+          "id": "9a34c2b4-57e5-425e-8209-4d7b42de6ed4",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.312194+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.336841+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.338556+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.340119+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.341463+00:00"
+        },
+        {
+          "status": "returned",
+          "note": "Synthetic repair update",
+          "created_at": "2026-11-28T11:15:28.342842+00:00"
+        }
+      ],
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": [
+        {
+          "id": "bf026dce-bd2c-413e-9695-680ac0077051",
+          "title": "Hedgehog torch",
+          "status": "returned",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T11:15:28.312194+00:00",
+          "photos": [
+            {
+              "id": "e86f9489-64da-4098-a5ff-bcc00982fc39",
+              "name": "test.png",
+              "mime_type": "image/png",
+              "bytes": 68
+            },
+            {
+              "id": "050a28b1-1441-489f-a225-865d27d17578",
+              "name": "test.png",
+              "mime_type": "image/png",
+              "bytes": 68
+            },
+            {
+              "id": "9a34c2b4-57e5-425e-8209-4d7b42de6ed4",
+              "name": "test.png",
+              "mime_type": "image/png",
+              "bytes": 68
+            }
+          ],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T11:15:28.312194+00:00"
+            },
+            {
+              "status": "accepted",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.336841+00:00"
+            },
+            {
+              "status": "picked_up",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.338556+00:00"
+            },
+            {
+              "status": "repairing",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.340119+00:00"
+            },
+            {
+              "status": "ready",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.341463+00:00"
+            },
+            {
+              "status": "returned",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.342842+00:00"
+            }
+          ],
+          "next_statuses": []
         }
       ]
     }
@@ -347,7 +1495,342 @@
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Fourth request"
+      "title": "Unsupported repair",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "a3d9ad82-11b9-42dd-9616-774448a5333d",
+      "title": "Unsupported repair",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.345512+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.345512+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/a3d9ad82-11b9-42dd-9616-774448a5333d",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "rejected"
+    },
+    "status": 400,
+    "response_body": {
+      "error": "rejection_reason_required"
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/a3d9ad82-11b9-42dd-9616-774448a5333d",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "rejected",
+      "note": "No suitable tools; no pickup needed"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "a3d9ad82-11b9-42dd-9616-774448a5333d",
+      "title": "Unsupported repair",
+      "status": "rejected",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.345512+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.345512+00:00"
+        },
+        {
+          "status": "rejected",
+          "note": "No suitable tools; no pickup needed",
+          "created_at": "2026-11-28T11:15:28.347589+00:00"
+        }
+      ],
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18080/tickets/a3d9ad82-11b9-42dd-9616-774448a5333d",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "picked_up"
+    },
+    "status": 409,
+    "response_body": {
+      "error": "invalid_status_transition",
+      "allowed": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Third request",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "65570692-2030-499b-adde-164a9f7d48fa",
+      "title": "Third request",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.349670+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.349670+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Request 2",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "ca02b58e-aa3c-4fd8-abb2-4d4c185625ac",
+      "title": "Request 2",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.351346+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.351346+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Request 3",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "c6677497-943b-4108-8d3c-1599e75d8a04",
+      "title": "Request 3",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.352732+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.352732+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": [
+        {
+          "id": "65570692-2030-499b-adde-164a9f7d48fa",
+          "title": "Third request",
+          "status": "submitted",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T11:15:28.349670+00:00",
+          "photos": [],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T11:15:28.349670+00:00"
+            }
+          ],
+          "next_statuses": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        {
+          "id": "a3d9ad82-11b9-42dd-9616-774448a5333d",
+          "title": "Unsupported repair",
+          "status": "rejected",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T11:15:28.345512+00:00",
+          "photos": [],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T11:15:28.345512+00:00"
+            },
+            {
+              "status": "rejected",
+              "note": "No suitable tools; no pickup needed",
+              "created_at": "2026-11-28T11:15:28.347589+00:00"
+            }
+          ],
+          "next_statuses": []
+        },
+        {
+          "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+          "title": "Krosh scooter",
+          "status": "returned",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T11:15:28.299449+00:00",
+          "photos": [
+            {
+              "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+              "name": "test.png",
+              "mime_type": "image/png",
+              "bytes": 68
+            }
+          ],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T11:15:28.299449+00:00"
+            },
+            {
+              "status": "accepted",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.328091+00:00"
+            },
+            {
+              "status": "picked_up",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.329547+00:00"
+            },
+            {
+              "status": "repairing",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.331022+00:00"
+            },
+            {
+              "status": "ready",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.332318+00:00"
+            },
+            {
+              "status": "returned",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.333745+00:00"
+            }
+          ],
+          "next_statuses": []
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Fourth request",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
     },
     "status": 409,
     "response_body": {
@@ -368,19 +1851,101 @@
     "response_body": {
       "tickets": [
         {
-          "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
-          "title": "Krosh: broken scooter",
-          "status": "closed"
+          "id": "65570692-2030-499b-adde-164a9f7d48fa",
+          "title": "Third request",
+          "status": "submitted",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T11:15:28.349670+00:00",
+          "photos": [],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T11:15:28.349670+00:00"
+            }
+          ],
+          "next_statuses": [
+            "accepted",
+            "rejected"
+          ]
         },
         {
-          "id": "d275b621-49c9-4357-a44f-63811f7d43cd",
-          "title": "Test request 2",
-          "status": "open"
+          "id": "a3d9ad82-11b9-42dd-9616-774448a5333d",
+          "title": "Unsupported repair",
+          "status": "rejected",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T11:15:28.345512+00:00",
+          "photos": [],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T11:15:28.345512+00:00"
+            },
+            {
+              "status": "rejected",
+              "note": "No suitable tools; no pickup needed",
+              "created_at": "2026-11-28T11:15:28.347589+00:00"
+            }
+          ],
+          "next_statuses": []
         },
         {
-          "id": "132706cf-2ada-4fb5-8685-7f44bfed53ab",
-          "title": "Test request 3",
-          "status": "open"
+          "id": "86f0d3dd-4aeb-40b5-9a77-300547b37fab",
+          "title": "Krosh scooter",
+          "status": "returned",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T11:15:28.299449+00:00",
+          "photos": [
+            {
+              "id": "3668dd9a-a639-400b-bc95-039b91698bbe",
+              "name": "test.png",
+              "mime_type": "image/png",
+              "bytes": 68
+            }
+          ],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T11:15:28.299449+00:00"
+            },
+            {
+              "status": "accepted",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.328091+00:00"
+            },
+            {
+              "status": "picked_up",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.329547+00:00"
+            },
+            {
+              "status": "repairing",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.331022+00:00"
+            },
+            {
+              "status": "ready",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.332318+00:00"
+            },
+            {
+              "status": "returned",
+              "note": "Synthetic repair update",
+              "created_at": "2026-11-28T11:15:28.333745+00:00"
+            }
+          ],
+          "next_statuses": []
         }
       ]
     }
@@ -393,13 +1958,34 @@
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Fourth request"
+      "title": "Fourth request",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
     },
     "status": 201,
     "response_body": {
-      "id": "ca6df07b-d7d3-4cb5-a592-618808fde3af",
+      "id": "62fae19d-7297-4bf3-9a83-66aefc03008e",
       "title": "Fourth request",
-      "status": "open"
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.356271+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.356271+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
     }
   },
   {
@@ -416,7 +2002,1868 @@
       "name": "Kopatych Repair",
       "plan": "plus",
       "allowance": 10,
+      "photo_limit": 3,
+      "visit_history_limit": 20,
+      "total_visits": 0,
       "used": 4
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "total": 0,
+      "history_limit": 5,
+      "visits": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 1,
+      "history_limit": 5,
+      "visits": [
+        {
+          "id": 1,
+          "created_at": "2026-11-28T11:15:28.359014+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 2,
+      "history_limit": 5,
+      "visits": [
+        {
+          "id": 2,
+          "created_at": "2026-11-28T11:15:28.360476+00:00"
+        },
+        {
+          "id": 1,
+          "created_at": "2026-11-28T11:15:28.359014+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 3,
+      "history_limit": 5,
+      "visits": [
+        {
+          "id": 3,
+          "created_at": "2026-11-28T11:15:28.361769+00:00"
+        },
+        {
+          "id": 2,
+          "created_at": "2026-11-28T11:15:28.360476+00:00"
+        },
+        {
+          "id": 1,
+          "created_at": "2026-11-28T11:15:28.359014+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 4,
+      "history_limit": 5,
+      "visits": [
+        {
+          "id": 4,
+          "created_at": "2026-11-28T11:15:28.363260+00:00"
+        },
+        {
+          "id": 3,
+          "created_at": "2026-11-28T11:15:28.361769+00:00"
+        },
+        {
+          "id": 2,
+          "created_at": "2026-11-28T11:15:28.360476+00:00"
+        },
+        {
+          "id": 1,
+          "created_at": "2026-11-28T11:15:28.359014+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 5,
+      "history_limit": 5,
+      "visits": [
+        {
+          "id": 5,
+          "created_at": "2026-11-28T11:15:28.364571+00:00"
+        },
+        {
+          "id": 4,
+          "created_at": "2026-11-28T11:15:28.363260+00:00"
+        },
+        {
+          "id": 3,
+          "created_at": "2026-11-28T11:15:28.361769+00:00"
+        },
+        {
+          "id": 2,
+          "created_at": "2026-11-28T11:15:28.360476+00:00"
+        },
+        {
+          "id": 1,
+          "created_at": "2026-11-28T11:15:28.359014+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 6,
+      "history_limit": 5,
+      "visits": [
+        {
+          "id": 6,
+          "created_at": "2026-11-28T11:15:28.366020+00:00"
+        },
+        {
+          "id": 5,
+          "created_at": "2026-11-28T11:15:28.364571+00:00"
+        },
+        {
+          "id": 4,
+          "created_at": "2026-11-28T11:15:28.363260+00:00"
+        },
+        {
+          "id": 3,
+          "created_at": "2026-11-28T11:15:28.361769+00:00"
+        },
+        {
+          "id": 2,
+          "created_at": "2026-11-28T11:15:28.360476+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 7,
+      "history_limit": 5,
+      "visits": [
+        {
+          "id": 7,
+          "created_at": "2026-11-28T11:15:28.367592+00:00"
+        },
+        {
+          "id": 6,
+          "created_at": "2026-11-28T11:15:28.366020+00:00"
+        },
+        {
+          "id": 5,
+          "created_at": "2026-11-28T11:15:28.364571+00:00"
+        },
+        {
+          "id": 4,
+          "created_at": "2026-11-28T11:15:28.363260+00:00"
+        },
+        {
+          "id": 3,
+          "created_at": "2026-11-28T11:15:28.361769+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "total": 7,
+      "history_limit": 5,
+      "visits": [
+        {
+          "id": 7,
+          "created_at": "2026-11-28T11:15:28.367592+00:00"
+        },
+        {
+          "id": 6,
+          "created_at": "2026-11-28T11:15:28.366020+00:00"
+        },
+        {
+          "id": 5,
+          "created_at": "2026-11-28T11:15:28.364571+00:00"
+        },
+        {
+          "id": 4,
+          "created_at": "2026-11-28T11:15:28.363260+00:00"
+        },
+        {
+          "id": 3,
+          "created_at": "2026-11-28T11:15:28.361769+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "total": 0,
+      "history_limit": 20,
+      "visits": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 1,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 2,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 3,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 4,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 5,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 6,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 7,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 8,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 9,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 10,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 11,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 12,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 13,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 14,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 15,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 16,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 23,
+          "created_at": "2026-11-28T11:15:28.390831+00:00"
+        },
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 17,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 24,
+          "created_at": "2026-11-28T11:15:28.392087+00:00"
+        },
+        {
+          "id": 23,
+          "created_at": "2026-11-28T11:15:28.390831+00:00"
+        },
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 18,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 25,
+          "created_at": "2026-11-28T11:15:28.393350+00:00"
+        },
+        {
+          "id": 24,
+          "created_at": "2026-11-28T11:15:28.392087+00:00"
+        },
+        {
+          "id": 23,
+          "created_at": "2026-11-28T11:15:28.390831+00:00"
+        },
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 19,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 26,
+          "created_at": "2026-11-28T11:15:28.394631+00:00"
+        },
+        {
+          "id": 25,
+          "created_at": "2026-11-28T11:15:28.393350+00:00"
+        },
+        {
+          "id": 24,
+          "created_at": "2026-11-28T11:15:28.392087+00:00"
+        },
+        {
+          "id": 23,
+          "created_at": "2026-11-28T11:15:28.390831+00:00"
+        },
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 20,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 27,
+          "created_at": "2026-11-28T11:15:28.396010+00:00"
+        },
+        {
+          "id": 26,
+          "created_at": "2026-11-28T11:15:28.394631+00:00"
+        },
+        {
+          "id": 25,
+          "created_at": "2026-11-28T11:15:28.393350+00:00"
+        },
+        {
+          "id": 24,
+          "created_at": "2026-11-28T11:15:28.392087+00:00"
+        },
+        {
+          "id": 23,
+          "created_at": "2026-11-28T11:15:28.390831+00:00"
+        },
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-11-28T11:15:28.369944+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 21,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 28,
+          "created_at": "2026-11-28T11:15:28.397475+00:00"
+        },
+        {
+          "id": 27,
+          "created_at": "2026-11-28T11:15:28.396010+00:00"
+        },
+        {
+          "id": 26,
+          "created_at": "2026-11-28T11:15:28.394631+00:00"
+        },
+        {
+          "id": 25,
+          "created_at": "2026-11-28T11:15:28.393350+00:00"
+        },
+        {
+          "id": 24,
+          "created_at": "2026-11-28T11:15:28.392087+00:00"
+        },
+        {
+          "id": 23,
+          "created_at": "2026-11-28T11:15:28.390831+00:00"
+        },
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        },
+        {
+          "id": 9,
+          "created_at": "2026-11-28T11:15:28.371495+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 201,
+    "response_body": {
+      "total": 22,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 29,
+          "created_at": "2026-11-28T11:15:28.398779+00:00"
+        },
+        {
+          "id": 28,
+          "created_at": "2026-11-28T11:15:28.397475+00:00"
+        },
+        {
+          "id": 27,
+          "created_at": "2026-11-28T11:15:28.396010+00:00"
+        },
+        {
+          "id": 26,
+          "created_at": "2026-11-28T11:15:28.394631+00:00"
+        },
+        {
+          "id": 25,
+          "created_at": "2026-11-28T11:15:28.393350+00:00"
+        },
+        {
+          "id": 24,
+          "created_at": "2026-11-28T11:15:28.392087+00:00"
+        },
+        {
+          "id": 23,
+          "created_at": "2026-11-28T11:15:28.390831+00:00"
+        },
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "total": 22,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 29,
+          "created_at": "2026-11-28T11:15:28.398779+00:00"
+        },
+        {
+          "id": 28,
+          "created_at": "2026-11-28T11:15:28.397475+00:00"
+        },
+        {
+          "id": 27,
+          "created_at": "2026-11-28T11:15:28.396010+00:00"
+        },
+        {
+          "id": 26,
+          "created_at": "2026-11-28T11:15:28.394631+00:00"
+        },
+        {
+          "id": 25,
+          "created_at": "2026-11-28T11:15:28.393350+00:00"
+        },
+        {
+          "id": 24,
+          "created_at": "2026-11-28T11:15:28.392087+00:00"
+        },
+        {
+          "id": 23,
+          "created_at": "2026-11-28T11:15:28.390831+00:00"
+        },
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "total": 7,
+      "history_limit": 5,
+      "visits": [
+        {
+          "id": 7,
+          "created_at": "2026-11-28T11:15:28.367592+00:00"
+        },
+        {
+          "id": 6,
+          "created_at": "2026-11-28T11:15:28.366020+00:00"
+        },
+        {
+          "id": 5,
+          "created_at": "2026-11-28T11:15:28.364571+00:00"
+        },
+        {
+          "id": 4,
+          "created_at": "2026-11-28T11:15:28.363260+00:00"
+        },
+        {
+          "id": 3,
+          "created_at": "2026-11-28T11:15:28.361769+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "total": 22,
+      "history_limit": 20,
+      "visits": [
+        {
+          "id": 29,
+          "created_at": "2026-11-28T11:15:28.398779+00:00"
+        },
+        {
+          "id": 28,
+          "created_at": "2026-11-28T11:15:28.397475+00:00"
+        },
+        {
+          "id": 27,
+          "created_at": "2026-11-28T11:15:28.396010+00:00"
+        },
+        {
+          "id": 26,
+          "created_at": "2026-11-28T11:15:28.394631+00:00"
+        },
+        {
+          "id": 25,
+          "created_at": "2026-11-28T11:15:28.393350+00:00"
+        },
+        {
+          "id": 24,
+          "created_at": "2026-11-28T11:15:28.392087+00:00"
+        },
+        {
+          "id": 23,
+          "created_at": "2026-11-28T11:15:28.390831+00:00"
+        },
+        {
+          "id": 22,
+          "created_at": "2026-11-28T11:15:28.389570+00:00"
+        },
+        {
+          "id": 21,
+          "created_at": "2026-11-28T11:15:28.388067+00:00"
+        },
+        {
+          "id": 20,
+          "created_at": "2026-11-28T11:15:28.386533+00:00"
+        },
+        {
+          "id": 19,
+          "created_at": "2026-11-28T11:15:28.385047+00:00"
+        },
+        {
+          "id": 18,
+          "created_at": "2026-11-28T11:15:28.383846+00:00"
+        },
+        {
+          "id": 17,
+          "created_at": "2026-11-28T11:15:28.382461+00:00"
+        },
+        {
+          "id": 16,
+          "created_at": "2026-11-28T11:15:28.381169+00:00"
+        },
+        {
+          "id": 15,
+          "created_at": "2026-11-28T11:15:28.379914+00:00"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-11-28T11:15:28.378550+00:00"
+        },
+        {
+          "id": 13,
+          "created_at": "2026-11-28T11:15:28.377357+00:00"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-11-28T11:15:28.376101+00:00"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-11-28T11:15:28.374745+00:00"
+        },
+        {
+          "id": 10,
+          "created_at": "2026-11-28T11:15:28.373235+00:00"
+        }
+      ]
     }
   },
   {
@@ -433,6 +3880,19 @@
     }
   },
   {
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/visits",
+    "headers": {
+      "Authorization": "Bearer ",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 401,
+    "response_body": {
+      "error": "invalid_token"
+    }
+  },
+  {
     "method": "POST",
     "url": "http://127.0.0.1:18080/tickets",
     "headers": {
@@ -440,13 +3900,40 @@
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Forged",
+      "title": "Broken scooter",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
       "tenant_id": "B"
     },
     "status": 400,
     "response_body": {
-      "error": "provide_title_only",
-      "max_length": 200
+      "error": "required_text_fields",
+      "fields_and_max_lengths": {
+        "title": 200,
+        "customer": 100,
+        "contact": 200,
+        "address": 300,
+        "description": 2000
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets/bf026dce-bd2c-413e-9695-680ac0077051/photos",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "not-base64"
+    },
+    "status": 400,
+    "response_body": {
+      "error": "invalid_base64"
     }
   },
   {
@@ -463,6 +3950,9 @@
       "name": "Kopatych Repair",
       "plan": "plus",
       "allowance": 10,
+      "photo_limit": 3,
+      "visit_history_limit": 20,
+      "total_visits": 22,
       "used": 4
     }
   },
@@ -470,134 +3960,243 @@
     "method": "POST",
     "url": "http://127.0.0.1:18080/tickets",
     "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
       "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
+      "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Concurrent 0"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "d19d2506-cd3e-4bf8-94b1-fc8723a45d4e",
-      "title": "Concurrent 0",
-      "status": "open"
-    }
-  },
-  {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
-      "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
-    },
-    "request_body": {
-      "title": "Concurrent 5"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "06d572a4-2917-4903-b689-22a5f57ba077",
-      "title": "Concurrent 5",
-      "status": "open"
-    }
-  },
-  {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
-      "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
-    },
-    "request_body": {
-      "title": "Concurrent 9"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "f6239591-a186-4b42-a6b4-ec46b850b3ae",
-      "title": "Concurrent 9",
-      "status": "open"
-    }
-  },
-  {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
-      "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
-    },
-    "request_body": {
-      "title": "Concurrent 6"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "05966871-9dda-448c-94f8-56ef9a4810c5",
-      "title": "Concurrent 6",
-      "status": "open"
-    }
-  },
-  {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
-      "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
-    },
-    "request_body": {
-      "title": "Concurrent 2"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "7f8a7965-8956-4bbc-9fb5-27814d2ff0d7",
-      "title": "Concurrent 2",
-      "status": "open"
-    }
-  },
-  {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
-      "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
-    },
-    "request_body": {
-      "title": "Concurrent 1"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "0fe2485e-05f5-476a-bb86-474e553aec00",
       "title": "Concurrent 1",
-      "status": "open"
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "7e7ed4f1-5ec4-4954-a277-e262da7e3ad4",
+      "title": "Concurrent 1",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.407799+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.407799+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
     }
   },
   {
     "method": "POST",
     "url": "http://127.0.0.1:18080/tickets",
     "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
       "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
+      "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Concurrent 7"
+      "title": "Concurrent 5",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "3a266bed-3a09-4229-a94b-8d5de32871fe",
+      "title": "Concurrent 5",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.411730+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.411730+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 8",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "b5401bd1-a457-483a-b4c8-b747bbe4dab5",
+      "title": "Concurrent 8",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.412688+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.412688+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 2",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "a08af784-2588-4547-b751-c933d3a1c395",
+      "title": "Concurrent 2",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.417056+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.417056+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 0",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "950c5665-ac1a-4f06-85d3-34a64414b483",
+      "title": "Concurrent 0",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.427619+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.427619+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 4",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "00282068-42d1-4035-9fe1-de7957a4fa66",
+      "title": "Concurrent 4",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T11:15:28.431268+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T11:15:28.431268+00:00"
+        }
+      ],
+      "next_statuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 6",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
     },
     "status": 409,
     "response_body": {
@@ -610,14 +4209,15 @@
     "method": "POST",
     "url": "http://127.0.0.1:18080/tickets",
     "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
       "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
+      "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Concurrent 8"
+      "title": "Concurrent 3",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
     },
     "status": 409,
     "response_body": {
@@ -630,14 +4230,15 @@
     "method": "POST",
     "url": "http://127.0.0.1:18080/tickets",
     "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
       "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
+      "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Concurrent 4"
+      "title": "Concurrent 9",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
     },
     "status": 409,
     "response_body": {
@@ -650,14 +4251,15 @@
     "method": "POST",
     "url": "http://127.0.0.1:18080/tickets",
     "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
       "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
+      "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Concurrent 3"
+      "title": "Concurrent 7",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
     },
     "status": 409,
     "response_body": {
@@ -680,6 +4282,9 @@
       "name": "Kopatych Repair",
       "plan": "plus",
       "allowance": 10,
+      "photo_limit": 3,
+      "visit_history_limit": 20,
+      "total_visits": 22,
       "used": 10
     }
   }

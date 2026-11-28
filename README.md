@@ -1,12 +1,14 @@
 # Pin’s Repair Bureau — Practical Work 6
 
-A small repair-ticket service with a Smeshariki theme. The test customers are two independent organisations: Pin Repair (A) and Kopatych Repair (B). Krosh and Hedgehog appear only in synthetic ticket titles; they are not tenants. A workshop creates a repair request, reads it and closes it when the repair is finished. Both workshops use the same Python application and SQLite database.
+A small repair service with a Smeshariki theme. A customer sends a description and photos before bringing anything to the workshop. The workshop reviews the request, accepts or rejects it, picks up the item, repairs it and returns it.
 
-This is a local coursework demo. All records and tokens are synthetic. AI was used to implement and test Practical Work 6, as allowed by the assignment.
+Two independent organisations use the same Python application and SQLite database: Pin Repair (A) and Kopatych Repair (B). Krosh and Hedgehog are fictional customers in the test data, not tenants.
 
-## Run with Docker
+This is a local coursework demo. All credentials and records are synthetic. AI was used to implement and test Practical Work 6, as allowed by the assignment.
 
-You need Docker and Python 3 on the host (Python is only needed for the test script). No pip packages are required.
+## Build and run
+
+You need Docker. Python 3 on the host is only needed to run the checks. No pip packages are required.
 
 ```sh
 docker build -t cloud-work6-tickets:local .
@@ -14,51 +16,93 @@ docker run -d --name cloud-work6-tickets -p 127.0.0.1:8080:8080 --mount source=c
 curl http://127.0.0.1:8080/health
 ```
 
-On its first start the application creates the tables and two tenants. Tickets start empty. Restarting the container keeps the data in the Docker volume. Seeding is idempotent and does not overwrite existing tenants.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080) in a browser. Select a workshop and open it using the displayed demo token. Submit a request, optionally attach photos, then use the buttons in its card to move it through repair or reject it with a reason. The status filter helps separate new, active, returned and rejected requests.
 
-| Organisation | Plan | Maximum stored tickets | Test token |
-| --- | --- | --- | --- |
-| Pin Repair (A) | basic | 3 | `demo-token-a` |
-| Kopatych Repair (B) | plus | 10 | `demo-token-b` |
+On its first start the service creates tables and the two tenants; tickets and visits start empty. No separate seed command is needed. The Docker volume keeps tickets, photos, status history and analytics between starts. Starting again does not erase records. Databases from the earlier title-only prototype are migrated on startup; old `open` records become `submitted` and old `closed` records become `returned`. Historical fields that did not exist remain empty.
 
-The limit counts all stored tickets, including closed ones. It is not a monthly limit. There is no delete operation or payment integration in this prototype.
+To update an existing demo container, rebuild the image, remove only the old container with `docker rm -f cloud-work6-tickets`, then repeat the run command with the same volume.
 
-## Try the workflow
+## Plans and demo credentials
 
-```sh
-curl -i -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' -d '{"title":"Krosh: broken scooter"}' http://127.0.0.1:8080/tickets
-curl -i -H 'Authorization: Bearer demo-token-a' http://127.0.0.1:8080/tickets
-curl -i -H 'Authorization: Bearer demo-token-b' -H 'Content-Type: application/json' -d '{"title":"Hedgehog: broken torch"}' http://127.0.0.1:8080/tickets
-curl -i -H 'Authorization: Bearer demo-token-b' http://127.0.0.1:8080/me
+| Organisation | Plan | Stored tickets | Photos per ticket | Recent website visits retained | Token |
+| --- | --- | --- | --- | --- | --- |
+| Pin Repair (A) | basic | 3 | 1 | 5 | `demo-token-a` |
+| Kopatych Repair (B) | plus | 10 | 3 | 20 | `demo-token-b` |
+
+Each photo can be up to 1 MiB, in PNG, JPEG or WebP format. Uploads use JSON with base64 data. The server checks the declared type, file signature, size and plan allowance. These are basic demo checks, not a complete image decoder or malware scanner.
+
+The ticket limit counts every stored ticket, including returned and rejected ones. It does not reset each month. The next create request returns HTTP 409 without adding a record. Extra photos also return 409 without adding a photo. There is no delete operation or payment integration.
+
+For website visits, the total counter keeps increasing while only the latest 5 or 20 timestamps are stored. Older timestamps are removed on the next visit. A visit means opening the authenticated demo workspace, including reloading the page with an active session. It does not mean a unique person. Refreshing the ticket list does not add a visit. This is a simple first-party counter called by the page, not a full analytics system.
+
+## Workflow and API
+
+Each new ticket stores a title, customer name, contact, pickup/return address, description, tenant ID and creation time. Photos and timestamped status updates are linked to it.
+
+The accepted route is:
+
+```text
+submitted → accepted → picked_up → repairing → ready → returned
 ```
 
-Copy an ID from the create response and replace `TICKET_ID` below:
-
-```sh
-curl -i -H 'Authorization: Bearer demo-token-a' http://127.0.0.1:8080/tickets/TICKET_ID
-curl -i -X PATCH -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' -d '{"status":"closed"}' http://127.0.0.1:8080/tickets/TICKET_ID
-```
+Alternatively, `submitted → rejected` ends the request before pickup. Rejection requires a reason. Other updates can have a note. Skipping stages or changing a finished request returns 409. Photos can be added while a ticket is still `submitted`; photos are optional so a request can also be reviewed from its description.
 
 | Method and path | Result |
 | --- | --- |
+| `GET /` | Demo page |
 | `GET /health` | Public health check |
-| `GET /me` | Current organisation, plan, allowance and usage |
-| `POST /tickets` | Create ticket with a `title`; returns 201 |
-| `GET /tickets` | List own tickets |
-| `GET /tickets/{id}` | Read own ticket |
-| `PATCH /tickets/{id}` | Set own ticket status to `open` or `closed` |
+| `GET /me` | Own organisation, plan, limits and ticket usage |
+| `POST /tickets` | Submit a request; returns 201 |
+| `GET /tickets` | List own requests with history and photo metadata |
+| `GET /tickets/{id}` | Read own request |
+| `PATCH /tickets/{id}` | Update status, with optional `note` |
+| `POST /tickets/{id}/photos` | Attach a photo; returns 201 |
+| `GET /tickets/{id}/photos/{photo_id}` | Read own photo as base64 JSON |
+| `POST /visits` | Record one visit to own workshop page; returns 201 |
+| `GET /visits` | Own total visits and retained timestamps |
 
-A missing or unknown token returns 401. An unknown ticket and another organisation's ticket both return 404 with the same body. Invalid input returns 400. Creating a ticket after the allowance is used returns 409, for example:
+All API routes other than health and the static page require `Authorization: Bearer <token>`.
 
-```json
-{"error":"plan_limit_reached","limit":3,"used":3}
+Create a request as A:
+
+```sh
+curl -i -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' -d '{"title":"Krosh scooter","customer":"Krosh","contact":"krosh@example.test","address":"Synthetic address: Daisy Valley 1","description":"The wheel is stuck. Please review before pickup."}' http://127.0.0.1:8080/tickets
 ```
 
-The token is looked up on the server; the request cannot choose a tenant ID. All ticket queries include the verified tenant ID. The count and insert run in one `BEGIN IMMEDIATE` transaction so concurrent requests cannot overrun the allowance.
+List B’s requests and check A’s usage:
+
+```sh
+curl -i -H 'Authorization: Bearer demo-token-b' http://127.0.0.1:8080/tickets
+curl -i -H 'Authorization: Bearer demo-token-a' http://127.0.0.1:8080/me
+```
+
+Copy the ID from a create response and replace `TICKET_ID`. Accept the request:
+
+```sh
+curl -i -X PATCH -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' -d '{"status":"accepted","note":"Can fix this; pickup agreed"}' http://127.0.0.1:8080/tickets/TICKET_ID
+```
+
+Then use `picked_up`, `repairing`, `ready` and `returned` in that order. To decline a new request instead, use `{"status":"rejected","note":"No suitable tools for this repair"}`.
+
+To upload a synthetic test photo, save its JSON body to a file:
+
+```sh
+python3 - <<'PY'
+import json, runpy
+from pathlib import Path
+sample = runpy.run_path('tests/checks.py')['PHOTO']
+Path('/tmp/pin-photo.json').write_text(json.dumps(sample))
+PY
+curl -i -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' --data-binary @/tmp/pin-photo.json http://127.0.0.1:8080/tickets/TICKET_ID/photos
+```
+
+Do this while the ticket is still `submitted`. The test photo is a synthetic 1×1 PNG. To use your own demo image, replace its name, MIME type and base64 data; use fictional data only.
+
+A missing or unknown token returns 401. A ticket owned by another tenant returns the same 404 as an unknown ID. Photo endpoints check both the ticket owner and photo owner. The token selects the tenant on the server; sending a tenant ID cannot switch it. Database reads and writes are scoped to that tenant. Count-and-insert operations and status transitions use a SQLite write transaction so concurrent requests cannot exceed allowances or skip stages.
 
 ## Repeat the checks
 
-The checks require an empty ticket database. Use a separate temporary container so existing demo records are kept:
+The script requires a fresh database. Use a separate temporary container to keep your demo data:
 
 ```sh
 docker run -d --name cloud-work6-check -p 127.0.0.1:18080:8080 cloud-work6-tickets:local
@@ -67,16 +111,22 @@ BASE_URL=http://127.0.0.1:18080 python3 tests/checks.py
 docker rm -f cloud-work6-check
 ```
 
-Wait for the health endpoint to return `{"status":"ok"}` before running the script. Every assertion must pass for the command to exit successfully. Running it again requires a fresh check container.
+Wait for health to return `{"status":"ok"}` before running the script. A failed assertion exits with an error. Running the checks again requires a fresh container.
 
-The saved run is in [evidence/results.md](evidence/results.md). Full requests and responses, including the synthetic credentials, are in [evidence/http-transcript.json](evidence/http-transcript.json). Checks cover both workflows, rejected cross-tenant reads and updates, an unchanged B record, the plan boundary, invalid credentials, tenant spoofing and concurrent creates.
+Saved evidence:
 
-Before the theme rename, a separate [persistence check](evidence/persistence.json) created a ticket, removed the container, and started a new container using the same named volume. The ticket and usage count were preserved. The temporary container and volume were removed after that check.
+- [Results with expected and actual outcomes](evidence/results.md).
+- [Full HTTP requests and responses](evidence/http-transcript.json), including the synthetic tokens and test PNG.
+- [Test container and image identifiers](evidence/container.json).
+- [Persistence check](evidence/persistence.json).
+- [Browser check](evidence/browser-check.md) and [screenshot](evidence/browser-workflow.jpg).
 
-## Practical Work 5 and changes
+## Implementation changes and remaining submission item
 
-The independently written design brief for Practical Work 5 has not been supplied yet. It is not generated or included here. The user selected the repair-bureau topic. The implemented limits still need to be compared with the independently written brief. A final comparison of design and implementation still needs to be added after the brief is available.
+The first prototype only created and closed title-only tickets. After the user described the remote repair workflow, it was extended with customer/contact/address fields, descriptions, photo uploads, acceptance or rejection, pickup and return stages, status history, a browser page and visit statistics. Plans now differ in photo storage and retained visit history as well as the number of stored requests. The selected implementation limits are listed above.
 
-For this prototype, the implementation choices are a JSON API, SQLite, two preconfigured tokens and a limit on stored tickets. There is no frontend: the assignment permits an HTTP API. Demo tokens are hard-coded only for local coursework; this is not an authentication setup for a public service.
+The independently authored Practical Work 5 brief is still needed for the combined submission. The user has supplied rough notes, but the repository does not claim they are a finished 1–2 page design brief with its diagram and acceptance checks. A comparison with that final brief remains to be done.
 
-Task: [Cloud Computing, Practical Works 5–6](https://github.com/KOLBEEV/CloudComputing/blob/main/Practical%20Work%205-6/Task.md).
+This demo uses the same workshop token for customer and workshop actions. It does not implement separate customer accounts or staff roles. Test tokens are visible in the demo and hard-coded for local coursework. The page is served by Python’s standard HTTP server. It is meant to run locally, not as a public production service.
+
+Assignment: [Cloud Computing, Practical Works 5–6](https://github.com/KOLBEEV/CloudComputing/blob/main/Practical%20Work%205-6/Task.md).

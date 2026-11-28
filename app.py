@@ -1,20 +1,37 @@
-"""Small multi-tenant ticket API. All credentials and records are demo data."""
+"""Pin's repair bureau: a local coursework demo with synthetic credentials."""
+import base64
+import binascii
 import json
 import os
 import sqlite3
+from contextlib import contextmanager
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from uuid import uuid4
 
 DB = os.environ.get('DB_PATH', 'data/tickets.db')
 TOKENS = {'demo-token-a': 'A', 'demo-token-b': 'B'}
+NEXT = {'submitted': ['accepted', 'rejected'], 'accepted': ['picked_up'],
+        'picked_up': ['repairing'], 'repairing': ['ready'], 'ready': ['returned'],
+        'returned': [], 'rejected': []}
+MAX_PHOTO = 1024 * 1024
 
 
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+@contextmanager
 def connect():
     db = sqlite3.connect(DB, timeout=10)
     db.row_factory = sqlite3.Row
     db.execute('PRAGMA foreign_keys = ON')
-    return db
+    try:
+        with db:
+            yield db
+    finally:
+        db.close()
 
 
 def initialise():
@@ -25,88 +42,190 @@ def initialise():
             id TEXT PRIMARY KEY, name TEXT NOT NULL,
             plan TEXT NOT NULL, allowance INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS tickets (
-            id TEXT PRIMARY KEY,
-            tenant_id TEXT NOT NULL REFERENCES tenants(id),
-            title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open');
+            id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id),
+            title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'submitted');
         CREATE INDEX IF NOT EXISTS tickets_tenant ON tickets(tenant_id);
+        CREATE TABLE IF NOT EXISTS photos (
+            id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id),
+            ticket_id TEXT NOT NULL REFERENCES tickets(id), name TEXT NOT NULL,
+            mime_type TEXT NOT NULL, content BLOB NOT NULL);
+        CREATE TABLE IF NOT EXISTS events (
+            id INTEGER PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id),
+            ticket_id TEXT NOT NULL REFERENCES tickets(id), status TEXT NOT NULL,
+            note TEXT NOT NULL, created_at TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS visits (
+            id INTEGER PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id),
+            created_at TEXT NOT NULL);
         ''')
-        db.executemany('INSERT OR IGNORE INTO tenants VALUES (?, ?, ?, ?)', [
-            ('A', "Pin Repair", 'basic', 3),
-            ('B', "Kopatych Repair", 'plus', 10),
-        ])
+        # Keep databases from the first, simpler prototype usable.
+        additions = {'tenants': {'photo_limit': 'INTEGER NOT NULL DEFAULT 1',
+                                'visit_history_limit': 'INTEGER NOT NULL DEFAULT 5',
+                                'total_visits': 'INTEGER NOT NULL DEFAULT 0'},
+                     'tickets': {key: "TEXT NOT NULL DEFAULT ''" for key in
+                                 ('customer', 'contact', 'address', 'description', 'created_at')}}
+        for table, columns in additions.items():
+            existing = {row['name'] for row in db.execute(f'PRAGMA table_info({table})')}
+            for column, definition in columns.items():
+                if column not in existing:
+                    db.execute(f'ALTER TABLE {table} ADD COLUMN {column} {definition}')
+        db.executemany('INSERT OR IGNORE INTO tenants (id,name,plan,allowance) VALUES (?,?,?,?)',
+                       [('A', 'Pin Repair', 'basic', 3), ('B', 'Kopatych Repair', 'plus', 10)])
+        db.execute("UPDATE tenants SET photo_limit=3, visit_history_limit=20 WHERE plan='plus'")
+        db.execute("UPDATE tickets SET status='submitted' WHERE status='open'")
+        db.execute("UPDATE tickets SET status='returned' WHERE status='closed'")
+
+
+def ticket_view(db, row):
+    ticket = dict(row)
+    ticket.pop('tenant_id')
+    args = (row['tenant_id'], row['id'])
+    ticket['photos'] = [dict(r) for r in db.execute(
+        'SELECT id,name,mime_type,length(content) AS bytes FROM photos WHERE tenant_id=? AND ticket_id=? ORDER BY rowid', args)]
+    ticket['history'] = [dict(r) for r in db.execute(
+        'SELECT status,note,created_at FROM events WHERE tenant_id=? AND ticket_id=? ORDER BY id', args)]
+    ticket['next_statuses'] = NEXT[row['status']]
+    return ticket
 
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self, status, payload):
-        body = json.dumps(payload).encode()
+        body = json.dumps(payload, ensure_ascii=False).encode()
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
+        self.send_header('Cache-Control', 'no-store')
         self.end_headers()
         self.wfile.write(body)
 
     def body(self):
         try:
             length = int(self.headers.get('Content-Length', '0'))
-            if length < 1 or length > 16384:
+            if not 1 <= length <= 1500000:
                 raise ValueError()
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError()
             return data
         except (ValueError, UnicodeDecodeError):
-            self.reply(400, {'error': 'invalid_json'})
-            return None
+            self.reply(400, {'error': 'invalid_json_or_body_size'})
 
     def handle_api(self):
-        path = self.path.split('?', 1)[0].rstrip('/')
-        if self.command == 'GET' and path == '/health':
+        path = self.path.split('?', 1)[0].rstrip('/') or '/'
+        method = self.command
+        if method == 'GET' and path == '/':
+            body = Path(__file__).with_name('index.html').read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if method == 'GET' and path == '/health':
             return self.reply(200, {'status': 'ok'})
-        tenant = TOKENS.get(self.headers.get('Authorization', '').removeprefix('Bearer ')) if self.headers.get('Authorization', '').startswith('Bearer ') else None
+        auth = self.headers.get('Authorization', '')
+        tenant = TOKENS.get(auth[7:]) if auth.startswith('Bearer ') else None
         if tenant is None:
             return self.reply(401, {'error': 'invalid_token'})
         with connect() as db:
-            plan = db.execute('SELECT * FROM tenants WHERE id = ?', (tenant,)).fetchone()
-            if path == '/me' and self.command == 'GET':
-                count = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id = ?', (tenant,)).fetchone()[0]
+            plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant,)).fetchone()
+            if path == '/me' and method == 'GET':
+                count = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]
                 return self.reply(200, {**dict(plan), 'used': count})
+            if path == '/visits':
+                if method == 'POST':
+                    # Called once when the authenticated demo page opens.
+                    db.execute('BEGIN IMMEDIATE')
+                    db.execute('INSERT INTO visits (tenant_id,created_at) VALUES (?,?)', (tenant, now()))
+                    db.execute('UPDATE tenants SET total_visits=total_visits+1 WHERE id=?', (tenant,))
+                    db.execute('DELETE FROM visits WHERE tenant_id=? AND id NOT IN (SELECT id FROM visits WHERE tenant_id=? ORDER BY id DESC LIMIT ?)',
+                               (tenant, tenant, plan['visit_history_limit']))
+                    db.commit()
+                if method in ('GET', 'POST'):
+                    total = db.execute('SELECT total_visits FROM tenants WHERE id=?', (tenant,)).fetchone()[0]
+                    rows = db.execute('SELECT id,created_at FROM visits WHERE tenant_id=? ORDER BY id DESC', (tenant,))
+                    return self.reply(201 if method == 'POST' else 200,
+                                      {'total': total, 'history_limit': plan['visit_history_limit'], 'visits': [dict(r) for r in rows]})
             if path == '/tickets':
-                if self.command == 'GET':
-                    rows = db.execute('SELECT id, title, status FROM tickets WHERE tenant_id = ? ORDER BY rowid', (tenant,)).fetchall()
-                    return self.reply(200, {'tickets': [dict(row) for row in rows]})
-                if self.command == 'POST':
+                if method == 'GET':
+                    rows = db.execute('SELECT * FROM tickets WHERE tenant_id=? ORDER BY rowid DESC', (tenant,)).fetchall()
+                    return self.reply(200, {'tickets': [ticket_view(db, row) for row in rows]})
+                if method == 'POST':
                     data = self.body()
                     if data is None:
                         return
-                    title = data.get('title')
-                    if set(data) != {'title'} or not isinstance(title, str) or not 1 <= len(title.strip()) <= 200:
-                        return self.reply(400, {'error': 'provide_title_only', 'max_length': 200})
-                    # Serialise the count and insert, including concurrent requests.
+                    fields = {'title': 200, 'customer': 100, 'contact': 200, 'address': 300, 'description': 2000}
+                    if set(data) != set(fields) or any(not isinstance(data[k], str) or not 1 <= len(data[k].strip()) <= size for k, size in fields.items()):
+                        return self.reply(400, {'error': 'required_text_fields', 'fields_and_max_lengths': fields})
                     db.execute('BEGIN IMMEDIATE')
-                    used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id = ?', (tenant,)).fetchone()[0]
+                    used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]
                     if used >= plan['allowance']:
                         return self.reply(409, {'error': 'plan_limit_reached', 'limit': plan['allowance'], 'used': used})
-                    ticket = {'id': str(uuid4()), 'title': title.strip(), 'status': 'open'}
-                    db.execute('INSERT INTO tickets VALUES (?, ?, ?, ?)', (ticket['id'], tenant, ticket['title'], ticket['status']))
+                    ticket_id, stamp = str(uuid4()), now()
+                    db.execute('INSERT INTO tickets (id,tenant_id,title,status,customer,contact,address,description,created_at) VALUES (?,?,?,?,?,?,?,?,?)',
+                               (ticket_id, tenant, data['title'].strip(), 'submitted', data['customer'].strip(), data['contact'].strip(), data['address'].strip(), data['description'].strip(), stamp))
+                    db.execute('INSERT INTO events (tenant_id,ticket_id,status,note,created_at) VALUES (?,?,?,?,?)', (tenant, ticket_id, 'submitted', '', stamp))
                     db.commit()
-                    return self.reply(201, ticket)
-            if path.startswith('/tickets/') and path.count('/') == 2:
-                ticket_id = path.rsplit('/', 1)[1]
-                row = db.execute('SELECT id, title, status FROM tickets WHERE id = ? AND tenant_id = ?', (ticket_id, tenant)).fetchone()
+                    return self.reply(201, ticket_view(db, db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()))
+            parts = path.strip('/').split('/')
+            if len(parts) in (2, 3, 4) and parts[0] == 'tickets':
+                ticket_id = parts[1]
+                row = db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()
                 if row is None:
                     return self.reply(404, {'error': 'ticket_not_found'})
-                if self.command == 'GET':
-                    return self.reply(200, dict(row))
-                if self.command == 'PATCH':
-                    data = self.body()
-                    if data is None:
-                        return
-                    if set(data) != {'status'} or data['status'] not in ('open', 'closed'):
-                        return self.reply(400, {'error': 'status_must_be_open_or_closed'})
-                    db.execute('UPDATE tickets SET status = ? WHERE id = ? AND tenant_id = ?', (data['status'], ticket_id, tenant))
-                    db.commit()
-                    return self.reply(200, {**dict(row), 'status': data['status']})
-            self.reply(404, {'error': 'route_not_found'})
+                if len(parts) == 2:
+                    if method == 'GET':
+                        return self.reply(200, ticket_view(db, row))
+                    if method == 'PATCH':
+                        data = self.body()
+                        if data is None:
+                            return
+                        if not set(data) <= {'status', 'note'} or 'status' not in data or not isinstance(data['status'], str) or not isinstance(data.get('note', ''), str) or len(data.get('note', '')) > 1000:
+                            return self.reply(400, {'error': 'provide_status_and_optional_note'})
+                        note = data.get('note', '').strip()
+                        if data['status'] == 'rejected' and not note:
+                            return self.reply(400, {'error': 'rejection_reason_required'})
+                        db.execute('BEGIN IMMEDIATE')
+                        # Re-read after obtaining the lock: concurrent edits must not skip stages.
+                        current = db.execute('SELECT status FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()[0]
+                        if data['status'] not in NEXT[current]:
+                            return self.reply(409, {'error': 'invalid_status_transition', 'allowed': NEXT[current]})
+                        db.execute('UPDATE tickets SET status=? WHERE id=? AND tenant_id=?', (data['status'], ticket_id, tenant))
+                        db.execute('INSERT INTO events (tenant_id,ticket_id,status,note,created_at) VALUES (?,?,?,?,?)', (tenant, ticket_id, data['status'], note, now()))
+                        db.commit()
+                        return self.reply(200, ticket_view(db, db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()))
+                if len(parts) >= 3 and parts[2] == 'photos':
+                    if len(parts) == 3 and method == 'POST':
+                        data = self.body()
+                        if data is None:
+                            return
+                        if set(data) != {'name', 'mime_type', 'data_base64'} or not isinstance(data['name'], str) or not 1 <= len(data['name']) <= 120 or not isinstance(data['data_base64'], str) or data['mime_type'] not in ('image/png', 'image/jpeg', 'image/webp'):
+                            return self.reply(400, {'error': 'invalid_photo_fields'})
+                        try:
+                            raw = base64.b64decode(data['data_base64'], validate=True)
+                        except (ValueError, binascii.Error):
+                            return self.reply(400, {'error': 'invalid_base64'})
+                        signature_ok = (data['mime_type'] == 'image/png' and raw.startswith(b'\x89PNG\r\n\x1a\n') or
+                                        data['mime_type'] == 'image/jpeg' and raw.startswith(b'\xff\xd8\xff') or
+                                        data['mime_type'] == 'image/webp' and raw.startswith(b'RIFF') and raw[8:12] == b'WEBP')
+                        if not signature_ok or not 1 <= len(raw) <= MAX_PHOTO:
+                            return self.reply(400, {'error': 'photo_must_be_png_jpeg_webp_up_to_1mb'})
+                        db.execute('BEGIN IMMEDIATE')
+                        current = db.execute('SELECT status FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()[0]
+                        if current != 'submitted':
+                            return self.reply(409, {'error': 'photos_only_before_review'})
+                        used = db.execute('SELECT COUNT(*) FROM photos WHERE ticket_id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()[0]
+                        if used >= plan['photo_limit']:
+                            return self.reply(409, {'error': 'photo_limit_reached', 'limit': plan['photo_limit']})
+                        photo_id = str(uuid4())
+                        db.execute('INSERT INTO photos VALUES (?,?,?,?,?,?)', (photo_id, tenant, ticket_id, data['name'], data['mime_type'], raw))
+                        db.commit()
+                        return self.reply(201, {'id': photo_id, 'name': data['name'], 'mime_type': data['mime_type'], 'bytes': len(raw)})
+                    if len(parts) == 4 and method == 'GET':
+                        photo = db.execute('SELECT * FROM photos WHERE id=? AND ticket_id=? AND tenant_id=?', (parts[3], ticket_id, tenant)).fetchone()
+                        if photo is None:
+                            return self.reply(404, {'error': 'photo_not_found'})
+                        return self.reply(200, {'id': photo['id'], 'name': photo['name'], 'mime_type': photo['mime_type'], 'data_base64': base64.b64encode(photo['content']).decode()})
+            return self.reply(404, {'error': 'route_not_found'})
 
     do_GET = handle_api
     do_POST = handle_api
