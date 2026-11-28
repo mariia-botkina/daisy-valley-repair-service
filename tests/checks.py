@@ -33,7 +33,7 @@ def run():
     for tenant in ('A', 'B'):
         assert call(tenant, 'GET', '/tickets')['tickets'] == [], 'Use a fresh database for these checks'
     for tenant in ('A', 'B'):
-        created = call(tenant, 'POST', '/tickets', {'title': f'Fix printer {tenant}'}, 201)
+        created = call(tenant, 'POST', '/tickets', {'title': 'Krosh: broken scooter' if tenant == 'A' else 'Hedgehog: broken torch'}, 201)
         assert call(tenant, 'GET', '/tickets/' + created['id']) == created
         closed = call(tenant, 'PATCH', '/tickets/' + created['id'], {'status': 'closed'})
         assert closed['status'] == 'closed'

@@ -1,6 +1,6 @@
 # Container test results
 
-Run: 2026-11-28T10:59:46.349936+00:00
+Run: 2026-11-28T11:06:12.715690+00:00
 Target: http://127.0.0.1:18080
 
 | Check | Expected | Actual | Result |

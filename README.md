@@ -1,6 +1,6 @@
-# Workshop tickets — Practical Work 6
+# Pin’s Repair Bureau — Practical Work 6
 
-A small ticket API for two workshops. A workshop creates a repair request, reads it and closes it when the repair is finished. Both workshops use the same Python application and SQLite database.
+A small repair-ticket service with a Smeshariki theme. The test customers are two independent organisations: Pin Repair (A) and Kopatych Repair (B). Krosh and Hedgehog appear only in synthetic ticket titles; they are not tenants. A workshop creates a repair request, reads it and closes it when the repair is finished. Both workshops use the same Python application and SQLite database.
 
 This is a local coursework demo. All records and tokens are synthetic. AI was used to implement and test Practical Work 6, as allowed by the assignment.
 
@@ -18,17 +18,17 @@ On its first start the application creates the tables and two tenants. Tickets s
 
 | Organisation | Plan | Maximum stored tickets | Test token |
 | --- | --- | --- | --- |
-| Workshop A | basic | 3 | `demo-token-a` |
-| Workshop B | plus | 10 | `demo-token-b` |
+| Pin Repair (A) | basic | 3 | `demo-token-a` |
+| Kopatych Repair (B) | plus | 10 | `demo-token-b` |
 
 The limit counts all stored tickets, including closed ones. It is not a monthly limit. There is no delete operation or payment integration in this prototype.
 
 ## Try the workflow
 
 ```sh
-curl -i -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' -d '{"title":"Printer does not turn on"}' http://127.0.0.1:8080/tickets
+curl -i -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' -d '{"title":"Krosh: broken scooter"}' http://127.0.0.1:8080/tickets
 curl -i -H 'Authorization: Bearer demo-token-a' http://127.0.0.1:8080/tickets
-curl -i -H 'Authorization: Bearer demo-token-b' -H 'Content-Type: application/json' -d '{"title":"Replace keyboard"}' http://127.0.0.1:8080/tickets
+curl -i -H 'Authorization: Bearer demo-token-b' -H 'Content-Type: application/json' -d '{"title":"Hedgehog: broken torch"}' http://127.0.0.1:8080/tickets
 curl -i -H 'Authorization: Bearer demo-token-b' http://127.0.0.1:8080/me
 ```
 
@@ -71,11 +71,11 @@ Wait for the health endpoint to return `{"status":"ok"}` before running the scri
 
 The saved run is in [evidence/results.md](evidence/results.md). Full requests and responses, including the synthetic credentials, are in [evidence/http-transcript.json](evidence/http-transcript.json). Checks cover both workflows, rejected cross-tenant reads and updates, an unchanged B record, the plan boundary, invalid credentials, tenant spoofing and concurrent creates.
 
-A separate [persistence check](evidence/persistence.json) created a ticket, removed the container, and started a new container using the same named volume. The ticket and usage count were preserved. The temporary container and volume were removed after that check.
+Before the theme rename, a separate [persistence check](evidence/persistence.json) created a ticket, removed the container, and started a new container using the same named volume. The ticket and usage count were preserved. The temporary container and volume were removed after that check.
 
 ## Practical Work 5 and changes
 
-The independently written design brief for Practical Work 5 has not been supplied yet. It is not generated or included here. The workshop topic and limits in this implementation are provisional until compared with that brief. A final comparison of design and implementation still needs to be added after the brief is available.
+The independently written design brief for Practical Work 5 has not been supplied yet. It is not generated or included here. The user selected the repair-bureau topic. The implemented limits still need to be compared with the independently written brief. A final comparison of design and implementation still needs to be added after the brief is available.
 
 For this prototype, the implementation choices are a JSON API, SQLite, two preconfigured tokens and a limit on stored tickets. There is no frontend: the assignment permits an HTTP API. Demo tokens are hard-coded only for local coursework; this is not an authentication setup for a public service.
 

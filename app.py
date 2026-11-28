@@ -31,8 +31,8 @@ def initialise():
         CREATE INDEX IF NOT EXISTS tickets_tenant ON tickets(tenant_id);
         ''')
         db.executemany('INSERT OR IGNORE INTO tenants VALUES (?, ?, ?, ?)', [
-            ('A', 'Workshop A', 'basic', 3),
-            ('B', 'Workshop B', 'plus', 10),
+            ('A', "Pin Repair", 'basic', 3),
+            ('B', "Kopatych Repair", 'plus', 10),
         ])
 
 

@@ -33,18 +33,18 @@
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Fix printer A"
+      "title": "Krosh: broken scooter"
     },
     "status": 201,
     "response_body": {
-      "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
-      "title": "Fix printer A",
+      "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
+      "title": "Krosh: broken scooter",
       "status": "open"
     }
   },
   {
     "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets/1f325760-ea23-46bd-8e76-7915917cc0d7",
+    "url": "http://127.0.0.1:18080/tickets/03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
     "headers": {
       "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
@@ -52,14 +52,14 @@
     "request_body": null,
     "status": 200,
     "response_body": {
-      "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
-      "title": "Fix printer A",
+      "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
+      "title": "Krosh: broken scooter",
       "status": "open"
     }
   },
   {
     "method": "PATCH",
-    "url": "http://127.0.0.1:18080/tickets/1f325760-ea23-46bd-8e76-7915917cc0d7",
+    "url": "http://127.0.0.1:18080/tickets/03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
     "headers": {
       "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
@@ -69,8 +69,8 @@
     },
     "status": 200,
     "response_body": {
-      "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
-      "title": "Fix printer A",
+      "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
+      "title": "Krosh: broken scooter",
       "status": "closed"
     }
   },
@@ -86,8 +86,8 @@
     "response_body": {
       "tickets": [
         {
-          "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
-          "title": "Fix printer A",
+          "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
+          "title": "Krosh: broken scooter",
           "status": "closed"
         }
       ]
@@ -101,18 +101,18 @@
       "Content-Type": "application/json"
     },
     "request_body": {
-      "title": "Fix printer B"
+      "title": "Hedgehog: broken torch"
     },
     "status": 201,
     "response_body": {
-      "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
-      "title": "Fix printer B",
+      "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
+      "title": "Hedgehog: broken torch",
       "status": "open"
     }
   },
   {
     "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
     "headers": {
       "Authorization": "Bearer demo-token-b",
       "Content-Type": "application/json"
@@ -120,14 +120,14 @@
     "request_body": null,
     "status": 200,
     "response_body": {
-      "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
-      "title": "Fix printer B",
+      "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
+      "title": "Hedgehog: broken torch",
       "status": "open"
     }
   },
   {
     "method": "PATCH",
-    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
     "headers": {
       "Authorization": "Bearer demo-token-b",
       "Content-Type": "application/json"
@@ -137,8 +137,8 @@
     },
     "status": 200,
     "response_body": {
-      "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
-      "title": "Fix printer B",
+      "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
+      "title": "Hedgehog: broken torch",
       "status": "closed"
     }
   },
@@ -154,8 +154,8 @@
     "response_body": {
       "tickets": [
         {
-          "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
-          "title": "Fix printer B",
+          "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
+          "title": "Hedgehog: broken torch",
           "status": "closed"
         }
       ]
@@ -173,8 +173,8 @@
     "response_body": {
       "tickets": [
         {
-          "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
-          "title": "Fix printer B",
+          "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
+          "title": "Hedgehog: broken torch",
           "status": "closed"
         }
       ]
@@ -182,7 +182,7 @@
   },
   {
     "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
     "headers": {
       "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
@@ -195,7 +195,7 @@
   },
   {
     "method": "PATCH",
-    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
     "headers": {
       "Authorization": "Bearer demo-token-a",
       "Content-Type": "application/json"
@@ -210,7 +210,7 @@
   },
   {
     "method": "GET",
-    "url": "http://127.0.0.1:18080/tickets/e71f82ba-3b44-486a-a9b1-e8a589b74b92",
+    "url": "http://127.0.0.1:18080/tickets/e21dad7b-0796-400b-b9cb-e01d878324b3",
     "headers": {
       "Authorization": "Bearer demo-token-b",
       "Content-Type": "application/json"
@@ -218,8 +218,8 @@
     "request_body": null,
     "status": 200,
     "response_body": {
-      "id": "e71f82ba-3b44-486a-a9b1-e8a589b74b92",
-      "title": "Fix printer B",
+      "id": "e21dad7b-0796-400b-b9cb-e01d878324b3",
+      "title": "Hedgehog: broken torch",
       "status": "closed"
     }
   },
@@ -235,8 +235,8 @@
     "response_body": {
       "tickets": [
         {
-          "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
-          "title": "Fix printer A",
+          "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
+          "title": "Krosh: broken scooter",
           "status": "closed"
         }
       ]
@@ -254,7 +254,7 @@
     },
     "status": 201,
     "response_body": {
-      "id": "719e8cbd-3322-4bce-a857-a0f5d5bf2158",
+      "id": "d275b621-49c9-4357-a44f-63811f7d43cd",
       "title": "Test request 2",
       "status": "open"
     }
@@ -271,7 +271,7 @@
     },
     "status": 201,
     "response_body": {
-      "id": "9ee851dc-d1f1-412e-b797-7da55bb0da29",
+      "id": "132706cf-2ada-4fb5-8685-7f44bfed53ab",
       "title": "Test request 3",
       "status": "open"
     }
@@ -288,7 +288,7 @@
     },
     "status": 201,
     "response_body": {
-      "id": "06fa277b-6f8c-4ba6-b276-60f9c2579d1a",
+      "id": "a3be7ea9-d590-47b4-a5d4-eb36a538c4ef",
       "title": "Test request 2",
       "status": "open"
     }
@@ -305,7 +305,7 @@
     },
     "status": 201,
     "response_body": {
-      "id": "b8796ab7-75c3-4434-bb28-500131f10b39",
+      "id": "02b8a3e5-63fe-4099-b658-5a0903a13704",
       "title": "Test request 3",
       "status": "open"
     }
@@ -322,17 +322,17 @@
     "response_body": {
       "tickets": [
         {
-          "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
-          "title": "Fix printer A",
+          "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
+          "title": "Krosh: broken scooter",
           "status": "closed"
         },
         {
-          "id": "719e8cbd-3322-4bce-a857-a0f5d5bf2158",
+          "id": "d275b621-49c9-4357-a44f-63811f7d43cd",
           "title": "Test request 2",
           "status": "open"
         },
         {
-          "id": "9ee851dc-d1f1-412e-b797-7da55bb0da29",
+          "id": "132706cf-2ada-4fb5-8685-7f44bfed53ab",
           "title": "Test request 3",
           "status": "open"
         }
@@ -368,17 +368,17 @@
     "response_body": {
       "tickets": [
         {
-          "id": "1f325760-ea23-46bd-8e76-7915917cc0d7",
-          "title": "Fix printer A",
+          "id": "03c1b2b2-c2e8-4ac1-8b80-21961c49192f",
+          "title": "Krosh: broken scooter",
           "status": "closed"
         },
         {
-          "id": "719e8cbd-3322-4bce-a857-a0f5d5bf2158",
+          "id": "d275b621-49c9-4357-a44f-63811f7d43cd",
           "title": "Test request 2",
           "status": "open"
         },
         {
-          "id": "9ee851dc-d1f1-412e-b797-7da55bb0da29",
+          "id": "132706cf-2ada-4fb5-8685-7f44bfed53ab",
           "title": "Test request 3",
           "status": "open"
         }
@@ -397,7 +397,7 @@
     },
     "status": 201,
     "response_body": {
-      "id": "7c94885d-eec0-4363-a7eb-7f873e289af5",
+      "id": "ca6df07b-d7d3-4cb5-a592-618808fde3af",
       "title": "Fourth request",
       "status": "open"
     }
@@ -413,7 +413,7 @@
     "status": 200,
     "response_body": {
       "id": "B",
-      "name": "Workshop B",
+      "name": "Kopatych Repair",
       "plan": "plus",
       "allowance": 10,
       "used": 4
@@ -460,50 +460,10 @@
     "status": 200,
     "response_body": {
       "id": "B",
-      "name": "Workshop B",
+      "name": "Kopatych Repair",
       "plan": "plus",
       "allowance": 10,
       "used": 4
-    }
-  },
-  {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
-      "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
-    },
-    "request_body": {
-      "title": "Concurrent 1"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "f4170649-181c-4369-ac4d-52d2861869ae",
-      "title": "Concurrent 1",
-      "status": "open"
-    }
-  },
-  {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
-      "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
-    },
-    "request_body": {
-      "title": "Concurrent 9"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "c5a4878a-4195-43bc-9cb2-3d808e2acc7f",
-      "title": "Concurrent 9",
-      "status": "open"
     }
   },
   {
@@ -521,48 +481,8 @@
     },
     "status": 201,
     "response_body": {
-      "id": "66fa5004-b516-424b-ab98-61bb5fb0d7b4",
+      "id": "d19d2506-cd3e-4bf8-94b1-fc8723a45d4e",
       "title": "Concurrent 0",
-      "status": "open"
-    }
-  },
-  {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
-      "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
-    },
-    "request_body": {
-      "title": "Concurrent 2"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "ec369bbf-dcb8-4d91-8c9d-8b09f9710126",
-      "title": "Concurrent 2",
-      "status": "open"
-    }
-  },
-  {
-    "method": "POST",
-    "url": "http://127.0.0.1:18080/tickets",
-    "headers": {
-      "Content-length": "25",
-      "Host": "127.0.0.1:18080",
-      "User-agent": "Python-urllib/3.14",
-      "Authorization": "Bearer demo-token-b",
-      "Content-type": "application/json"
-    },
-    "request_body": {
-      "title": "Concurrent 3"
-    },
-    "status": 201,
-    "response_body": {
-      "id": "050c8dd8-7c87-4c43-8c9c-cc2df62b1885",
-      "title": "Concurrent 3",
       "status": "open"
     }
   },
@@ -581,8 +501,88 @@
     },
     "status": 201,
     "response_body": {
-      "id": "6a38b571-f6d6-406d-bfdc-f7d926aef518",
+      "id": "06d572a4-2917-4903-b689-22a5f57ba077",
       "title": "Concurrent 5",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 9"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "f6239591-a186-4b42-a6b4-ec46b850b3ae",
+      "title": "Concurrent 9",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 6"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "05966871-9dda-448c-94f8-56ef9a4810c5",
+      "title": "Concurrent 6",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 2"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "7f8a7965-8956-4bbc-9fb5-27814d2ff0d7",
+      "title": "Concurrent 2",
+      "status": "open"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/tickets",
+    "headers": {
+      "Content-length": "25",
+      "Host": "127.0.0.1:18080",
+      "User-agent": "Python-urllib/3.14",
+      "Authorization": "Bearer demo-token-b",
+      "Content-type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent 1"
+    },
+    "status": 201,
+    "response_body": {
+      "id": "0fe2485e-05f5-476a-bb86-474e553aec00",
+      "title": "Concurrent 1",
       "status": "open"
     }
   },
@@ -617,7 +617,7 @@
       "Content-type": "application/json"
     },
     "request_body": {
-      "title": "Concurrent 6"
+      "title": "Concurrent 8"
     },
     "status": 409,
     "response_body": {
@@ -657,7 +657,7 @@
       "Content-type": "application/json"
     },
     "request_body": {
-      "title": "Concurrent 8"
+      "title": "Concurrent 3"
     },
     "status": 409,
     "response_body": {
@@ -677,7 +677,7 @@
     "status": 200,
     "response_body": {
       "id": "B",
-      "name": "Workshop B",
+      "name": "Kopatych Repair",
       "plan": "plus",
       "allowance": 10,
       "used": 10
