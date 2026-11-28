@@ -1,8 +1,8 @@
-# Pin’s Repair Bureau — Practical Work 6
+# Daisy Valley Repair — Practical Work 6
 
 A small repair service with a Smeshariki theme. A customer sends a description and photos before bringing anything to the workshop. The workshop reviews the request, accepts or rejects it, picks up the item, repairs it and returns it.
 
-Two independent organisations use the same Python application and SQLite database: Pin Repair (A) and Kopatych Repair (B). Krosh and Hedgehog are fictional customers in the test data, not tenants.
+Daisy Valley Repair is the shared service name. Its two independent customer organisations use the same Python application and SQLite database: Pin’s Workshop (A) and Kopatych’s Workshop (B). Krosh and Hedgehog are fictional customers in the test data, not tenants. Pin’s Workshop is one workshop within the service, not the name of the whole service. Workshops do not share request data or inherit access to each other’s records.
 
 This is a local coursework demo. All credentials and records are synthetic. AI was used to implement and test Practical Work 6, as allowed by the assignment.
 
@@ -36,12 +36,20 @@ The script respects each plan’s ticket allowance and keeps existing records an
 
 The script also adds 12 fictional visits for A and 37 for B to demonstrate the 5/20 history retention difference. Existing totals are kept, and retained history is sorted by timestamp. Do not run this command on the fresh container used by the automated acceptance checks.
 
+The interface, seed data and dates are in English. For an existing database populated by the earlier Russian demo, run:
+
+```sh
+docker exec cloud-work6-tickets python translate_demo.py
+```
+
+This translates the known demo text without changing ticket IDs, statuses, event dates, images or counts. It is safe to repeat. Unrecognised Cyrillic text causes the transaction to stop rather than overwrite it. The legacy translation dictionary is only used for this explicit migration; fresh demo data is already English.
+
 ## Plans and demo credentials
 
 | Organisation | Plan | Stored tickets | Photos per ticket | Recent website visits retained | Token |
 | --- | --- | --- | --- | --- | --- |
-| Pin Repair (A) | basic | 3 | 1 | 5 | `demo-token-a` |
-| Kopatych Repair (B) | plus | 10 | 3 | 20 | `demo-token-b` |
+| Pin’s Workshop (A) | basic | 3 | 1 | 5 | `demo-token-a` |
+| Kopatych’s Workshop (B) | plus | 10 | 3 | 20 | `demo-token-b` |
 
 Each photo can be up to 1 MiB, in PNG, JPEG or WebP format. Uploads use JSON with base64 data. The server checks the declared type, file signature, size and plan allowance. These are basic demo checks, not a complete image decoder or malware scanner.
 
@@ -127,6 +135,8 @@ docker rm -f cloud-work6-check
 
 Wait for health to return `{"status":"ok"}` before running the script. A failed assertion exits with an error. Running the checks again requires a fresh container.
 
+Translation can be checked with `python3 tests/translation_check.py`. It uses a temporary legacy database and verifies state preservation.
+
 The seed can be checked independently without touching your demo database: `python3 tests/seed_check.py`. It uses temporary databases.
 
 Saved evidence:
@@ -136,7 +146,10 @@ Saved evidence:
 - [Test container and image identifiers](evidence/container.json).
 - [Demo seeding checks](evidence/seed-check.json), [populated cases](evidence/demo-data.json) and [screenshot](evidence/browser-demo-data.jpg).
 - [Persistence check](evidence/persistence.json).
-- [Browser check](evidence/browser-check.md), [workflow screenshot](evidence/browser-workflow.jpg) and [updated appearance](evidence/browser-redesign.jpg).
+- [Browser check](evidence/browser-check.md), [current English service](evidence/browser-english.jpg) and [English cases](evidence/browser-english-cases.jpg).
+- [English migration check](evidence/translation-check.json). Earlier screenshots are retained as historical evidence of the Russian prototype.
+
+See [submission-readiness.md](submission-readiness.md) for the requirement-by-requirement check and remaining submission items.
 
 ## Implementation changes and remaining submission item
 

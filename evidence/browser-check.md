@@ -20,3 +20,7 @@ On 28 November 2026 the demo was rebuilt with an inline SVG illustration of Pin,
 ## Populated demo
 
 The sample-data command was run on the existing demo volume. It kept the previous returned scooter, added two A cases and eight B cases, and skipped a third new A case to respect the 3-ticket allowance. The browser showed B’s eight cases, generated item illustrations, descriptions, last repair notes and different statuses. [Screenshot](browser-demo-data.jpg). Counts and isolation were also checked through the API: [demo-data.json](demo-data.json). The seed was separately checked for fresh and already-used databases and repeated runs: [seed-check.json](seed-check.json).
+
+## English service and workshop names
+
+The service is now **Daisy Valley Repair**, with **Pin’s Workshop** and **Kopatych’s Workshop** as separate tenants. The current interface, including errors, file-picker text and date formatting, is English. Existing demo tickets, customer details, notes and picture names were translated without resetting workflow state. A browser DOM check reported `language: en` and no Cyrillic text. List refresh still worked. Current screenshots: [service](browser-english.jpg), [cases](browser-english-cases.jpg). Earlier screenshots above are historical records from the Russian prototype, not the current interface.

@@ -1,8 +1,8 @@
 {
-  "container_id": "915f5c66d21d408867f55475ddfb0df11e6dbbfcb583ed83f0e0ec0130ae5605",
-  "image_id": "sha256:bb1ae998589abb06f36653b5d2e805383c1b36f63a1ceda56b44843b03424e7e",
+  "container_id": "839672b2cc9ac56b46dde4848b0f73cc6070d331e115c13e831326f247977bef",
+  "image_id": "sha256:5942c56c705d02d75a3ea2ef5b9b42033ec8d8ce7f64aca7eb47538076dfb0dd",
   "image": "cloud-work6-tickets:local",
-  "created": "2026-11-28T11:34:56.112758968Z",
+  "created": "2026-11-28T12:02:44.940423838Z",
   "status": "running",
   "ports": {
     "8080/tcp": [

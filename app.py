@@ -1,4 +1,4 @@
-"""Pin's repair bureau: a local coursework demo with synthetic credentials."""
+"""Daisy Valley Repair: a local coursework demo with synthetic credentials."""
 import base64
 import binascii
 import json
@@ -69,7 +69,7 @@ def initialise():
                 if column not in existing:
                     db.execute(f'ALTER TABLE {table} ADD COLUMN {column} {definition}')
         db.executemany('INSERT OR IGNORE INTO tenants (id,name,plan,allowance) VALUES (?,?,?,?)',
-                       [('A', 'Pin Repair', 'basic', 3), ('B', 'Kopatych Repair', 'plus', 10)])
+                       [('A', 'Pin’s Workshop', 'basic', 3), ('B', 'Kopatych’s Workshop', 'plus', 10)])
         db.execute("UPDATE tenants SET photo_limit=3, visit_history_limit=20 WHERE plan='plus'")
         db.execute("UPDATE tickets SET status='submitted' WHERE status='open'")
         db.execute("UPDATE tickets SET status='returned' WHERE status='closed'")

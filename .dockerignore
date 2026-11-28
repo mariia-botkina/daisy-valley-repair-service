@@ -3,3 +3,5 @@
 !Dockerfile
 !index.html
 !seed_demo.py
+!translate_demo.py
+!legacy_demo_translations.json
