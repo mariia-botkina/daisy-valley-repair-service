@@ -4,8 +4,33 @@ let authVersion = 0;
 let intakeSession = null;
 let pendingWorkshop = null;
 let myRequests = [];
+let receiptReady = false;
+
+function showView(view, updateHash = true) {
+  if (view === 'intake' && !intakeSession) view = 'home';
+  if (view === 'receipt' && (!receiptReady || !account)) view = 'account';
+  $('homeView').hidden = view !== 'home';
+  $('account-area').hidden = view !== 'account';
+  $('intake').hidden = view !== 'intake';
+  $('receipt').hidden = view !== 'receipt';
+  document.querySelectorAll('[data-nav]').forEach(link => {
+    if (link.dataset.nav === view) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (updateHash) {
+    const hash = {home: '#workshops', account: '#account-area', intake: '#intake', receipt: '#receipt'}[view];
+    history.replaceState(null, '', hash);
+    window.scrollTo(0, 0);
+  }
+}
+function applyLocation() {
+  const views = {'#account-area': 'account', '#intake': 'intake', '#receipt': 'receipt'};
+  showView(views[location.hash] || 'home', false);
+}
+window.addEventListener('hashchange', applyLocation);
 
 function toggleAuth(registering) {
+  $('guestAccount').querySelector('h1').textContent = registering ? 'Make yourself at home.' : 'Welcome back.';
   $('loginForm').hidden = registering;
   $('registerForm').hidden = !registering;
   $('showLogin').setAttribute('aria-pressed', String(!registering));
@@ -17,7 +42,7 @@ $('showRegister').onclick = () => toggleAuth(true);
 async function beginRequest(workshop) {
   if (!account) {
     pendingWorkshop = workshop;
-    $('account-area').scrollIntoView({block: 'start'});
+    showView('account');
     notice('Sign in or create an account to send a request.');
     return;
   }
@@ -29,9 +54,8 @@ async function beginRequest(workshop) {
   $('ticketForm').elements.customer.value = account.name;
   $('ticketForm').elements.contact.value = account.email;
   $('intakeTitle').textContent = 'Send a request to ' + workshop.name;
-  $('photoHint').textContent = `Up to ${workshop.photo_limit} pictures, 1 MiB each. You can add more before review.`;
-  $('intake').hidden = false;
-  $('intake').scrollIntoView({block: 'start'});
+  $('photoHint').textContent = `Up to ${workshop.photo_limit} ${workshop.photo_limit === 1 ? 'picture' : 'pictures'}, 1 MiB each. You can add more before review.`;
+  showView('intake');
   notice('Describe what happened. Your item stays with you until the workshop accepts it.');
 }
 async function loadDirectory() {
@@ -43,9 +67,12 @@ async function loadDirectory() {
       pin: 'Scooters, torches and small gadgets. Show Pin the problem before carrying anything over.',
       kopatych: 'Garden tools, household items and small repairs. Kopatych will review your request first.'
     };
-    card.append(el('h3', workshop.name), el('p', descriptions[workshop.slug]),
-      el('p', workshop.accepting_requests ? 'Accepting repair requests' : 'Not accepting new requests right now', 'availability'));
-    const button = el('button', 'Start a request');
+    card.dataset.workshop = workshop.slug;
+    const identity = el('div', undefined, 'workshop-identity');
+    identity.append(el('span', workshop.slug === 'pin' ? 'P' : 'K', 'workshop-avatar'), el('span', workshop.slug === 'pin' ? 'GADGETS & SMALL REPAIRS' : 'HOME & GARDEN', 'mini-label'));
+    card.append(identity, el('h3', workshop.name), el('p', descriptions[workshop.slug]),
+      el('p', workshop.accepting_requests ? 'Accepting requests' : 'Currently at capacity', 'availability'));
+    const button = el('button', workshop.accepting_requests ? 'Request a repair' : 'Not taking requests');
     button.type = 'button'; button.disabled = !workshop.accepting_requests;
     button.onclick = async () => {
       button.disabled = true;
@@ -59,6 +86,7 @@ async function loadDirectory() {
 function showAccount() {
   $('guestAccount').hidden = Boolean(account);
   $('accountDashboard').hidden = !account;
+  $('navAccount').textContent = account ? 'My requests' : 'My account';
   $('accountProfile').textContent = account ? `${account.name} · ${account.email}` : '';
 }
 async function loadRequests() {
@@ -78,14 +106,21 @@ function renderRequests() {
     const card = el('article'); card.id = 'request-' + ticket.id;
     const badge = el('p', labels[ticket.status], 'status customer-status');
     badge.dataset.status = ticket.status;
-    card.append(el('h3', ticket.title), badge,
+    const cardHeading = el('div', undefined, 'request-heading');
+    cardHeading.append(el('h3', ticket.title), badge);
+    card.append(cardHeading,
       el('p', 'Workshop: ' + ticket.workshop),
       el('p', 'Reference: DVR-' + ticket.id.slice(0, 8).toUpperCase(), 'request-reference'),
       el('p', ticket.description, 'request-body'));
+    card.dataset.status = ticket.status;
     const details = el('details');
     details.append(el('summary', 'Contact and pickup details'), el('p', 'Customer: ' + ticket.customer),
       el('p', 'Contact: ' + ticket.contact), el('p', 'Address: ' + ticket.address));
-    card.append(details, el('h3', 'Repair updates'), historyList(ticket));
+    const latest = ticket.history[ticket.history.length - 1];
+    if (latest && latest.note) card.append(el('p', latest.note, 'latest-update'));
+    const timeline = el('details');
+    timeline.append(el('summary', `Repair history · ${ticket.history.length} ${ticket.history.length === 1 ? 'update' : 'updates'}`), historyList(ticket));
+    card.append(details, timeline);
     const photos = el('div', undefined, 'customer-photos'); card.append(photos);
     showPictures(photos, ticket, '');
     if (ticket.status === 'submitted' && ticket.photos.length < ticket.photo_limit) {
@@ -130,7 +165,7 @@ async function authenticate(form, path) {
     account = result.account; authVersion++;
     form.reset(); showAccount();
     const imported = await importEarlierRequest();
-    await loadRequests();
+    await loadRequests(); showView('account');
     notice(imported ? 'Signed in. Your earlier repair request is now in your account.' : 'You are signed in. Your repair requests are saved here.');
     if (pendingWorkshop) {
       const workshop = pendingWorkshop; pendingWorkshop = null;
@@ -147,7 +182,7 @@ $('signOut').onclick = async () => {
     await request('/account/logout', 'POST');
     authVersion++; account = null; intakeSession = null; pendingWorkshop = null; myRequests = [];
     $('myRequests').replaceChildren(); $('receipt').hidden = true; $('intake').hidden = true;
-    $('ticketForm').reset(); showAccount(); notice('You have signed out.');
+    $('ticketForm').reset(); receiptReady = false; showAccount(); showView('account'); notice('You have signed out.');
   } catch (error) { notice(error.message, true); }
   finally { $('signOut').disabled = false; }
 };
@@ -156,7 +191,7 @@ $('refreshAccount').onclick = async () => {
   catch (error) { notice(error.message, true); }
 };
 $('accountFilter').onchange = renderRequests;
-$('changeWorkshop').onclick = () => { intakeSession = null; $('intake').hidden = true; notice('Choose a workshop above.'); };
+$('changeWorkshop').onclick = () => { intakeSession = null; showView('home'); notice('Choose a workshop.'); };
 $('ticketForm').onsubmit = async event => {
   event.preventDefault();
   if (!intakeSession || !account) return;
@@ -170,15 +205,15 @@ $('ticketForm').onsubmit = async event => {
     catch (error) { uploadError = error; }
     if (version !== authVersion || !account) return;
     $('receiptWorkshop').textContent = `${session.workshop.name} will review your request. Reference: DVR-${ticket.id.slice(0, 8).toUpperCase()}.`;
-    $('receipt').hidden = false; $('intake').hidden = true; intakeSession = null;
+    receiptReady = true; intakeSession = null;
     event.target.reset(); $('accountFilter').value = 'all';
     await loadRequests(); await loadDirectory();
-    $('receipt').scrollIntoView({block: 'start'});
+    showView('receipt');
     notice(uploadError ? 'Request sent. You can add any missing pictures in My requests. ' + uploadError.message : 'Request sent. You can follow it in My requests.', Boolean(uploadError));
   } catch (error) { if (version === authVersion) notice(error.message, true); }
   finally { button.disabled = false; }
 };
-$('viewNewRequest').onclick = () => $('account-area').scrollIntoView({block: 'start'});
+$('viewNewRequest').onclick = () => showView('account');
 decorateFileInput($('newPhotos'));
 async function initialiseCustomerPage() {
   await loadDirectory();
@@ -191,4 +226,5 @@ async function initialiseCustomerPage() {
     showAccount();
   }
 }
+applyLocation();
 initialiseCustomerPage().catch(error => notice(error.message, true));

@@ -16,7 +16,7 @@ docker run -d --name cloud-work6-tickets -p 127.0.0.1:8080:8080 --mount source=c
 curl http://127.0.0.1:8080/health
 ```
 
-Open [the customer site](http://127.0.0.1:8080/) or [the staff desk](http://127.0.0.1:8080/staff).
+Open [the customer site](http://127.0.0.1:8080/) or [the staff desk](http://127.0.0.1:8080/staff). The customer navigation switches between Workshops, the new-request form and My requests as separate screens. The interface uses a warm cream, green and terracotta palette.
 
 Startup creates the database and two configured workshops. A fresh database has no customer accounts or requests. Register through the customer page. The Docker volume keeps accounts, sessions, requests, pictures, status history and visit statistics. Startup does not reset data.
 
@@ -161,7 +161,8 @@ Evidence:
 - [10 account/customer checks](evidence/customer-results.json) and [HTTP transcript](evidence/customer-http-transcript.json), using synthetic accounts, runtime-generated passwords and redacted credential fields.
 - [Account persistence, session expiry, password storage and legacy import](evidence/account-persistence.json).
 - [Container identities](evidence/container.json), [seed checks](evidence/seed-check.json), [translation check](evidence/translation-check.json).
-- [Browser checks](evidence/browser-check.md): [account receipt](evidence/browser-account-receipt.jpg), [My requests after signing back in](evidence/browser-account-dashboard.jpg).
+- [Browser workflow checks](evidence/browser-check.md) and [current visual/navigation check](evidence/browser-warm-check.md).
+- Current appearance: [home](evidence/browser-warm-home.jpg), [account](evidence/browser-warm-account.jpg), [staff desk](evidence/browser-warm-staff.jpg), [submission receipt](evidence/browser-warm-receipt.jpg).
 
 Earlier screenshots and persistence reports are historical records of the former combined interface or key-based guest prototype.
 

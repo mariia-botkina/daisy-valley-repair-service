@@ -33,7 +33,9 @@ function render() {
     const card = el('article');
     const badge = el('p', labels[ticket.status], 'status');
     badge.dataset.status = ticket.status;
-    card.append(el('h3', ticket.title), badge, el('p', ticket.customer, 'ticket-customer'),
+    const cardHeading = el('div', undefined, 'request-heading');
+    cardHeading.append(el('h3', ticket.title), badge);
+    card.append(cardHeading, el('p', ticket.customer, 'ticket-customer'),
       el('p', ticket.description.split('\n')[0], 'ticket-summary'));
     const last = ticket.history[ticket.history.length - 1];
     if (last && last.note) card.append(el('p', 'Workshop note: ' + last.note, 'last-note'));
@@ -42,7 +44,7 @@ function render() {
       el('p', 'Contact: ' + ticket.contact), el('p', 'Pickup and return: ' + ticket.address),
       el('pre', ticket.description), el('small', 'ID: ' + ticket.id), historyList(ticket));
     card.append(details);
-    const photos = el('div'); card.append(photos);
+    const photos = el('div', undefined, 'staff-photos'); card.append(photos);
     showPictures(photos, ticket, current);
     if (ticket.next_statuses.length) {
       const form = el('form');

@@ -32,3 +32,7 @@ The current `/` page is a customer site, and `/staff` is the separate workshop d
 ## Account-based customer dashboard
 
 The current site replaces guest tracking keys with customer accounts. In the browser, a synthetic Nyusha account was registered. The prior watering-can request in that tab was automatically linked, retaining its image and acceptance history. A new alarm-clock request with a generated PNG was submitted; its receipt showed a short reference and a My requests button, with no secret key. Signing out cleared the displayed requests. After signing back in, both owned requests and their pictures were present. Screenshots: [receipt](browser-account-receipt.jpg), [dashboard](browser-account-dashboard.jpg). A synthetic account was created only in the local demo; its password is not included in published evidence. Fresh databases do not pre-create it. Earlier key-based screenshots are historical.
+
+## Warm workshop redesign
+
+The latest interface separates home, intake, receipt and account screens and uses the selected warm workshop style. See [the current visual check](browser-warm-check.md) and its screenshots. Earlier screenshots show previous iterations.
