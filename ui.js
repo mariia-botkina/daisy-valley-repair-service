@@ -31,6 +31,8 @@ async function request(path, method = 'GET', data, token = '') {
       staff_access_required: 'This action is only available to workshop staff.',
       ticket_not_found: 'This request was not found in your account.',
       workshop_not_accepting_requests: 'This workshop is not accepting new requests. Please choose another one.',
+      valid_plan_required: 'Choose Basic or Plus.',
+      plan_downgrade_blocked: `This workshop has ${result.used} active requests. The selected plan allows ${result.limit}. Finish or reject requests before switching.`,
       plan_limit_reached: 'The workshop’s request allowance is full. No request was created.',
       intake_already_submitted: 'This form has already been submitted. Check My requests.',
       photo_limit_reached: 'The picture allowance for this request has been reached.',

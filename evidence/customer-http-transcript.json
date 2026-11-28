@@ -235,20 +235,20 @@
     "credential": "account cookie and optional intake nonce",
     "status": 201,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "submitted",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [],
       "history": [
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -286,20 +286,20 @@
     "credential": "account cookie and optional intake nonce",
     "status": 201,
     "response": {
-      "id": "08d73780-f561-4725-b807-cab1732cee9a",
+      "id": "e51e1768-b2f6-456d-8a40-366eeaea8c2d",
       "title": "Alice torch",
       "status": "submitted",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.830777+00:00",
+      "created_at": "2026-11-28T13:50:56.054388+00:00",
       "photos": [],
       "history": [
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.830777+00:00"
+          "created_at": "2026-11-28T13:50:56.054388+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -337,20 +337,20 @@
     "credential": "account cookie and optional intake nonce",
     "status": 201,
     "response": {
-      "id": "b4ce1285-44dd-4590-bbb5-24f099789d41",
+      "id": "44001005-90c7-4a43-a582-b31246acb0cc",
       "title": "Bob clock",
       "status": "submitted",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.835784+00:00",
+      "created_at": "2026-11-28T13:50:56.058541+00:00",
       "photos": [],
       "history": [
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.835784+00:00"
+          "created_at": "2026-11-28T13:50:56.058541+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -388,20 +388,20 @@
     "credential": "account cookie and optional intake nonce",
     "status": 201,
     "response": {
-      "id": "8622a38e-228a-4690-b0fe-9da2e81e591a",
+      "id": "938d43b3-c9e3-49d5-aca0-0696452ff104",
       "title": "Carol watering can",
       "status": "submitted",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.839126+00:00",
+      "created_at": "2026-11-28T13:50:56.062907+00:00",
       "photos": [],
       "history": [
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.839126+00:00"
+          "created_at": "2026-11-28T13:50:56.062907+00:00"
         }
       ],
       "workshop": "Kopatych\u2019s Workshop",
@@ -439,20 +439,20 @@
     "credential": "account cookie and optional intake nonce",
     "status": 201,
     "response": {
-      "id": "5d621233-a278-4d85-a577-61354a8cde2b",
+      "id": "ce98e541-ef98-4b63-89db-509fe9b26e3a",
       "title": "Alice radio",
       "status": "submitted",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.841929+00:00",
+      "created_at": "2026-11-28T13:50:56.066742+00:00",
       "photos": [],
       "history": [
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.841929+00:00"
+          "created_at": "2026-11-28T13:50:56.066742+00:00"
         }
       ],
       "workshop": "Kopatych\u2019s Workshop",
@@ -469,20 +469,20 @@
     "response": {
       "tickets": [
         {
-          "id": "5d621233-a278-4d85-a577-61354a8cde2b",
+          "id": "ce98e541-ef98-4b63-89db-509fe9b26e3a",
           "title": "Alice radio",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.841929+00:00",
+          "created_at": "2026-11-28T13:50:56.066742+00:00",
           "photos": [],
           "history": [
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.841929+00:00"
+              "created_at": "2026-11-28T13:50:56.066742+00:00"
             }
           ],
           "workshop": "Kopatych\u2019s Workshop",
@@ -490,20 +490,20 @@
           "next_statuses": []
         },
         {
-          "id": "08d73780-f561-4725-b807-cab1732cee9a",
+          "id": "e51e1768-b2f6-456d-8a40-366eeaea8c2d",
           "title": "Alice torch",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.830777+00:00",
+          "created_at": "2026-11-28T13:50:56.054388+00:00",
           "photos": [],
           "history": [
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.830777+00:00"
+              "created_at": "2026-11-28T13:50:56.054388+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -511,20 +511,20 @@
           "next_statuses": []
         },
         {
-          "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+          "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
           "title": "Alice scooter",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.827043+00:00",
+          "created_at": "2026-11-28T13:50:56.049715+00:00",
           "photos": [],
           "history": [
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.827043+00:00"
+              "created_at": "2026-11-28T13:50:56.049715+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -536,7 +536,7 @@
   },
   {
     "method": "POST",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba/photos",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a/photos",
     "body": {
       "name": "test.png",
       "mime_type": "image/png",
@@ -545,7 +545,7 @@
     "credential": "account cookie and optional intake nonce",
     "status": 201,
     "response": {
-      "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+      "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
       "name": "test.png",
       "mime_type": "image/png",
       "bytes": 68
@@ -553,7 +553,7 @@
   },
   {
     "method": "POST",
-    "path": "/tickets/b4ce1285-44dd-4590-bbb5-24f099789d41/photos",
+    "path": "/tickets/44001005-90c7-4a43-a582-b31246acb0cc/photos",
     "body": {
       "name": "test.png",
       "mime_type": "image/png",
@@ -562,7 +562,7 @@
     "credential": "account cookie and optional intake nonce",
     "status": 201,
     "response": {
-      "id": "d889b360-4ec6-47eb-b22c-0d3bc0da5b47",
+      "id": "c5f0ec46-63c4-49f1-b77c-5df1ac947a87",
       "name": "test.png",
       "mime_type": "image/png",
       "bytes": 68
@@ -570,12 +570,12 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba/photos/5ba63aa0-b792-4aba-b529-553281a94032",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a/photos/6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 200,
     "response": {
-      "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+      "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
       "name": "test.png",
       "mime_type": "image/png",
       "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
@@ -590,17 +590,17 @@
     "response": {
       "tickets": [
         {
-          "id": "b4ce1285-44dd-4590-bbb5-24f099789d41",
+          "id": "44001005-90c7-4a43-a582-b31246acb0cc",
           "title": "Bob clock",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.835784+00:00",
+          "created_at": "2026-11-28T13:50:56.058541+00:00",
           "photos": [
             {
-              "id": "d889b360-4ec6-47eb-b22c-0d3bc0da5b47",
+              "id": "c5f0ec46-63c4-49f1-b77c-5df1ac947a87",
               "name": "test.png",
               "mime_type": "image/png",
               "bytes": 68
@@ -610,7 +610,7 @@
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.835784+00:00"
+              "created_at": "2026-11-28T13:50:56.058541+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -621,20 +621,20 @@
           ]
         },
         {
-          "id": "08d73780-f561-4725-b807-cab1732cee9a",
+          "id": "e51e1768-b2f6-456d-8a40-366eeaea8c2d",
           "title": "Alice torch",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.830777+00:00",
+          "created_at": "2026-11-28T13:50:56.054388+00:00",
           "photos": [],
           "history": [
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.830777+00:00"
+              "created_at": "2026-11-28T13:50:56.054388+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -645,17 +645,17 @@
           ]
         },
         {
-          "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+          "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
           "title": "Alice scooter",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.827043+00:00",
+          "created_at": "2026-11-28T13:50:56.049715+00:00",
           "photos": [
             {
-              "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+              "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
               "name": "test.png",
               "mime_type": "image/png",
               "bytes": 68
@@ -665,7 +665,7 @@
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.827043+00:00"
+              "created_at": "2026-11-28T13:50:56.049715+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -687,17 +687,17 @@
     "response": {
       "tickets": [
         {
-          "id": "b4ce1285-44dd-4590-bbb5-24f099789d41",
+          "id": "44001005-90c7-4a43-a582-b31246acb0cc",
           "title": "Bob clock",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.835784+00:00",
+          "created_at": "2026-11-28T13:50:56.058541+00:00",
           "photos": [
             {
-              "id": "d889b360-4ec6-47eb-b22c-0d3bc0da5b47",
+              "id": "c5f0ec46-63c4-49f1-b77c-5df1ac947a87",
               "name": "test.png",
               "mime_type": "image/png",
               "bytes": 68
@@ -707,7 +707,7 @@
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.835784+00:00"
+              "created_at": "2026-11-28T13:50:56.058541+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -719,7 +719,7 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/b4ce1285-44dd-4590-bbb5-24f099789d41",
+    "path": "/tickets/44001005-90c7-4a43-a582-b31246acb0cc",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 404,
@@ -729,7 +729,7 @@
   },
   {
     "method": "POST",
-    "path": "/tickets/b4ce1285-44dd-4590-bbb5-24f099789d41/photos",
+    "path": "/tickets/44001005-90c7-4a43-a582-b31246acb0cc/photos",
     "body": {
       "name": "test.png",
       "mime_type": "image/png",
@@ -743,7 +743,7 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/8622a38e-228a-4690-b0fe-9da2e81e591a",
+    "path": "/tickets/938d43b3-c9e3-49d5-aca0-0696452ff104",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 404,
@@ -753,7 +753,7 @@
   },
   {
     "method": "POST",
-    "path": "/tickets/8622a38e-228a-4690-b0fe-9da2e81e591a/photos",
+    "path": "/tickets/938d43b3-c9e3-49d5-aca0-0696452ff104/photos",
     "body": {
       "name": "test.png",
       "mime_type": "image/png",
@@ -767,7 +767,7 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/b4ce1285-44dd-4590-bbb5-24f099789d41/photos/d889b360-4ec6-47eb-b22c-0d3bc0da5b47",
+    "path": "/tickets/44001005-90c7-4a43-a582-b31246acb0cc/photos/c5f0ec46-63c4-49f1-b77c-5df1ac947a87",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 404,
@@ -777,7 +777,7 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba/photos/d889b360-4ec6-47eb-b22c-0d3bc0da5b47",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a/photos/c5f0ec46-63c4-49f1-b77c-5df1ac947a87",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 404,
@@ -794,17 +794,17 @@
     "response": {
       "tickets": [
         {
-          "id": "b4ce1285-44dd-4590-bbb5-24f099789d41",
+          "id": "44001005-90c7-4a43-a582-b31246acb0cc",
           "title": "Bob clock",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.835784+00:00",
+          "created_at": "2026-11-28T13:50:56.058541+00:00",
           "photos": [
             {
-              "id": "d889b360-4ec6-47eb-b22c-0d3bc0da5b47",
+              "id": "c5f0ec46-63c4-49f1-b77c-5df1ac947a87",
               "name": "test.png",
               "mime_type": "image/png",
               "bytes": 68
@@ -814,7 +814,7 @@
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.835784+00:00"
+              "created_at": "2026-11-28T13:50:56.058541+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -826,7 +826,7 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 401,
@@ -882,7 +882,7 @@
   },
   {
     "method": "PATCH",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": {
       "status": "accepted"
     },
@@ -932,22 +932,22 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "submitted",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -957,7 +957,7 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -967,7 +967,7 @@
   },
   {
     "method": "PATCH",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": {
       "status": "accepted",
       "note": "Customer-visible repair update"
@@ -975,17 +975,17 @@
     "credential": "staff token",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "accepted",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -995,12 +995,12 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1012,22 +1012,22 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "accepted",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -1037,12 +1037,12 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1052,7 +1052,7 @@
   },
   {
     "method": "PATCH",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": {
       "status": "picked_up",
       "note": "Customer-visible repair update"
@@ -1060,17 +1060,17 @@
     "credential": "staff token",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "picked_up",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -1080,17 +1080,17 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         },
         {
           "status": "picked_up",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.864868+00:00"
+          "created_at": "2026-11-28T13:50:56.089885+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1102,22 +1102,22 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "picked_up",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -1127,17 +1127,17 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         },
         {
           "status": "picked_up",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.864868+00:00"
+          "created_at": "2026-11-28T13:50:56.089885+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1147,7 +1147,7 @@
   },
   {
     "method": "PATCH",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": {
       "status": "repairing",
       "note": "Customer-visible repair update"
@@ -1155,17 +1155,17 @@
     "credential": "staff token",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "repairing",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -1175,22 +1175,22 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         },
         {
           "status": "picked_up",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.864868+00:00"
+          "created_at": "2026-11-28T13:50:56.089885+00:00"
         },
         {
           "status": "repairing",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.867970+00:00"
+          "created_at": "2026-11-28T13:50:56.092650+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1202,22 +1202,22 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "repairing",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -1227,22 +1227,22 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         },
         {
           "status": "picked_up",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.864868+00:00"
+          "created_at": "2026-11-28T13:50:56.089885+00:00"
         },
         {
           "status": "repairing",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.867970+00:00"
+          "created_at": "2026-11-28T13:50:56.092650+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1252,7 +1252,7 @@
   },
   {
     "method": "PATCH",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": {
       "status": "ready",
       "note": "Customer-visible repair update"
@@ -1260,17 +1260,17 @@
     "credential": "staff token",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "ready",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -1280,27 +1280,27 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         },
         {
           "status": "picked_up",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.864868+00:00"
+          "created_at": "2026-11-28T13:50:56.089885+00:00"
         },
         {
           "status": "repairing",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.867970+00:00"
+          "created_at": "2026-11-28T13:50:56.092650+00:00"
         },
         {
           "status": "ready",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.870030+00:00"
+          "created_at": "2026-11-28T13:50:56.095058+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1312,22 +1312,22 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "ready",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -1337,27 +1337,27 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         },
         {
           "status": "picked_up",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.864868+00:00"
+          "created_at": "2026-11-28T13:50:56.089885+00:00"
         },
         {
           "status": "repairing",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.867970+00:00"
+          "created_at": "2026-11-28T13:50:56.092650+00:00"
         },
         {
           "status": "ready",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.870030+00:00"
+          "created_at": "2026-11-28T13:50:56.095058+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1367,7 +1367,7 @@
   },
   {
     "method": "PATCH",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": {
       "status": "returned",
       "note": "Customer-visible repair update"
@@ -1375,17 +1375,17 @@
     "credential": "staff token",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "returned",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -1395,32 +1395,32 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         },
         {
           "status": "picked_up",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.864868+00:00"
+          "created_at": "2026-11-28T13:50:56.089885+00:00"
         },
         {
           "status": "repairing",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.867970+00:00"
+          "created_at": "2026-11-28T13:50:56.092650+00:00"
         },
         {
           "status": "ready",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.870030+00:00"
+          "created_at": "2026-11-28T13:50:56.095058+00:00"
         },
         {
           "status": "returned",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.872090+00:00"
+          "created_at": "2026-11-28T13:50:56.097501+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1430,22 +1430,22 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 200,
     "response": {
-      "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
       "title": "Alice scooter",
       "status": "returned",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.827043+00:00",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
       "photos": [
         {
-          "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
           "name": "test.png",
           "mime_type": "image/png",
           "bytes": 68
@@ -1455,32 +1455,32 @@
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.827043+00:00"
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
         },
         {
           "status": "accepted",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.862064+00:00"
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
         },
         {
           "status": "picked_up",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.864868+00:00"
+          "created_at": "2026-11-28T13:50:56.089885+00:00"
         },
         {
           "status": "repairing",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.867970+00:00"
+          "created_at": "2026-11-28T13:50:56.092650+00:00"
         },
         {
           "status": "ready",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.870030+00:00"
+          "created_at": "2026-11-28T13:50:56.095058+00:00"
         },
         {
           "status": "returned",
           "note": "Customer-visible repair update",
-          "created_at": "2026-11-28T12:51:54.872090+00:00"
+          "created_at": "2026-11-28T13:50:56.097501+00:00"
         }
       ],
       "workshop": "Pin\u2019s Workshop",
@@ -1490,7 +1490,7 @@
   },
   {
     "method": "PATCH",
-    "path": "/tickets/8622a38e-228a-4690-b0fe-9da2e81e591a",
+    "path": "/tickets/938d43b3-c9e3-49d5-aca0-0696452ff104",
     "body": {
       "status": "rejected",
       "note": "No suitable spare part"
@@ -1498,25 +1498,25 @@
     "credential": "staff token",
     "status": 200,
     "response": {
-      "id": "8622a38e-228a-4690-b0fe-9da2e81e591a",
+      "id": "938d43b3-c9e3-49d5-aca0-0696452ff104",
       "title": "Carol watering can",
       "status": "rejected",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.839126+00:00",
+      "created_at": "2026-11-28T13:50:56.062907+00:00",
       "photos": [],
       "history": [
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.839126+00:00"
+          "created_at": "2026-11-28T13:50:56.062907+00:00"
         },
         {
           "status": "rejected",
           "note": "No suitable spare part",
-          "created_at": "2026-11-28T12:51:54.874201+00:00"
+          "created_at": "2026-11-28T13:50:56.099853+00:00"
         }
       ],
       "workshop": "Kopatych\u2019s Workshop",
@@ -1526,34 +1526,186 @@
   },
   {
     "method": "GET",
-    "path": "/tickets/8622a38e-228a-4690-b0fe-9da2e81e591a",
+    "path": "/tickets/938d43b3-c9e3-49d5-aca0-0696452ff104",
     "body": null,
     "credential": "account cookie and optional intake nonce",
     "status": 200,
     "response": {
-      "id": "8622a38e-228a-4690-b0fe-9da2e81e591a",
+      "id": "938d43b3-c9e3-49d5-aca0-0696452ff104",
       "title": "Carol watering can",
       "status": "rejected",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.839126+00:00",
+      "created_at": "2026-11-28T13:50:56.062907+00:00",
       "photos": [],
       "history": [
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.839126+00:00"
+          "created_at": "2026-11-28T13:50:56.062907+00:00"
         },
         {
           "status": "rejected",
           "note": "No suitable spare part",
-          "created_at": "2026-11-28T12:51:54.874201+00:00"
+          "created_at": "2026-11-28T13:50:56.099853+00:00"
         }
       ],
       "workshop": "Kopatych\u2019s Workshop",
       "photo_limit": 3,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/me",
+    "body": null,
+    "credential": "staff token",
+    "status": 200,
+    "response": {
+      "id": "A",
+      "name": "Pin\u2019s Workshop",
+      "plan": "basic",
+      "allowance": 3,
+      "photo_limit": 1,
+      "visit_history_limit": 5,
+      "total_visits": 3,
+      "used": 2,
+      "stored": 3
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/workshops",
+    "body": null,
+    "credential": "account cookie and optional intake nonce",
+    "status": 200,
+    "response": {
+      "workshops": [
+        {
+          "slug": "pin",
+          "name": "Pin\u2019s Workshop",
+          "photo_limit": 1,
+          "accepting_requests": true
+        },
+        {
+          "slug": "kopatych",
+          "name": "Kopatych\u2019s Workshop",
+          "photo_limit": 3,
+          "accepting_requests": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/tickets/068ad715-1e28-4e9e-8ac5-df49c4b1418a",
+    "body": null,
+    "credential": "account cookie and optional intake nonce",
+    "status": 200,
+    "response": {
+      "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
+      "title": "Alice scooter",
+      "status": "returned",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T13:50:56.049715+00:00",
+      "photos": [
+        {
+          "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T13:50:56.049715+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible repair update",
+          "created_at": "2026-11-28T13:50:56.087459+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Customer-visible repair update",
+          "created_at": "2026-11-28T13:50:56.089885+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Customer-visible repair update",
+          "created_at": "2026-11-28T13:50:56.092650+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Customer-visible repair update",
+          "created_at": "2026-11-28T13:50:56.095058+00:00"
+        },
+        {
+          "status": "returned",
+          "note": "Customer-visible repair update",
+          "created_at": "2026-11-28T13:50:56.097501+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/customer/session",
+    "body": {
+      "workshop": "pin"
+    },
+    "credential": "account cookie and optional intake nonce",
+    "status": 201,
+    "response": {
+      "token": "[redacted]",
+      "workshop": {
+        "name": "Pin\u2019s Workshop",
+        "slug": "pin",
+        "photo_limit": 1
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/tickets",
+    "body": {
+      "title": "Replacement request",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "credential": "account cookie and optional intake nonce",
+    "status": 201,
+    "response": {
+      "id": "de3901f7-3c56-47bb-bb0f-1f6cf50bbe70",
+      "title": "Replacement request",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T13:50:56.105938+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T13:50:56.105938+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
       "next_statuses": []
     }
   },
@@ -1582,8 +1734,9 @@
       "allowance": 3,
       "photo_limit": 1,
       "visit_history_limit": 5,
-      "total_visits": 3,
-      "used": 3
+      "total_visits": 4,
+      "used": 3,
+      "stored": 4
     }
   },
   {
@@ -1610,6 +1763,18 @@
     }
   },
   {
+    "method": "PATCH",
+    "path": "/plan",
+    "body": {
+      "plan": "plus"
+    },
+    "credential": "account cookie and optional intake nonce",
+    "status": 403,
+    "response": {
+      "error": "staff_access_required"
+    }
+  },
+  {
     "method": "POST",
     "path": "/customer/session",
     "body": {
@@ -1630,7 +1795,7 @@
     "method": "POST",
     "path": "/tickets",
     "body": {
-      "title": "Concurrent account request 0",
+      "title": "Concurrent account request 1",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
@@ -1639,20 +1804,20 @@
     "credential": "account cookie and optional intake nonce",
     "status": 201,
     "response": {
-      "id": "37faaf5f-aea9-417a-ae84-b9e462992235",
-      "title": "Concurrent account request 0",
+      "id": "5d9034ab-48da-4f9b-a819-e7f8f1c4396f",
+      "title": "Concurrent account request 1",
       "status": "submitted",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
       "description": "The wheel is stuck. Please review before pickup.",
-      "created_at": "2026-11-28T12:51:54.880899+00:00",
+      "created_at": "2026-11-28T13:50:56.112648+00:00",
       "photos": [],
       "history": [
         {
           "status": "submitted",
           "note": "",
-          "created_at": "2026-11-28T12:51:54.880899+00:00"
+          "created_at": "2026-11-28T13:50:56.112648+00:00"
         }
       ],
       "workshop": "Kopatych\u2019s Workshop",
@@ -1664,7 +1829,7 @@
     "method": "POST",
     "path": "/tickets",
     "body": {
-      "title": "Concurrent account request 1",
+      "title": "Concurrent account request 0",
       "customer": "Krosh",
       "contact": "krosh@example.test",
       "address": "Synthetic address: Daisy Valley 1",
@@ -1685,20 +1850,20 @@
     "response": {
       "tickets": [
         {
-          "id": "37faaf5f-aea9-417a-ae84-b9e462992235",
-          "title": "Concurrent account request 0",
+          "id": "5d9034ab-48da-4f9b-a819-e7f8f1c4396f",
+          "title": "Concurrent account request 1",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.880899+00:00",
+          "created_at": "2026-11-28T13:50:56.112648+00:00",
           "photos": [],
           "history": [
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.880899+00:00"
+              "created_at": "2026-11-28T13:50:56.112648+00:00"
             }
           ],
           "workshop": "Kopatych\u2019s Workshop",
@@ -1706,41 +1871,20 @@
           "next_statuses": []
         },
         {
-          "id": "5d621233-a278-4d85-a577-61354a8cde2b",
-          "title": "Alice radio",
+          "id": "de3901f7-3c56-47bb-bb0f-1f6cf50bbe70",
+          "title": "Replacement request",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.841929+00:00",
+          "created_at": "2026-11-28T13:50:56.105938+00:00",
           "photos": [],
           "history": [
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.841929+00:00"
-            }
-          ],
-          "workshop": "Kopatych\u2019s Workshop",
-          "photo_limit": 3,
-          "next_statuses": []
-        },
-        {
-          "id": "08d73780-f561-4725-b807-cab1732cee9a",
-          "title": "Alice torch",
-          "status": "submitted",
-          "customer": "Krosh",
-          "contact": "krosh@example.test",
-          "address": "Synthetic address: Daisy Valley 1",
-          "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.830777+00:00",
-          "photos": [],
-          "history": [
-            {
-              "status": "submitted",
-              "note": "",
-              "created_at": "2026-11-28T12:51:54.830777+00:00"
+              "created_at": "2026-11-28T13:50:56.105938+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -1748,17 +1892,59 @@
           "next_statuses": []
         },
         {
-          "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+          "id": "ce98e541-ef98-4b63-89db-509fe9b26e3a",
+          "title": "Alice radio",
+          "status": "submitted",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T13:50:56.066742+00:00",
+          "photos": [],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T13:50:56.066742+00:00"
+            }
+          ],
+          "workshop": "Kopatych\u2019s Workshop",
+          "photo_limit": 3,
+          "next_statuses": []
+        },
+        {
+          "id": "e51e1768-b2f6-456d-8a40-366eeaea8c2d",
+          "title": "Alice torch",
+          "status": "submitted",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T13:50:56.054388+00:00",
+          "photos": [],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T13:50:56.054388+00:00"
+            }
+          ],
+          "workshop": "Pin\u2019s Workshop",
+          "photo_limit": 1,
+          "next_statuses": []
+        },
+        {
+          "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
           "title": "Alice scooter",
           "status": "returned",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.827043+00:00",
+          "created_at": "2026-11-28T13:50:56.049715+00:00",
           "photos": [
             {
-              "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+              "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
               "name": "test.png",
               "mime_type": "image/png",
               "bytes": 68
@@ -1768,32 +1954,32 @@
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.827043+00:00"
+              "created_at": "2026-11-28T13:50:56.049715+00:00"
             },
             {
               "status": "accepted",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.862064+00:00"
+              "created_at": "2026-11-28T13:50:56.087459+00:00"
             },
             {
               "status": "picked_up",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.864868+00:00"
+              "created_at": "2026-11-28T13:50:56.089885+00:00"
             },
             {
               "status": "repairing",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.867970+00:00"
+              "created_at": "2026-11-28T13:50:56.092650+00:00"
             },
             {
               "status": "ready",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.870030+00:00"
+              "created_at": "2026-11-28T13:50:56.095058+00:00"
             },
             {
               "status": "returned",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.872090+00:00"
+              "created_at": "2026-11-28T13:50:56.097501+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -1859,20 +2045,20 @@
     "response": {
       "tickets": [
         {
-          "id": "37faaf5f-aea9-417a-ae84-b9e462992235",
-          "title": "Concurrent account request 0",
+          "id": "5d9034ab-48da-4f9b-a819-e7f8f1c4396f",
+          "title": "Concurrent account request 1",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.880899+00:00",
+          "created_at": "2026-11-28T13:50:56.112648+00:00",
           "photos": [],
           "history": [
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.880899+00:00"
+              "created_at": "2026-11-28T13:50:56.112648+00:00"
             }
           ],
           "workshop": "Kopatych\u2019s Workshop",
@@ -1880,41 +2066,20 @@
           "next_statuses": []
         },
         {
-          "id": "5d621233-a278-4d85-a577-61354a8cde2b",
-          "title": "Alice radio",
+          "id": "de3901f7-3c56-47bb-bb0f-1f6cf50bbe70",
+          "title": "Replacement request",
           "status": "submitted",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.841929+00:00",
+          "created_at": "2026-11-28T13:50:56.105938+00:00",
           "photos": [],
           "history": [
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.841929+00:00"
-            }
-          ],
-          "workshop": "Kopatych\u2019s Workshop",
-          "photo_limit": 3,
-          "next_statuses": []
-        },
-        {
-          "id": "08d73780-f561-4725-b807-cab1732cee9a",
-          "title": "Alice torch",
-          "status": "submitted",
-          "customer": "Krosh",
-          "contact": "krosh@example.test",
-          "address": "Synthetic address: Daisy Valley 1",
-          "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.830777+00:00",
-          "photos": [],
-          "history": [
-            {
-              "status": "submitted",
-              "note": "",
-              "created_at": "2026-11-28T12:51:54.830777+00:00"
+              "created_at": "2026-11-28T13:50:56.105938+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",
@@ -1922,17 +2087,59 @@
           "next_statuses": []
         },
         {
-          "id": "88689b2e-45bb-4848-aeb8-7ad122dec7ba",
+          "id": "ce98e541-ef98-4b63-89db-509fe9b26e3a",
+          "title": "Alice radio",
+          "status": "submitted",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T13:50:56.066742+00:00",
+          "photos": [],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T13:50:56.066742+00:00"
+            }
+          ],
+          "workshop": "Kopatych\u2019s Workshop",
+          "photo_limit": 3,
+          "next_statuses": []
+        },
+        {
+          "id": "e51e1768-b2f6-456d-8a40-366eeaea8c2d",
+          "title": "Alice torch",
+          "status": "submitted",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T13:50:56.054388+00:00",
+          "photos": [],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T13:50:56.054388+00:00"
+            }
+          ],
+          "workshop": "Pin\u2019s Workshop",
+          "photo_limit": 1,
+          "next_statuses": []
+        },
+        {
+          "id": "068ad715-1e28-4e9e-8ac5-df49c4b1418a",
           "title": "Alice scooter",
           "status": "returned",
           "customer": "Krosh",
           "contact": "krosh@example.test",
           "address": "Synthetic address: Daisy Valley 1",
           "description": "The wheel is stuck. Please review before pickup.",
-          "created_at": "2026-11-28T12:51:54.827043+00:00",
+          "created_at": "2026-11-28T13:50:56.049715+00:00",
           "photos": [
             {
-              "id": "5ba63aa0-b792-4aba-b529-553281a94032",
+              "id": "6c9bf4bc-6d53-4827-a8d0-00d7f63f7a5c",
               "name": "test.png",
               "mime_type": "image/png",
               "bytes": 68
@@ -1942,32 +2149,32 @@
             {
               "status": "submitted",
               "note": "",
-              "created_at": "2026-11-28T12:51:54.827043+00:00"
+              "created_at": "2026-11-28T13:50:56.049715+00:00"
             },
             {
               "status": "accepted",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.862064+00:00"
+              "created_at": "2026-11-28T13:50:56.087459+00:00"
             },
             {
               "status": "picked_up",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.864868+00:00"
+              "created_at": "2026-11-28T13:50:56.089885+00:00"
             },
             {
               "status": "repairing",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.867970+00:00"
+              "created_at": "2026-11-28T13:50:56.092650+00:00"
             },
             {
               "status": "ready",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.870030+00:00"
+              "created_at": "2026-11-28T13:50:56.095058+00:00"
             },
             {
               "status": "returned",
               "note": "Customer-visible repair update",
-              "created_at": "2026-11-28T12:51:54.872090+00:00"
+              "created_at": "2026-11-28T13:50:56.097501+00:00"
             }
           ],
           "workshop": "Pin\u2019s Workshop",

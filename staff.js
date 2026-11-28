@@ -15,9 +15,10 @@ async function refresh() {
   plan = nextPlan; tickets = result.tickets;
   $('organisation').textContent = plan.name;
   $('staffCharacter').replaceChildren(characterAvatar(plan.id === 'A' ? 'pin' : 'kopatych'));
-  $('plan').replaceChildren(...[plan.plan.toUpperCase(), `Requests: ${plan.used} / ${plan.allowance}`,
+  $('plan').replaceChildren(...[plan.plan.toUpperCase(), `Active requests: ${plan.used} / ${plan.allowance}`, `Saved requests: ${plan.stored}`,
     `Pictures per request: ${plan.photo_limit}`, `Visit history: ${plan.visit_history_limit}`]
     .map(text => el('span', text, 'plan-chip')));
+  $('planSelect').value = plan.plan;
   $('usage').value = plan.used; $('usage').max = plan.allowance;
   $('visitCount').textContent = `Total visits: ${stats.total}. Saved: ${stats.visits.length} of the last ${stats.history_limit}.`;
   $('visits').replaceChildren(...stats.visits.map(v => el('li', new Date(v.created_at).toLocaleString('en-GB'))));
@@ -26,7 +27,7 @@ async function refresh() {
 function render() {
   const filter = $('filter').value;
   const visible = tickets.filter(t => filter === 'all' || (filter === 'active'
-    ? ['accepted', 'picked_up', 'repairing', 'ready'].includes(t.status) : t.status === filter));
+    ? ['submitted', 'accepted', 'picked_up', 'repairing', 'ready'].includes(t.status) : t.status === filter));
   $('tickets').replaceChildren();
   if (!visible.length) $('tickets').append(el('p', 'No requests in this view yet.'));
   for (const ticket of visible) {
@@ -106,3 +107,15 @@ const saved = sessionStorage.getItem('daisy-staff-token') || sessionStorage.getI
 if (saved) enter(saved).catch(error => {
   token = ''; sessionStorage.removeItem('daisy-staff-token'); notice(error.message, true);
 });
+
+$('planForm').onsubmit = async event => {
+  event.preventDefault();
+  const current = token;
+  $('changePlan').disabled = true;
+  try {
+    await request('/plan', 'PATCH', {plan: $('planSelect').value}, current);
+    await refresh();
+    notice('Workshop plan updated.');
+  } catch (error) { notice(error.message, true); }
+  finally { $('changePlan').disabled = false; }
+};

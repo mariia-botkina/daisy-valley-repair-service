@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "checks": [
+    "upgrade adds capacity",
+    "downgrade blocked above active limit",
+    "rejection frees slot",
+    "downgrade at limit succeeds",
+    "photos and request history preserved",
+    "visit retention trimmed and total preserved",
+    "invalid plan and forged tenant refused",
+    "other workshop unchanged"
+  ],
+  "after_restart_expected_plan": "plus",
+  "restart_persistence": "PASS"
+}

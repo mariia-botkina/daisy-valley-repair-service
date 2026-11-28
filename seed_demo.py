@@ -9,7 +9,7 @@ import struct
 import zlib
 from datetime import datetime, timedelta, timezone
 
-from app import connect, initialise
+from app import connect, initialise, active_count
 
 
 class Picture:
@@ -147,7 +147,7 @@ def seed():
             plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant,)).fetchone()
             if db.execute('SELECT 1 FROM tickets WHERE id=?', (ticket_id,)).fetchone():
                 continue
-            used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]
+            used = active_count(db, tenant)
             if used >= plan['allowance']:
                 skipped.append({'id': ticket_id, 'reason': 'plan allowance already used'})
                 continue

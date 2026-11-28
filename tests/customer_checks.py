@@ -122,10 +122,15 @@ def run():
     staff.call('PATCH','/tickets/'+b['id'],{'status':'rejected','note':'No suitable spare part'},token='demo-token-b')
     assert carol.call('GET','/tickets/'+b['id'])['history'][-1]['note']=='No suitable spare part'
     passed('Staff replies in account', 'Customer sees each staff-controlled repair stage or rejection reason in the account', 'All 6 A stages and B rejection reason visible; no customer update controls')
+    assert staff.call('GET','/me',token='demo-token-a')['used']==2
+    assert next(w for w in anonymous.call('GET','/workshops')['workshops'] if w['slug']=='pin')['accepting_requests'] is True
+    assert alice.call('GET','/tickets/'+a['id'])['status']=='returned'
+    alice.submit('pin', 'Replacement request')
     alice.call('POST','/customer/session',{'workshop':'pin'},409)
     assert staff.call('GET','/me',token='demo-token-a')['used']==3
     directory = anonymous.call('GET','/workshops')['workshops']
     assert next(w for w in directory if w['slug']=='pin')['accepting_requests'] is False
+    alice.call('PATCH','/plan',{'plan':'plus'},403)
     passed('Account flow respects plans', 'Account submissions cannot bypass the configured workshop allowance', 'A remains at 3; further intake: 409; public directory marks A full')
     nonce = alice.start('kopatych')
     def attempt(n):

@@ -86,7 +86,12 @@ def run():
     assert rejected['status'] == 'rejected'
     call('A', 'PATCH', path, {'status': 'picked_up'}, 409)
     passed('Reject before pickup', 'Workshop can decline with a reason, without pickup; reason required', 'Empty reason: 400; explained rejection saved; pickup after rejection: 409')
-    call('A', 'POST', '/tickets', payload('Third request'), 201)
+    assert call('A', 'GET', '/me')['used'] == 0
+    assert len(call('A', 'GET', '/tickets')['tickets']) == 2
+    assert call('B', 'GET', '/me')['used'] == 0
+    for n in range(3):
+        call('A', 'POST', '/tickets', payload(f'Active request {n}'), 201)
+    call('B', 'POST', '/tickets', payload('First active request'), 201)
     for n in (2, 3):
         call('B', 'POST', '/tickets', payload(f'Request {n}'), 201)
     before = call('A', 'GET', '/tickets')

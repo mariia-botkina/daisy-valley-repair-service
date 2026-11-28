@@ -18,6 +18,16 @@ TOKENS = {'demo-token-a': 'A', 'demo-token-b': 'B'}
 NEXT = {'submitted': ['accepted', 'rejected'], 'accepted': ['picked_up'],
         'picked_up': ['repairing'], 'repairing': ['ready'], 'ready': ['returned'],
         'returned': [], 'rejected': []}
+PLANS = {'basic': {'allowance': 3, 'photo_limit': 1, 'visit_history_limit': 5},
+         'plus': {'allowance': 10, 'photo_limit': 3, 'visit_history_limit': 20}}
+
+
+def active_count(db, tenant):
+    return db.execute(
+        "SELECT COUNT(*) FROM tickets WHERE tenant_id=? AND status NOT IN ('returned','rejected')",
+        (tenant,)).fetchone()[0]
+
+
 MAX_PHOTO = 1024 * 1024
 WORKSHOPS = {'pin': 'A', 'kopatych': 'B'}
 
@@ -76,7 +86,9 @@ def initialise():
         initialise_accounts(db)
         db.executemany('INSERT OR IGNORE INTO tenants (id,name,plan,allowance) VALUES (?,?,?,?)',
                        [('A', 'Pin’s Workshop', 'basic', 3), ('B', 'Kopatych’s Workshop', 'plus', 10)])
-        db.execute("UPDATE tenants SET photo_limit=3, visit_history_limit=20 WHERE plan='plus'")
+        for name, limits in PLANS.items():
+            db.execute('UPDATE tenants SET allowance=?,photo_limit=?,visit_history_limit=? WHERE plan=?',
+                       (*limits.values(), name))
         db.execute("UPDATE tickets SET status='submitted' WHERE status='open'")
         db.execute("UPDATE tickets SET status='returned' WHERE status='closed'")
 
@@ -158,7 +170,7 @@ class Handler(BaseHTTPRequestHandler):
                 directory = []
                 for slug, tenant_id in WORKSHOPS.items():
                     plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant_id,)).fetchone()
-                    used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant_id,)).fetchone()[0]
+                    used = active_count(db, tenant_id)
                     directory.append({'slug': slug, 'name': plan['name'], 'photo_limit': plan['photo_limit'],
                                       'accepting_requests': used < plan['allowance']})
             return self.reply(200, {'workshops': directory})
@@ -233,7 +245,7 @@ class Handler(BaseHTTPRequestHandler):
             with connect() as db:
                 db.execute('BEGIN IMMEDIATE')
                 plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant_id,)).fetchone()
-                used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant_id,)).fetchone()[0]
+                used = active_count(db, tenant_id)
                 if used >= plan['allowance']:
                     return self.reply(409, {'error': 'workshop_not_accepting_requests'})
                 db.execute('INSERT INTO customer_sessions (token_hash,tenant_id,account_id) VALUES (?,?,?)',
@@ -253,7 +265,7 @@ class Handler(BaseHTTPRequestHandler):
             if tenant is None:
                 if not account:
                     return self.reply(401, {'error': 'sign_in_required'})
-                if path in ('/me', '/visits') or method == 'PATCH' or (path == '/tickets' and method == 'GET'):
+                if path in ('/me', '/visits', '/plan') or method == 'PATCH' or (path == '/tickets' and method == 'GET'):
                     return self.reply(403, {'error': 'staff_access_required'})
                 if path == '/customer/request':
                     return self.reply(410, {'error': 'use_account_dashboard'})
@@ -275,8 +287,25 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(404, {'error': 'route_not_found'})
             plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant,)).fetchone()
             if path == '/me' and method == 'GET':
-                count = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]
-                return self.reply(200, {**dict(plan), 'used': count})
+                count = active_count(db, tenant)
+                return self.reply(200, {**dict(plan), 'used': count, 'stored': db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]})
+            if path == '/plan' and method == 'PATCH':
+                data = self.body()
+                if data is None:
+                    return
+                if set(data) != {'plan'} or not isinstance(data['plan'], str) or data['plan'] not in PLANS:
+                    return self.reply(400, {'error': 'valid_plan_required'})
+                limits = PLANS[data['plan']]
+                db.execute('BEGIN IMMEDIATE')
+                used = active_count(db, tenant)
+                if used > limits['allowance']:
+                    return self.reply(409, {'error': 'plan_downgrade_blocked', 'used': used, 'limit': limits['allowance']})
+                db.execute('UPDATE tenants SET plan=?,allowance=?,photo_limit=?,visit_history_limit=? WHERE id=?',
+                           (data['plan'], *limits.values(), tenant))
+                db.execute('DELETE FROM visits WHERE tenant_id=? AND id NOT IN (SELECT id FROM visits WHERE tenant_id=? ORDER BY created_at DESC,id DESC LIMIT ?)',
+                           (tenant, tenant, limits['visit_history_limit']))
+                db.commit()
+                return self.reply(200, {'plan': data['plan'], **limits, 'used': used})
             if path == '/visits':
                 if method == 'POST':
                     # Called once when the authenticated demo page opens.
@@ -303,11 +332,12 @@ class Handler(BaseHTTPRequestHandler):
                     if set(data) != set(fields) or any(not isinstance(data[k], str) or not 1 <= len(data[k].strip()) <= size for k, size in fields.items()):
                         return self.reply(400, {'error': 'required_text_fields', 'fields_and_max_lengths': fields})
                     db.execute('BEGIN IMMEDIATE')
+                    plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant,)).fetchone()
                     if is_customer:
                         bound = db.execute('SELECT ticket_id FROM customer_sessions WHERE token_hash=?', (customer_session['token_hash'],)).fetchone()[0]
                         if bound is not None:
                             return self.reply(409, {'error': 'intake_already_submitted'})
-                    used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]
+                    used = active_count(db, tenant)
                     if used >= plan['allowance']:
                         return self.reply(409, {'error': 'plan_limit_reached', 'limit': plan['allowance'], 'used': used})
                     ticket_id, stamp = str(uuid4()), now()
@@ -366,6 +396,7 @@ class Handler(BaseHTTPRequestHandler):
                         current = db.execute('SELECT status FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()[0]
                         if current != 'submitted':
                             return self.reply(409, {'error': 'photos_only_before_review'})
+                        plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant,)).fetchone()
                         used = db.execute('SELECT COUNT(*) FROM photos WHERE ticket_id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()[0]
                         if used >= plan['photo_limit']:
                             return self.reply(409, {'error': 'photo_limit_reached', 'limit': plan['photo_limit']})

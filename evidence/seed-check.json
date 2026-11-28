@@ -14,16 +14,11 @@
     "existing_record": true,
     "result": "PASS",
     "counts": {
-      "A": 3,
+      "A": 4,
       "B": 8
     },
-    "added": 10,
-    "skipped": [
-      {
-        "id": "demo-nyusha-clock",
-        "reason": "plan allowance already used"
-      }
-    ],
+    "added": 11,
+    "skipped": [],
     "repeat_unchanged": true
   }
 ]

@@ -41,12 +41,14 @@ Or `submitted → rejected` with a required reason. Notes are customer-visible. 
 
 ## Plans and staff test credentials
 
-| Workshop | Plan | Stored requests | Pictures per request | Recent visits retained | Staff token |
+| Workshop | Plan | Active requests | Pictures per request | Recent visits retained | Staff token |
 | --- | --- | --- | --- | --- | --- |
 | Pin’s Workshop (A) | basic | 3 | 1 | 5 | `demo-token-a` |
 | Kopatych’s Workshop (B) | plus | 10 | 3 | 20 | `demo-token-b` |
 
-The request limit counts all stored requests, including returned and rejected ones. It does not reset monthly. The next create returns 409 without adding a record. A full workshop stops accepting requests in the public directory. The server checks the same allowance for staff and customer submissions.
+The request limit counts active requests, including submitted ones. Returned and rejected requests free capacity immediately; their pictures and repair history remain available. It does not reset monthly. The next create returns 409 without adding a record. A full workshop stops accepting requests in the public directory. The server checks the same allowance for staff and customer submissions.
+
+Staff can change their own plan from the workshop overview (`PATCH /plan`, body `{"plan":"basic"}` or `{"plan":"plus"}`). Changes persist across restarts. A downgrade returns 409 if active requests exceed the new limit. Existing pictures and request history are preserved; future uploads follow the new picture limit. Visit timestamps are trimmed to the new retention limit, while the total visit count stays unchanged. This demo has no billing.
 
 Pictures can be PNG, JPEG or WebP, up to 1 MiB each. The server checks the size, file signature, status and allowance. Extra uploads or uploads after review are rejected. Payment integration and deleting requests are outside this prototype.
 
@@ -70,7 +72,7 @@ docker exec cloud-work6-tickets python seed_demo.py
 
 A fresh database gets 3 A requests and 8 B requests in different repair stages, with fictional contact/address details, notes and generated PNG illustrations. The images are sample fixtures, not real photographs. Existing records and edits are kept; requests which would exceed an allowance are skipped. Repeating the command does not duplicate records or visits.
 
-Basic may be full after seeding; Plus normally has two free places for customer submissions. Use an empty test container for repeatable checks. Historical seed cases remain staff demonstration records; registering an account with a matching name or email does not give access to them.
+Basic may be full after seeding; Plus normally has four free places for customer submissions. Use an empty test container for repeatable checks. Historical seed cases remain staff demonstration records; registering an account with a matching name or email does not give access to them.
 
 The script adds 12 sample visits for A and 37 for B, preserving existing totals and applying the plan’s history retention.
 
@@ -91,6 +93,7 @@ For an earlier key held outside the browser, a signed-in account can explicitly 
 | Route | Access |
 | --- | --- |
 | `GET /`, `GET /staff`, `GET /health` | Public pages and health |
+| `PATCH /plan` | Staff changes its own Basic/Plus plan; active-count downgrade guard |
 | `GET /workshops` | Public names, picture limits and availability |
 | `POST /account/register` | Create a customer account and set its session cookie |
 | `POST /account/login` | Verify email/password and set a new session cookie |
@@ -138,12 +141,13 @@ For A, staff use `demo-token-a` and intake selects `pin`. Staff can also create 
 
 ## Repeat checks
 
-Each HTTP script requires a separate fresh container. Wait for its health endpoint to return `{"status":"ok"}`. Do not seed the check databases.
+The tenant and customer suites require separate fresh containers. Run the plan suite after the tenant suite on the same container. Wait for its health endpoint to return `{"status":"ok"}`. Do not seed the check databases.
 
 ```sh
 docker run -d --name cloud-work6-check -p 127.0.0.1:18080:8080 cloud-work6-tickets:local
 curl http://127.0.0.1:18080/health
 BASE_URL=http://127.0.0.1:18080 python3 tests/checks.py
+BASE_URL=http://127.0.0.1:18080 python3 tests/plan_checks.py
 docker rm -f cloud-work6-check
 
 docker run -d --name cloud-work6-account-check -p 127.0.0.1:18081:8080 cloud-work6-tickets:local
@@ -159,6 +163,7 @@ Evidence:
 
 - [8 tenant/workflow/allowance checks](evidence/results.md) and [full HTTP transcript](evidence/http-transcript.json).
 - [10 account/customer checks](evidence/customer-results.json) and [HTTP transcript](evidence/customer-http-transcript.json), using synthetic accounts, runtime-generated passwords and redacted credential fields.
+- [Plan changes and restart persistence](evidence/plan-results.json), [capacity and plan UI check](evidence/capacity-plan-check.md).
 - [Account persistence, session expiry, password storage and legacy import](evidence/account-persistence.json).
 - [Container identities](evidence/container.json), [seed checks](evidence/seed-check.json), [translation check](evidence/translation-check.json).
 - [Browser workflow checks](evidence/browser-check.md) and [current visual/navigation check](evidence/browser-warm-check.md).

@@ -24,7 +24,7 @@ def check(existing):
     first = seed_demo.seed()
     with app.connect() as db:
         counts = {r['tenant_id']: r['n'] for r in db.execute('SELECT tenant_id,COUNT(*) AS n FROM tickets GROUP BY tenant_id')}
-        assert counts == {'A': 3, 'B': 8}, counts
+        assert counts == {'A': 4 if existing else 3, 'B': 8}, counts
         for row in db.execute("SELECT * FROM tickets WHERE id LIKE 'demo-%'"):
             history = list(db.execute('SELECT status FROM events WHERE ticket_id=? ORDER BY id', (row['id'],)))
             assert history[0][0] == 'submitted' and history[-1][0] == row['status']
