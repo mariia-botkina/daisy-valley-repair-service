@@ -192,3 +192,13 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 
   .site-footer { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+.character-avatar { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 66px; height: 66px; overflow: hidden; border-radius: 20px; background: #f1e5d5; }
+.character-avatar--kopatych { background: #e7eadb; }
+.character-avatar svg { width: 100%; height: 100%; display: block; }
+.workshop-identity .character-avatar { width: 72px; height: 72px; }
+.workshop-credit { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin: 12px 0 8px; }
+.workshop-credit .character-avatar { width: 28px; height: 28px; border-radius: 9px; }
+#staffCharacter { display: flex; }
+#staffCharacter .character-avatar { width: 64px; height: 64px; }
+.workshop-info .row { align-items: center; }

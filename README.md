@@ -162,7 +162,7 @@ Evidence:
 - [Account persistence, session expiry, password storage and legacy import](evidence/account-persistence.json).
 - [Container identities](evidence/container.json), [seed checks](evidence/seed-check.json), [translation check](evidence/translation-check.json).
 - [Browser workflow checks](evidence/browser-check.md) and [current visual/navigation check](evidence/browser-warm-check.md).
-- Current appearance: [home](evidence/browser-warm-home.jpg), [account](evidence/browser-warm-account.jpg), [staff desk](evidence/browser-warm-staff.jpg), [submission receipt](evidence/browser-warm-receipt.jpg).
+- Current character references: [home with Pin and Kopatych](evidence/browser-smeshariki-home.jpg), [account with workshop portraits](evidence/browser-smeshariki-account.jpg). The warm layout is also shown in the earlier [staff desk](evidence/browser-warm-staff.jpg) and [submission receipt](evidence/browser-warm-receipt.jpg).
 
 Earlier screenshots and persistence reports are historical records of the former combined interface or key-based guest prototype.
 

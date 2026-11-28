@@ -14,6 +14,7 @@ async function refresh() {
   if (current !== token) return;
   plan = nextPlan; tickets = result.tickets;
   $('organisation').textContent = plan.name;
+  $('staffCharacter').replaceChildren(characterAvatar(plan.id === 'A' ? 'pin' : 'kopatych'));
   $('plan').replaceChildren(...[plan.plan.toUpperCase(), `Requests: ${plan.used} / ${plan.allowance}`,
     `Pictures per request: ${plan.photo_limit}`, `Visit history: ${plan.visit_history_limit}`]
     .map(text => el('span', text, 'plan-chip')));

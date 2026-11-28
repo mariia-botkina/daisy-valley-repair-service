@@ -36,3 +36,7 @@ The current site replaces guest tracking keys with customer accounts. In the bro
 ## Warm workshop redesign
 
 The latest interface separates home, intake, receipt and account screens and uses the selected warm workshop style. See [the current visual check](browser-warm-check.md) and its screenshots. Earlier screenshots show previous iterations.
+
+## Smeshariki references in the warm interface
+
+Small fixed SVG portraits of Pin and Kopatych replaced the workshop initials. The home eyebrow now explicitly says Smeshariki / Daisy Valley and mentions Krosh’s scooter and Nyusha’s clock. Workshop portraits also appear beside workshop names in customer requests and in the staff overview. The browser confirmed both named portraits on the home page, Kopatych in the customer account and Kopatych in `/staff`. Screenshots: [home](browser-smeshariki-home.jpg), [account](browser-smeshariki-account.jpg). The warm layout and data access were unchanged.

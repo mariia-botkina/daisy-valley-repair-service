@@ -69,7 +69,7 @@ async function loadDirectory() {
     };
     card.dataset.workshop = workshop.slug;
     const identity = el('div', undefined, 'workshop-identity');
-    identity.append(el('span', workshop.slug === 'pin' ? 'P' : 'K', 'workshop-avatar'), el('span', workshop.slug === 'pin' ? 'GADGETS & SMALL REPAIRS' : 'HOME & GARDEN', 'mini-label'));
+    identity.append(characterAvatar(workshop.slug), el('span', workshop.slug === 'pin' ? 'GADGETS & SMALL REPAIRS' : 'HOME & GARDEN', 'mini-label'));
     card.append(identity, el('h3', workshop.name), el('p', descriptions[workshop.slug]),
       el('p', workshop.accepting_requests ? 'Accepting requests' : 'Currently at capacity', 'availability'));
     const button = el('button', workshop.accepting_requests ? 'Request a repair' : 'Not taking requests');
@@ -109,7 +109,7 @@ function renderRequests() {
     const cardHeading = el('div', undefined, 'request-heading');
     cardHeading.append(el('h3', ticket.title), badge);
     card.append(cardHeading,
-      el('p', 'Workshop: ' + ticket.workshop),
+      workshopCredit(ticket.workshop),
       el('p', 'Reference: DVR-' + ticket.id.slice(0, 8).toUpperCase(), 'request-reference'),
       el('p', ticket.description, 'request-body'));
     card.dataset.status = ticket.status;
