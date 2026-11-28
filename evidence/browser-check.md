@@ -24,3 +24,7 @@ The sample-data command was run on the existing demo volume. It kept the previou
 ## English service and workshop names
 
 The service is now **Daisy Valley Repair**, with **Pin’s Workshop** and **Kopatych’s Workshop** as separate tenants. The current interface, including errors, file-picker text and date formatting, is English. Existing demo tickets, customer details, notes and picture names were translated without resetting workflow state. A browser DOM check reported `language: en` and no Cyrillic text. List refresh still worked. Current screenshots: [service](browser-english.jpg), [cases](browser-english-cases.jpg). Earlier screenshots above are historical records from the Russian prototype, not the current interface.
+
+## Separate customer and staff workflow
+
+The current `/` page is a customer site, and `/staff` is the separate workshop desk. A browser test chose Kopatych’s Workshop, submitted a fictional watering-can repair with a generated PNG via the file picker and received a private tracking key. In a second tab, staff signed in with B’s token, found the request and accepted it with a pickup note. The customer refreshed tracking and saw “Accepted” and the same note. The customer view had zero “Accept repair” buttons. Screenshots: [submission](browser-customer-submit.jpg), [staff](browser-staff-desk.jpg), [tracking](browser-customer-tracking.jpg). Earlier combined-interface screenshots are historical.

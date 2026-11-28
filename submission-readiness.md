@@ -7,7 +7,7 @@ The implementation covers the technical scope of Practical Work 6. The combined 
 | Requirement | Current implementation and evidence | Status |
 | --- | --- | --- |
 | 6.1: workflow, two tenants, different plans, verified credentials | Remote request, pictures, review, pickup, repair, return or explained rejection. A and B use different configured tokens and plans. The server maps the token to the organisation. Both complete the workflow in the container checks. | Implemented; final alignment with the Work 5 brief pending |
-| 6.2: all tenant records scoped; reject A access to B data | Tickets, photo reads/uploads, status changes, history, usage and visit analytics are scoped to the verified tenant. The tests reject A’s read/update/photo attempts for B’s ticket and then confirm B’s complete record is unchanged. | Verified |
+| 6.2: all tenant records scoped; reject A access to B data | Tickets, photo reads/uploads, status changes, history, usage and visit analytics are scoped to the verified tenant. Customer access is further restricted to one linked request; staff-only operations are denied to customers. The tests reject A’s read/update/photo attempts for B’s ticket and then confirm B’s complete record is unchanged. | Verified |
 | 6.3: server-side plan allowance | Ticket limits are 3 and 10. The fourth A request fails with 409 and its list stays unchanged; the fourth B request succeeds. Concurrent creates are checked. Photo allowances and visit-history retention also differ. | Verified |
 | 6.4: Docker build/run and documentation | Dockerfile builds from source, the app runs locally, README provides build/run commands, demo tokens, request examples and optional sample-data initialisation. SQLite volume persistence has been checked. | Verified |
 | 6.5: normal use, isolation and limit checks with evidence | `evidence/results.md` records expected and actual results. Full HTTP requests/responses and container identity are saved alongside browser evidence. | Verified |
@@ -21,6 +21,8 @@ The implementation covers the technical scope of Practical Work 6. The combined 
 
 ## Scope of the prototype
 
-The assignment explicitly allows an HTTP API, preconfigured test tokens and fixed plans, and excludes payment integration. A local SQLite database and the small standard-library server are adequate for this demonstration. Separate customer/staff roles, payment handling and production hosting are not implemented. The demo page says that customer and repairer actions share a workshop token; it does not present this as a production login system.
+The assignment explicitly allows an HTTP API, preconfigured test tokens and fixed plans, and excludes payment integration. A local SQLite database and the small standard-library server are adequate for this demonstration. Customer and staff permissions are now separate. The customer site supports workshop selection, remote submission, pictures and tracking by a private one-request key. Only staff tokens can list queues, see analytics or update repair stages. Seven additional container checks verify these boundaries. Payment handling and production hosting are not implemented. Customer keys have no recovery or expiry in this local prototype.
 
 The final Work 5 brief should only promise a workflow the submitted prototype actually supports. Features promised there beyond the supplied rough notes would need to be implemented or recorded as changes before submission.
+
+The customer-to-staff browser flow has also been checked: a public customer submitted a picture and received a tracking key; the receiving workshop accepted it; the customer saw the new status and note without staff controls. See `evidence/browser-check.md`.

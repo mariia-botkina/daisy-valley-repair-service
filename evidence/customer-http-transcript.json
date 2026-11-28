@@ -1,0 +1,1567 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/workshops",
+    "headers": {
+      "Authorization": "Bearer invalid",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "workshops": [
+        {
+          "slug": "pin",
+          "name": "Pin\u2019s Workshop",
+          "photo_limit": 1,
+          "accepting_requests": true
+        },
+        {
+          "slug": "kopatych",
+          "name": "Kopatych\u2019s Workshop",
+          "photo_limit": 3,
+          "accepting_requests": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/customer/session",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "workshop": "pin",
+      "tenant_id": "B"
+    },
+    "status": 400,
+    "response_body": {
+      "error": "choose_a_listed_workshop"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/customer/session",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "workshop": "unknown"
+    },
+    "status": 400,
+    "response_body": {
+      "error": "choose_a_listed_workshop"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/customer/session",
+    "headers": {
+      "Authorization": "Bearer not-a-staff-token",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "workshop": "pin"
+    },
+    "status": 201,
+    "response_body": {
+      "token": "x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "workshop": {
+        "name": "Pin\u2019s Workshop",
+        "slug": "pin",
+        "photo_limit": 1
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/customer/session",
+    "headers": {
+      "Authorization": "Bearer not-a-staff-token",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "workshop": "pin"
+    },
+    "status": 201,
+    "response_body": {
+      "token": "agfIfKjqqhzkpjvIVL-aEMhDYwBwuIZqoOnb753UOmU",
+      "workshop": {
+        "name": "Pin\u2019s Workshop",
+        "slug": "pin",
+        "photo_limit": 1
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/customer/session",
+    "headers": {
+      "Authorization": "Bearer not-a-staff-token",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "workshop": "kopatych"
+    },
+    "status": 201,
+    "response_body": {
+      "token": "srJgEPOlCKPhLpwuN6nhKcriZpF901AJ2-rgAKNxbo4",
+      "workshop": {
+        "name": "Kopatych\u2019s Workshop",
+        "slug": "kopatych",
+        "photo_limit": 3
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Customer scooter",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets",
+    "headers": {
+      "Authorization": "Bearer agfIfKjqqhzkpjvIVL-aEMhDYwBwuIZqoOnb753UOmU",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Another customer torch",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "e25bed0b-75f6-4c19-973a-63e2c7b95fb2",
+      "title": "Another customer torch",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.061192+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.061192+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets",
+    "headers": {
+      "Authorization": "Bearer srJgEPOlCKPhLpwuN6nhKcriZpF901AJ2-rgAKNxbo4",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Customer watering can",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "04d219d4-33cf-46df-8a15-f937269c904c",
+      "title": "Customer watering can",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.062869+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.062869+00:00"
+        }
+      ],
+      "workshop": "Kopatych\u2019s Workshop",
+      "photo_limit": 3,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets/8b29d252-723b-4ee8-b2c5-4de4ded21788/photos",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    },
+    "status": 201,
+    "response_body": {
+      "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+      "name": "test.png",
+      "mime_type": "image/png",
+      "bytes": 68
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets/e25bed0b-75f6-4c19-973a-63e2c7b95fb2/photos",
+    "headers": {
+      "Authorization": "Bearer agfIfKjqqhzkpjvIVL-aEMhDYwBwuIZqoOnb753UOmU",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    },
+    "status": 201,
+    "response_body": {
+      "id": "25cb642b-8c15-4cac-b95d-65919d6aec39",
+      "name": "test.png",
+      "mime_type": "image/png",
+      "bytes": 68
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/tickets/8b29d252-723b-4ee8-b2c5-4de4ded21788/photos/51351ab8-c5dc-4471-ae5c-875a4f342000",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/tickets",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "tickets": [
+        {
+          "id": "e25bed0b-75f6-4c19-973a-63e2c7b95fb2",
+          "title": "Another customer torch",
+          "status": "submitted",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T12:27:31.061192+00:00",
+          "photos": [
+            {
+              "id": "25cb642b-8c15-4cac-b95d-65919d6aec39",
+              "name": "test.png",
+              "mime_type": "image/png",
+              "bytes": 68
+            }
+          ],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T12:27:31.061192+00:00"
+            }
+          ],
+          "workshop": "Pin\u2019s Workshop",
+          "photo_limit": 1,
+          "next_statuses": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        {
+          "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+          "title": "Customer scooter",
+          "status": "submitted",
+          "customer": "Krosh",
+          "contact": "krosh@example.test",
+          "address": "Synthetic address: Daisy Valley 1",
+          "description": "The wheel is stuck. Please review before pickup.",
+          "created_at": "2026-11-28T12:27:31.058684+00:00",
+          "photos": [
+            {
+              "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+              "name": "test.png",
+              "mime_type": "image/png",
+              "bytes": 68
+            }
+          ],
+          "history": [
+            {
+              "status": "submitted",
+              "note": "",
+              "created_at": "2026-11-28T12:27:31.058684+00:00"
+            }
+          ],
+          "workshop": "Pin\u2019s Workshop",
+          "photo_limit": 1,
+          "next_statuses": [
+            "accepted",
+            "rejected"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer agfIfKjqqhzkpjvIVL-aEMhDYwBwuIZqoOnb753UOmU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "e25bed0b-75f6-4c19-973a-63e2c7b95fb2",
+      "title": "Another customer torch",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.061192+00:00",
+      "photos": [
+        {
+          "id": "25cb642b-8c15-4cac-b95d-65919d6aec39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.061192+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/tickets/e25bed0b-75f6-4c19-973a-63e2c7b95fb2",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets/e25bed0b-75f6-4c19-973a-63e2c7b95fb2/photos",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    },
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/tickets/04d219d4-33cf-46df-8a15-f937269c904c",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets/04d219d4-33cf-46df-8a15-f937269c904c/photos",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "name": "test.png",
+      "mime_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII="
+    },
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/tickets/e25bed0b-75f6-4c19-973a-63e2c7b95fb2/photos/25cb642b-8c15-4cac-b95d-65919d6aec39",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 404,
+    "response_body": {
+      "error": "ticket_not_found"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/tickets/8b29d252-723b-4ee8-b2c5-4de4ded21788/photos/25cb642b-8c15-4cac-b95d-65919d6aec39",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 404,
+    "response_body": {
+      "error": "photo_not_found"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer agfIfKjqqhzkpjvIVL-aEMhDYwBwuIZqoOnb753UOmU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "e25bed0b-75f6-4c19-973a-63e2c7b95fb2",
+      "title": "Another customer torch",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.061192+00:00",
+      "photos": [
+        {
+          "id": "25cb642b-8c15-4cac-b95d-65919d6aec39",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.061192+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer unknown-tracking-key",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 401,
+    "response_body": {
+      "error": "invalid_token"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 403,
+    "response_body": {
+      "error": "customer_tracking_key_required"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/tickets",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 403,
+    "response_body": {
+      "error": "staff_access_required"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/me",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 403,
+    "response_body": {
+      "error": "staff_access_required"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/visits",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 403,
+    "response_body": {
+      "error": "staff_access_required"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/visits",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 403,
+    "response_body": {
+      "error": "staff_access_required"
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18081/tickets/8b29d252-723b-4ee8-b2c5-4de4ded21788",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "accepted"
+    },
+    "status": 403,
+    "response_body": {
+      "error": "staff_access_required"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Second request with same key",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 409,
+    "response_body": {
+      "error": "one_request_per_tracking_key"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18081/tickets/8b29d252-723b-4ee8-b2c5-4de4ded21788",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "accepted",
+      "note": "Customer-visible update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "accepted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": [
+        "picked_up"
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "accepted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18081/tickets/8b29d252-723b-4ee8-b2c5-4de4ded21788",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "picked_up",
+      "note": "Customer-visible update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "picked_up",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.084145+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": [
+        "repairing"
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "picked_up",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.084145+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18081/tickets/8b29d252-723b-4ee8-b2c5-4de4ded21788",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "repairing",
+      "note": "Customer-visible update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "repairing",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.084145+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.086450+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": [
+        "ready"
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "repairing",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.084145+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.086450+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18081/tickets/8b29d252-723b-4ee8-b2c5-4de4ded21788",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "ready",
+      "note": "Customer-visible update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "ready",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.084145+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.086450+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.088564+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": [
+        "returned"
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "ready",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.084145+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.086450+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.088564+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18081/tickets/8b29d252-723b-4ee8-b2c5-4de4ded21788",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "returned",
+      "note": "Customer-visible update"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "returned",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.084145+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.086450+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.088564+00:00"
+        },
+        {
+          "status": "returned",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.090568+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer x1qWQDXVAbqLeE_fFaDmIRhpvbqECDGTf3YnN71DBsU",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "8b29d252-723b-4ee8-b2c5-4de4ded21788",
+      "title": "Customer scooter",
+      "status": "returned",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.058684+00:00",
+      "photos": [
+        {
+          "id": "51351ab8-c5dc-4471-ae5c-875a4f342000",
+          "name": "test.png",
+          "mime_type": "image/png",
+          "bytes": 68
+        }
+      ],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.058684+00:00"
+        },
+        {
+          "status": "accepted",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.081466+00:00"
+        },
+        {
+          "status": "picked_up",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.084145+00:00"
+        },
+        {
+          "status": "repairing",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.086450+00:00"
+        },
+        {
+          "status": "ready",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.088564+00:00"
+        },
+        {
+          "status": "returned",
+          "note": "Customer-visible update",
+          "created_at": "2026-11-28T12:27:31.090568+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:18081/tickets/04d219d4-33cf-46df-8a15-f937269c904c",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "status": "rejected",
+      "note": "No suitable spare part"
+    },
+    "status": 200,
+    "response_body": {
+      "id": "04d219d4-33cf-46df-8a15-f937269c904c",
+      "title": "Customer watering can",
+      "status": "rejected",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.062869+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.062869+00:00"
+        },
+        {
+          "status": "rejected",
+          "note": "No suitable spare part",
+          "created_at": "2026-11-28T12:27:31.092553+00:00"
+        }
+      ],
+      "workshop": "Kopatych\u2019s Workshop",
+      "photo_limit": 3,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/customer/request",
+    "headers": {
+      "Authorization": "Bearer srJgEPOlCKPhLpwuN6nhKcriZpF901AJ2-rgAKNxbo4",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "04d219d4-33cf-46df-8a15-f937269c904c",
+      "title": "Customer watering can",
+      "status": "rejected",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.062869+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.062869+00:00"
+        },
+        {
+          "status": "rejected",
+          "note": "No suitable spare part",
+          "created_at": "2026-11-28T12:27:31.092553+00:00"
+        }
+      ],
+      "workshop": "Kopatych\u2019s Workshop",
+      "photo_limit": 3,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/customer/session",
+    "headers": {
+      "Authorization": "Bearer not-a-staff-token",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "workshop": "pin"
+    },
+    "status": 201,
+    "response_body": {
+      "token": "OlBeoYm9Rsw_d-u226GwC30JuLbupFDQcM5GgeAkHVY",
+      "workshop": {
+        "name": "Pin\u2019s Workshop",
+        "slug": "pin",
+        "photo_limit": 1
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets",
+    "headers": {
+      "Authorization": "Bearer OlBeoYm9Rsw_d-u226GwC30JuLbupFDQcM5GgeAkHVY",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Third customer request",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "ebe578ff-856a-4ad9-b109-b31b29714263",
+      "title": "Third customer request",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.096351+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.096351+00:00"
+        }
+      ],
+      "workshop": "Pin\u2019s Workshop",
+      "photo_limit": 1,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/customer/session",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "workshop": "pin"
+    },
+    "status": 409,
+    "response_body": {
+      "error": "workshop_not_accepting_requests"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/me",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "A",
+      "name": "Pin\u2019s Workshop",
+      "plan": "basic",
+      "allowance": 3,
+      "photo_limit": 1,
+      "visit_history_limit": 5,
+      "total_visits": 3,
+      "used": 3
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/workshops",
+    "headers": {
+      "Authorization": "Bearer demo-token-a",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "workshops": [
+        {
+          "slug": "pin",
+          "name": "Pin\u2019s Workshop",
+          "photo_limit": 1,
+          "accepting_requests": false
+        },
+        {
+          "slug": "kopatych",
+          "name": "Kopatych\u2019s Workshop",
+          "photo_limit": 3,
+          "accepting_requests": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/customer/session",
+    "headers": {
+      "Authorization": "Bearer not-a-staff-token",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "workshop": "kopatych"
+    },
+    "status": 201,
+    "response_body": {
+      "token": "4noK-vD9gbbv0LND0ZtbLzgHwqqTJ42riOYHnUVHRCc",
+      "workshop": {
+        "name": "Kopatych\u2019s Workshop",
+        "slug": "kopatych",
+        "photo_limit": 3
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets",
+    "headers": {
+      "Authorization": "Bearer 4noK-vD9gbbv0LND0ZtbLzgHwqqTJ42riOYHnUVHRCc",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent customer 0",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 201,
+    "response_body": {
+      "id": "fb1b8a40-c67a-4771-a0f2-efae01b8e22a",
+      "title": "Concurrent customer 0",
+      "status": "submitted",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup.",
+      "created_at": "2026-11-28T12:27:31.101685+00:00",
+      "photos": [],
+      "history": [
+        {
+          "status": "submitted",
+          "note": "",
+          "created_at": "2026-11-28T12:27:31.101685+00:00"
+        }
+      ],
+      "workshop": "Kopatych\u2019s Workshop",
+      "photo_limit": 3,
+      "next_statuses": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18081/tickets",
+    "headers": {
+      "Authorization": "Bearer 4noK-vD9gbbv0LND0ZtbLzgHwqqTJ42riOYHnUVHRCc",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "title": "Concurrent customer 1",
+      "customer": "Krosh",
+      "contact": "krosh@example.test",
+      "address": "Synthetic address: Daisy Valley 1",
+      "description": "The wheel is stuck. Please review before pickup."
+    },
+    "status": 409,
+    "response_body": {
+      "error": "one_request_per_tracking_key"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18081/me",
+    "headers": {
+      "Authorization": "Bearer demo-token-b",
+      "Content-Type": "application/json"
+    },
+    "request_body": null,
+    "status": 200,
+    "response_body": {
+      "id": "B",
+      "name": "Kopatych\u2019s Workshop",
+      "plan": "plus",
+      "allowance": 10,
+      "photo_limit": 3,
+      "visit_history_limit": 20,
+      "total_visits": 2,
+      "used": 2
+    }
+  }
+]

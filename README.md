@@ -1,14 +1,19 @@
 # Daisy Valley Repair — Practical Work 6
 
-A small repair service with a Smeshariki theme. A customer sends a description and photos before bringing anything to the workshop. The workshop reviews the request, accepts or rejects it, picks up the item, repairs it and returns it.
+A small repair service with a Smeshariki theme. Customers submit a description and pictures before bringing anything to a workshop. The workshop reviews the request, accepts or rejects it, collects the item, repairs it and returns it.
 
-Daisy Valley Repair is the shared service name. Its two independent customer organisations use the same Python application and SQLite database: Pin’s Workshop (A) and Kopatych’s Workshop (B). Krosh and Hedgehog are fictional customers in the test data, not tenants. Pin’s Workshop is one workshop within the service, not the name of the whole service. Workshops do not share request data or inherit access to each other’s records.
+**Daisy Valley Repair** is the service. **Pin’s Workshop** (A) and **Kopatych’s Workshop** (B) are its two independent customer organisations. Their requests, pictures, histories and analytics are separate. Krosh, Hedgehog and the other characters are fictional repair customers, not tenants.
 
-This is a local coursework demo. All credentials and records are synthetic. AI was used to implement and test Practical Work 6, as allowed by the assignment.
+The service has two separate interfaces:
+
+- `/` — customer site: choose a workshop, submit a request, keep a private tracking key and check replies. No staff token is needed.
+- `/staff` — workshop desk: staff sign in, review their own queue and update repairs. The customer page does not show the staff queue, plan data or repair controls.
+
+This is local coursework using synthetic data and test credentials. AI was used to implement and test Practical Work 6, as allowed by the assignment.
 
 ## Build and run
 
-You need Docker. Python 3 on the host is only needed to run the checks. No pip packages are required.
+You need Docker. Python 3 on the host is only needed for the check scripts. No pip packages are required.
 
 ```sh
 docker build -t cloud-work6-tickets:local .
@@ -16,147 +21,164 @@ docker run -d --name cloud-work6-tickets -p 127.0.0.1:8080:8080 --mount source=c
 curl http://127.0.0.1:8080/health
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080) in a browser. Select a workshop and open it using the displayed demo token. Submit a request, optionally attach photos, then use the buttons in its card to move it through repair or reject it with a reason. The status filter helps separate new, active, returned and rejected requests.
+Open [the customer site](http://127.0.0.1:8080/) or [the workshop desk](http://127.0.0.1:8080/staff).
 
-On its first start the service creates tables and the two tenants; tickets and visits start empty. No separate seed command is needed. The Docker volume keeps tickets, photos, status history and analytics between starts. Starting again does not erase records. Databases from the earlier title-only prototype are migrated on startup; old `open` records become `submitted` and old `closed` records become `returned`. Historical fields that did not exist remain empty.
+First startup creates the tables, two workshops and plans. Tickets start empty. The named Docker volume keeps requests, pictures, status histories, customer tracking sessions and visit history. Startup does not reset the data.
 
-To update an existing demo container, rebuild the image, remove only the old container with `docker rm -f cloud-work6-tickets`, then repeat the run command with the same volume.
+To update an existing demo, rebuild, remove only its container with `docker rm -f cloud-work6-tickets` and repeat the run command with the same volume. The service migrates the earlier title-only database. Its `open`/`closed` states become `submitted`/`returned`; previously absent text fields remain empty.
+
+## Try the customer-to-workshop workflow
+
+1. On `/`, choose a workshop which is accepting requests. Start a request, fill in the item, name, contact, collection address and description, then optionally attach pictures.
+2. Submit. The receipt gives a private tracking key. Save it: anyone with it can view this one request and its pictures. It does not allow status changes or access to other customers’ requests.
+3. On `/staff`, choose the receiving workshop and sign in with its test token below. Find the request, write a reply and accept it, or reject it with a reason.
+4. On the customer page, enter the saved key and select **Find my request**. The workshop’s status and notes are visible. Customers can add pictures while the request is still awaiting review.
+5. Staff can progress an accepted request through pickup, repair, readiness and return. The customer can refresh their own tracking view after each change.
+
+There is no customer registration step in this prototype. Customer and staff credentials have separate permissions. A tracking key is scoped to one request, even when another customer uses the same workshop.
+
+## Plans and staff test credentials
+
+| Workshop | Plan | Stored requests | Pictures per request | Recent visits retained | Staff token |
+| --- | --- | --- | --- | --- | --- |
+| Pin’s Workshop (A) | basic | 3 | 1 | 5 | `demo-token-a` |
+| Kopatych’s Workshop (B) | plus | 10 | 3 | 20 | `demo-token-b` |
+
+The request allowance counts all stored tickets, including rejected and returned ones. It does not reset monthly. The next submission returns 409 without creating a record, including through the public customer flow. A full workshop is marked as not accepting requests in the directory.
+
+Pictures can be PNG, JPEG or WebP, up to 1 MiB each. The server checks size, file signature and allowance. Additional pictures are only accepted before review. There is no deletion or payment integration.
+
+The total visit count is retained, while only the latest 5 or 20 timestamps are kept. Opening a customer request form creates a workshop-scoped customer session and records a visit. Staff sign-in and queue refresh do not increment it. The staff-only `POST /visits` endpoint remains available for the repeatable coursework checks. These are demo visits, not unique people or a complete analytics product.
 
 ## Fill the demo with fictional cases
-
-To populate an existing demo without resetting its data:
 
 ```sh
 docker exec cloud-work6-tickets python seed_demo.py
 ```
 
-On a fresh database this adds 3 requests to Pin’s workshop and 8 to Kopatych’s. The cases include a scooter, a torch, a watering can, radios and clocks. There are requests awaiting review, accepted, picked up, in repair, ready, returned and rejected, with customer details and timestamped notes. Each seeded case has a small generated PNG illustration of the item; these are synthetic fixtures, not real photographs.
+A fresh database gets 3 A requests and 8 B requests, covering all repair stages and an explained rejection. Each case has fictional contact/address details, timestamped notes and a generated PNG illustration. The pictures are synthetic fixtures, not real customer photographs.
 
-The script respects each plan’s ticket allowance and keeps existing records and edits. If some allowance is already used, it reports which samples were skipped. Running it again does not duplicate cases or add more visits. Basic can be full after seeding; use Plus to try adding a new request, or use an empty temporary container. No reset or delete command runs as part of seeding.
+Seeding preserves existing records and edits, respects plan limits and reports skipped samples. Running it again does not duplicate records or visits. Basic may be full afterwards; Plus normally has two free slots for trying customer submissions. No records are deleted or reset.
 
-The script also adds 12 fictional visits for A and 37 for B to demonstrate the 5/20 history retention difference. Existing totals are kept, and retained history is sorted by timestamp. Do not run this command on the fresh container used by the automated acceptance checks.
+The script adds 12 sample visits for A and 37 for B, keeping existing totals and the allowed recent history. Do not seed the fresh containers used for acceptance checks.
 
-The interface, seed data and dates are in English. For an existing database populated by the earlier Russian demo, run:
+For an earlier Russian demo database:
 
 ```sh
 docker exec cloud-work6-tickets python translate_demo.py
 ```
 
-This translates the known demo text without changing ticket IDs, statuses, event dates, images or counts. It is safe to repeat. Unrecognised Cyrillic text causes the transaction to stop rather than overwrite it. The legacy translation dictionary is only used for this explicit migration; fresh demo data is already English.
+This explicitly translates known demo text in place while keeping IDs, workflow state, dates, images and counts. It is safe to repeat. Unknown Cyrillic text stops the transaction instead of being overwritten. New seed data and both interfaces are already English.
 
-## Plans and demo credentials
+Seeded historical requests do not have customer tracking keys: they are staff demonstration records. Requests submitted through the new customer site receive their own key.
 
-| Organisation | Plan | Stored tickets | Photos per ticket | Recent website visits retained | Token |
-| --- | --- | --- | --- | --- | --- |
-| Pin’s Workshop (A) | basic | 3 | 1 | 5 | `demo-token-a` |
-| Kopatych’s Workshop (B) | plus | 10 | 3 | 20 | `demo-token-b` |
+## API and access checks
 
-Each photo can be up to 1 MiB, in PNG, JPEG or WebP format. Uploads use JSON with base64 data. The server checks the declared type, file signature, size and plan allowance. These are basic demo checks, not a complete image decoder or malware scanner.
+| Route | Access and result |
+| --- | --- |
+| `GET /`, `GET /staff` | Public HTML; API data still requires the relevant credential |
+| `GET /health` | Public health check |
+| `GET /workshops` | Public names, picture allowances and availability; no staff credentials or customer records |
+| `POST /customer/session` | Public selection of a listed workshop; returns a new random customer key |
+| `GET /customer/request` | Customer key: read the one linked request |
+| `GET /me` | Staff only: own workshop plan and usage |
+| `POST /tickets` | Staff: create for own workshop; unbound customer key: submit one request |
+| `GET /tickets` | Staff only: own workshop queue |
+| `GET /tickets/{id}` | Staff: own workshop; customer: only their one request |
+| `PATCH /tickets/{id}` | Staff only: update own request’s status with optional note |
+| `POST /tickets/{id}/photos` | Staff or customer with access to this request; before review and within allowance |
+| `GET /tickets/{id}/photos/{photo_id}` | Staff or customer with access to both the request and picture |
+| `GET /visits`, `POST /visits` | Staff only: own visit history, or record a diagnostic visit |
 
-The ticket limit counts every stored ticket, including returned and rejected ones. It does not reset each month. The next create request returns HTTP 409 without adding a record. Extra photos also return 409 without adding a photo. There is no delete operation or payment integration.
+Requests use `Authorization: Bearer <token>`. The public session endpoint accepts only a named workshop (`pin` or `kopatych`); the server maps it to the organisation. Later customer requests derive the organisation from the verified key, not a client-provided tenant ID. The session is atomically bound to its first created request. Only a SHA-256 hash of the random customer key is stored in SQLite.
 
-For website visits, the total counter keeps increasing while only the latest 5 or 20 timestamps are stored. Older timestamps are removed on the next visit. A visit means opening the authenticated demo workspace, including reloading the page with an active session. It does not mean a unique person. Refreshing the ticket list does not add a visit. This is a simple first-party counter called by the page, not a full analytics system.
+Customer keys cannot read plan or analytics data, list the workshop queue, change repair statuses or create a second request. Same-workshop customer isolation is enforced as well as A/B tenant isolation. Incorrect ownership returns 404 without exposing another request. Invalid credentials return 401 and attempts to use staff-only operations with a customer key return 403.
 
-## Workflow and API
+Staff requests derive the tenant from the configured token. Every tenant-data query includes that tenant. Write transactions protect allowance checks, session binding and status transitions against concurrent requests.
 
-Each new ticket stores a title, customer name, contact, pickup/return address, description, tenant ID and creation time. Photos and timestamped status updates are linked to it.
-
-The accepted route is:
+The repair route is:
 
 ```text
 submitted → accepted → picked_up → repairing → ready → returned
 ```
 
-Alternatively, `submitted → rejected` ends the request before pickup. Rejection requires a reason. Other updates can have a note. Skipping stages or changing a finished request returns 409. Photos can be added while a ticket is still `submitted`; photos are optional so a request can also be reviewed from its description.
+Or `submitted → rejected`, with a mandatory reason. Skipping stages or changing a finished request returns 409. Notes are customer-visible; there is no separate private staff-note field.
 
-| Method and path | Result |
-| --- | --- |
-| `GET /` | Demo page |
-| `GET /health` | Public health check |
-| `GET /me` | Own organisation, plan, limits and ticket usage |
-| `POST /tickets` | Submit a request; returns 201 |
-| `GET /tickets` | List own requests with history and photo metadata |
-| `GET /tickets/{id}` | Read own request |
-| `PATCH /tickets/{id}` | Update status, with optional `note` |
-| `POST /tickets/{id}/photos` | Attach a photo; returns 201 |
-| `GET /tickets/{id}/photos/{photo_id}` | Read own photo as base64 JSON |
-| `POST /visits` | Record one visit to own workshop page; returns 201 |
-| `GET /visits` | Own total visits and retained timestamps |
+## Example API requests
 
-All API routes other than health and the static page require `Authorization: Bearer <token>`.
-
-Create a request as A:
+Open a customer intake session:
 
 ```sh
-curl -i -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' -d '{"title":"Krosh scooter","customer":"Krosh","contact":"krosh@example.test","address":"Synthetic address: Daisy Valley 1","description":"The wheel is stuck. Please review before pickup."}' http://127.0.0.1:8080/tickets
+curl -i -H 'Content-Type: application/json' -d '{"workshop":"kopatych"}' http://127.0.0.1:8080/customer/session
 ```
 
-List B’s requests and check A’s usage:
+Copy its `token` into `CUSTOMER_KEY` below. Submit a request:
+
+```sh
+curl -i -H 'Authorization: Bearer CUSTOMER_KEY' -H 'Content-Type: application/json' -d '{"title":"Krosh scooter","customer":"Krosh","contact":"krosh@example.test","address":"Sample address: Daisy Valley 1","description":"The wheel is stuck. Please review before pickup."}' http://127.0.0.1:8080/tickets
+curl -i -H 'Authorization: Bearer CUSTOMER_KEY' http://127.0.0.1:8080/customer/request
+```
+
+Staff can inspect the receiving queue and accept a request. Replace `TICKET_ID` with the returned ID:
 
 ```sh
 curl -i -H 'Authorization: Bearer demo-token-b' http://127.0.0.1:8080/tickets
-curl -i -H 'Authorization: Bearer demo-token-a' http://127.0.0.1:8080/me
+curl -i -X PATCH -H 'Authorization: Bearer demo-token-b' -H 'Content-Type: application/json' -d '{"status":"accepted","note":"Can fix this. Pickup tomorrow morning."}' http://127.0.0.1:8080/tickets/TICKET_ID
+curl -i -H 'Authorization: Bearer CUSTOMER_KEY' http://127.0.0.1:8080/customer/request
 ```
 
-Copy the ID from a create response and replace `TICKET_ID`. Accept the request:
+For A, staff use `demo-token-a`, and a customer session uses `{"workshop":"pin"}`. Staff can also create requests directly through `POST /tickets` for the coursework API checks.
 
-```sh
-curl -i -X PATCH -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' -d '{"status":"accepted","note":"Can fix this; pickup agreed"}' http://127.0.0.1:8080/tickets/TICKET_ID
-```
-
-Then use `picked_up`, `repairing`, `ready` and `returned` in that order. To decline a new request instead, use `{"status":"rejected","note":"No suitable tools for this repair"}`.
-
-To upload a synthetic test photo, save its JSON body to a file:
+To attach a synthetic sample image before review:
 
 ```sh
 python3 - <<'PY'
 import json, runpy
 from pathlib import Path
-sample = runpy.run_path('tests/checks.py')['PHOTO']
-Path('/tmp/pin-photo.json').write_text(json.dumps(sample))
+Path('/tmp/daisy-photo.json').write_text(json.dumps(runpy.run_path('tests/checks.py')['PHOTO']))
 PY
-curl -i -H 'Authorization: Bearer demo-token-a' -H 'Content-Type: application/json' --data-binary @/tmp/pin-photo.json http://127.0.0.1:8080/tickets/TICKET_ID/photos
+curl -i -H 'Authorization: Bearer CUSTOMER_KEY' -H 'Content-Type: application/json' --data-binary @/tmp/daisy-photo.json http://127.0.0.1:8080/tickets/TICKET_ID/photos
 ```
-
-Do this while the ticket is still `submitted`. The test photo is a synthetic 1×1 PNG. To use your own demo image, replace its name, MIME type and base64 data; use fictional data only.
-
-A missing or unknown token returns 401. A ticket owned by another tenant returns the same 404 as an unknown ID. Photo endpoints check both the ticket owner and photo owner. The token selects the tenant on the server; sending a tenant ID cannot switch it. Database reads and writes are scoped to that tenant. Count-and-insert operations and status transitions use a SQLite write transaction so concurrent requests cannot exceed allowances or skip stages.
 
 ## Repeat the checks
 
-The script requires a fresh database. Use a separate temporary container to keep your demo data:
+Each HTTP check script needs its own fresh container. The scripts save real requests/responses and actual results.
 
 ```sh
 docker run -d --name cloud-work6-check -p 127.0.0.1:18080:8080 cloud-work6-tickets:local
 curl http://127.0.0.1:18080/health
 BASE_URL=http://127.0.0.1:18080 python3 tests/checks.py
 docker rm -f cloud-work6-check
+
+docker run -d --name cloud-work6-customer-check -p 127.0.0.1:18081:8080 cloud-work6-tickets:local
+curl http://127.0.0.1:18081/health
+BASE_URL=http://127.0.0.1:18081 python3 tests/customer_checks.py
+docker rm -f cloud-work6-customer-check
 ```
 
-Wait for health to return `{"status":"ok"}` before running the script. A failed assertion exits with an error. Running the checks again requires a fresh container.
+Wait for each health endpoint to return `{"status":"ok"}` before its script. Failed assertions exit with an error. Do not run both scripts on the same populated database.
 
-Translation can be checked with `python3 tests/translation_check.py`. It uses a temporary legacy database and verifies state preservation.
+The temporary-database checks do not touch the demo:
 
-The seed can be checked independently without touching your demo database: `python3 tests/seed_check.py`. It uses temporary databases.
+```sh
+python3 tests/seed_check.py
+python3 tests/translation_check.py
+```
 
-Saved evidence:
+Evidence:
 
-- [Results with expected and actual outcomes](evidence/results.md).
-- [Full HTTP requests and responses](evidence/http-transcript.json), including the synthetic tokens and test PNG.
-- [Test container and image identifiers](evidence/container.json).
-- [Demo seeding checks](evidence/seed-check.json), [populated cases](evidence/demo-data.json) and [screenshot](evidence/browser-demo-data.jpg).
-- [Persistence check](evidence/persistence.json).
-- [Browser check](evidence/browser-check.md), [current English service](evidence/browser-english.jpg) and [English cases](evidence/browser-english-cases.jpg).
-- [English migration check](evidence/translation-check.json). Earlier screenshots are retained as historical evidence of the Russian prototype.
+- [8 tenant/workflow/allowance checks](evidence/results.md) and [full HTTP transcript](evidence/http-transcript.json).
+- [7 customer and permission checks](evidence/customer-results.json) and [customer HTTP transcript](evidence/customer-http-transcript.json).
+- [Container identities](evidence/container.json), [seed checks](evidence/seed-check.json) and [translation check](evidence/translation-check.json).
+- [Browser check](evidence/browser-check.md): [customer submission](evidence/browser-customer-submit.jpg), [staff desk](evidence/browser-staff-desk.jpg), [customer tracking](evidence/browser-customer-tracking.jpg).
+- [Storage persistence](evidence/persistence.json) and [customer tracking-key persistence](evidence/customer-persistence.json). Earlier screenshots in this directory are historical, including the former combined staff/customer prototype.
 
-See [submission-readiness.md](submission-readiness.md) for the requirement-by-requirement check and remaining submission items.
+## Implementation changes and submission status
 
-## Implementation changes and remaining submission item
+The initial title-only API was extended after the supplied workflow notes: customer details, pictures, acceptance/rejection, pickup and return, status history and visit history were added. The former combined page has now been replaced by a public customer site and a separate staff desk. Customer keys are scoped to a single request, and only staff can change repair stages. The selected plans differ in requests, pictures and retained visits.
 
-The first prototype only created and closed title-only tickets. After the user described the remote repair workflow, it was extended with customer/contact/address fields, descriptions, photo uploads, acceptance or rejection, pickup and return stages, status history, a browser page and visit statistics. Plans now differ in photo storage and retained visit history as well as the number of stored requests. The selected implementation limits are listed above.
+The independently authored 1–2 page Practical Work 5 brief, its diagram and three acceptance checks are still required. Final comparison with that brief remains pending. See [submission-readiness.md](submission-readiness.md).
 
-The independently authored Practical Work 5 brief is still needed for the combined submission. The user has supplied rough notes, but the repository does not claim they are a finished 1–2 page design brief with its diagram and acceptance checks. A comparison with that final brief remains to be done.
-
-This demo uses the same workshop token for customer and workshop actions. It does not implement separate customer accounts or staff roles. Test tokens are visible in the demo and hard-coded for local coursework. The page is served by Python’s standard HTTP server. It is meant to run locally, not as a public production service.
+Staff credentials are preconfigured test credentials and are displayed only on the teaching-demo staff sign-in page and in these instructions. Customer keys are bearer credentials: users need to keep them to track requests. This prototype has no customer accounts, key recovery, expiry or public-production hardening. It runs locally using Python’s standard HTTP server and SQLite. Payment integration is outside the assignment scope.
 
 Assignment: [Cloud Computing, Practical Works 5–6](https://github.com/KOLBEEV/CloudComputing/blob/main/Practical%20Work%205-6/Task.md).

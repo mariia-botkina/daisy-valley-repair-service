@@ -2,6 +2,8 @@
 import base64
 import binascii
 import json
+import hashlib
+import secrets
 import os
 import sqlite3
 from contextlib import contextmanager
@@ -16,6 +18,7 @@ NEXT = {'submitted': ['accepted', 'rejected'], 'accepted': ['picked_up'],
         'picked_up': ['repairing'], 'repairing': ['ready'], 'ready': ['returned'],
         'returned': [], 'rejected': []}
 MAX_PHOTO = 1024 * 1024
+WORKSHOPS = {'pin': 'A', 'kopatych': 'B'}
 
 
 def now():
@@ -57,6 +60,7 @@ def initialise():
             id INTEGER PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id),
             created_at TEXT NOT NULL);
         ''')
+        db.execute('CREATE TABLE IF NOT EXISTS customer_sessions (token_hash TEXT PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id), ticket_id TEXT REFERENCES tickets(id))')
         # Keep databases from the first, simpler prototype usable.
         additions = {'tenants': {'photo_limit': 'INTEGER NOT NULL DEFAULT 1',
                                 'visit_history_limit': 'INTEGER NOT NULL DEFAULT 5',
@@ -75,7 +79,7 @@ def initialise():
         db.execute("UPDATE tickets SET status='returned' WHERE status='closed'")
 
 
-def ticket_view(db, row):
+def ticket_view(db, row, customer=False):
     ticket = dict(row)
     ticket.pop('tenant_id')
     args = (row['tenant_id'], row['id'])
@@ -83,8 +87,17 @@ def ticket_view(db, row):
         'SELECT id,name,mime_type,length(content) AS bytes FROM photos WHERE tenant_id=? AND ticket_id=? ORDER BY rowid', args)]
     ticket['history'] = [dict(r) for r in db.execute(
         'SELECT status,note,created_at FROM events WHERE tenant_id=? AND ticket_id=? ORDER BY id', args)]
-    ticket['next_statuses'] = NEXT[row['status']]
+    workshop = db.execute('SELECT name,photo_limit FROM tenants WHERE id=?', (row['tenant_id'],)).fetchone()
+    ticket['workshop'] = workshop['name']
+    ticket['photo_limit'] = workshop['photo_limit']
+    ticket['next_statuses'] = [] if customer else NEXT[row['status']]
     return ticket
+
+
+def record_visit(db, tenant, limit):
+    db.execute('INSERT INTO visits (tenant_id,created_at) VALUES (?,?)', (tenant, now()))
+    db.execute('UPDATE tenants SET total_visits=total_visits+1 WHERE id=?', (tenant,))
+    db.execute('DELETE FROM visits WHERE tenant_id=? AND id NOT IN (SELECT id FROM visits WHERE tenant_id=? ORDER BY created_at DESC,id DESC LIMIT ?)', (tenant, tenant, limit))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -112,21 +125,73 @@ class Handler(BaseHTTPRequestHandler):
     def handle_api(self):
         path = self.path.split('?', 1)[0].rstrip('/') or '/'
         method = self.command
-        if method == 'GET' and path == '/':
-            body = Path(__file__).with_name('index.html').read_bytes()
+        assets = {'/': ('index.html', 'text/html; charset=utf-8'),
+                  '/staff': ('staff.html', 'text/html; charset=utf-8'),
+                  '/ui.css': ('ui.css', 'text/css; charset=utf-8'),
+                  '/ui.js': ('ui.js', 'text/javascript; charset=utf-8'),
+                  '/customer.js': ('customer.js', 'text/javascript; charset=utf-8'),
+                  '/staff.js': ('staff.js', 'text/javascript; charset=utf-8')}
+        if method == 'GET' and path in assets:
+            filename, mime = assets[path]
+            body = Path(__file__).with_name(filename).read_bytes()
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Type', mime)
             self.send_header('Content-Length', str(len(body)))
+            self.send_header('Cache-Control', 'no-store')
             self.end_headers()
             self.wfile.write(body)
             return
+        if path == '/workshops' and method == 'GET':
+            with connect() as db:
+                directory = []
+                for slug, tenant_id in WORKSHOPS.items():
+                    plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant_id,)).fetchone()
+                    used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant_id,)).fetchone()[0]
+                    directory.append({'slug': slug, 'name': plan['name'], 'photo_limit': plan['photo_limit'],
+                                      'accepting_requests': used < plan['allowance']})
+            return self.reply(200, {'workshops': directory})
+        if path == '/customer/session' and method == 'POST':
+            data = self.body()
+            if data is None:
+                return
+            if set(data) != {'workshop'} or not isinstance(data['workshop'], str) or data['workshop'] not in WORKSHOPS:
+                return self.reply(400, {'error': 'choose_a_listed_workshop'})
+            tenant_id = WORKSHOPS[data['workshop']]
+            secret = secrets.token_urlsafe(32)
+            with connect() as db:
+                db.execute('BEGIN IMMEDIATE')
+                plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant_id,)).fetchone()
+                used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant_id,)).fetchone()[0]
+                if used >= plan['allowance']:
+                    return self.reply(409, {'error': 'workshop_not_accepting_requests'})
+                db.execute('INSERT INTO customer_sessions (token_hash,tenant_id) VALUES (?,?)',
+                           (hashlib.sha256(secret.encode()).hexdigest(), tenant_id))
+                record_visit(db, tenant_id, plan['visit_history_limit'])
+                db.commit()
+            return self.reply(201, {'token': secret, 'workshop': {'name': plan['name'], 'slug': data['workshop'], 'photo_limit': plan['photo_limit']}})
         if method == 'GET' and path == '/health':
             return self.reply(200, {'status': 'ok'})
         auth = self.headers.get('Authorization', '')
-        tenant = TOKENS.get(auth[7:]) if auth.startswith('Bearer ') else None
-        if tenant is None:
-            return self.reply(401, {'error': 'invalid_token'})
+        secret = auth[7:] if auth.startswith('Bearer ') else ''
+        tenant = TOKENS.get(secret)
+        customer_session = None
         with connect() as db:
+            if tenant is None and secret:
+                customer_session = db.execute('SELECT * FROM customer_sessions WHERE token_hash=?',
+                                              (hashlib.sha256(secret.encode()).hexdigest(),)).fetchone()
+                if customer_session:
+                    tenant = customer_session['tenant_id']
+            if tenant is None:
+                return self.reply(401, {'error': 'invalid_token'})
+            is_customer = customer_session is not None
+            if is_customer and (path in ('/me', '/visits') or method == 'PATCH' or (path == '/tickets' and method == 'GET')):
+                return self.reply(403, {'error': 'staff_access_required'})
+            if path == '/customer/request':
+                if not is_customer:
+                    return self.reply(403, {'error': 'customer_tracking_key_required'})
+                if method != 'GET' or not customer_session['ticket_id']:
+                    return self.reply(404, {'error': 'ticket_not_found'})
+                path = '/tickets/' + customer_session['ticket_id']
             plan = db.execute('SELECT * FROM tenants WHERE id=?', (tenant,)).fetchone()
             if path == '/me' and method == 'GET':
                 count = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]
@@ -157,6 +222,10 @@ class Handler(BaseHTTPRequestHandler):
                     if set(data) != set(fields) or any(not isinstance(data[k], str) or not 1 <= len(data[k].strip()) <= size for k, size in fields.items()):
                         return self.reply(400, {'error': 'required_text_fields', 'fields_and_max_lengths': fields})
                     db.execute('BEGIN IMMEDIATE')
+                    if is_customer:
+                        bound = db.execute('SELECT ticket_id FROM customer_sessions WHERE token_hash=?', (customer_session['token_hash'],)).fetchone()[0]
+                        if bound is not None:
+                            return self.reply(409, {'error': 'one_request_per_tracking_key'})
                     used = db.execute('SELECT COUNT(*) FROM tickets WHERE tenant_id=?', (tenant,)).fetchone()[0]
                     if used >= plan['allowance']:
                         return self.reply(409, {'error': 'plan_limit_reached', 'limit': plan['allowance'], 'used': used})
@@ -164,17 +233,19 @@ class Handler(BaseHTTPRequestHandler):
                     db.execute('INSERT INTO tickets (id,tenant_id,title,status,customer,contact,address,description,created_at) VALUES (?,?,?,?,?,?,?,?,?)',
                                (ticket_id, tenant, data['title'].strip(), 'submitted', data['customer'].strip(), data['contact'].strip(), data['address'].strip(), data['description'].strip(), stamp))
                     db.execute('INSERT INTO events (tenant_id,ticket_id,status,note,created_at) VALUES (?,?,?,?,?)', (tenant, ticket_id, 'submitted', '', stamp))
+                    if is_customer:
+                        db.execute('UPDATE customer_sessions SET ticket_id=? WHERE token_hash=?', (ticket_id, customer_session['token_hash']))
                     db.commit()
-                    return self.reply(201, ticket_view(db, db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()))
+                    return self.reply(201, ticket_view(db, db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone(), customer=is_customer))
             parts = path.strip('/').split('/')
             if len(parts) in (2, 3, 4) and parts[0] == 'tickets':
                 ticket_id = parts[1]
                 row = db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()
-                if row is None:
+                if row is None or (is_customer and customer_session['ticket_id'] != ticket_id):
                     return self.reply(404, {'error': 'ticket_not_found'})
                 if len(parts) == 2:
                     if method == 'GET':
-                        return self.reply(200, ticket_view(db, row))
+                        return self.reply(200, ticket_view(db, row, customer=is_customer))
                     if method == 'PATCH':
                         data = self.body()
                         if data is None:
@@ -192,7 +263,7 @@ class Handler(BaseHTTPRequestHandler):
                         db.execute('UPDATE tickets SET status=? WHERE id=? AND tenant_id=?', (data['status'], ticket_id, tenant))
                         db.execute('INSERT INTO events (tenant_id,ticket_id,status,note,created_at) VALUES (?,?,?,?,?)', (tenant, ticket_id, data['status'], note, now()))
                         db.commit()
-                        return self.reply(200, ticket_view(db, db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone()))
+                        return self.reply(200, ticket_view(db, db.execute('SELECT * FROM tickets WHERE id=? AND tenant_id=?', (ticket_id, tenant)).fetchone(), customer=is_customer))
                 if len(parts) >= 3 and parts[2] == 'photos':
                     if len(parts) == 3 and method == 'POST':
                         data = self.body()

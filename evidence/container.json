@@ -1,15 +1,32 @@
 {
-  "container_id": "839672b2cc9ac56b46dde4848b0f73cc6070d331e115c13e831326f247977bef",
-  "image_id": "sha256:5942c56c705d02d75a3ea2ef5b9b42033ec8d8ce7f64aca7eb47538076dfb0dd",
-  "image": "cloud-work6-tickets:local",
-  "created": "2026-11-28T12:02:44.940423838Z",
-  "status": "running",
-  "ports": {
-    "8080/tcp": [
-      {
-        "HostIp": "127.0.0.1",
-        "HostPort": "18080"
-      }
-    ]
+  "staff_checks": {
+    "container_id": "c2de97f7fd2bf8e33d1655485772b7218a7c75478965c970f2d97257dd35c88d",
+    "image_id": "sha256:8f7684bac15629bd936235cdf75ecd444eb7120c2a2fc379c301c42b186f4602",
+    "image": "cloud-work6-tickets:local",
+    "created": "2026-11-28T12:22:31.218925095Z",
+    "status": "running",
+    "ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18080"
+        }
+      ]
+    }
+  },
+  "customer_checks": {
+    "container_id": "87bc2224b55f70edb7f300ea2ac7f78609e679c4e797ed62234318238227a035",
+    "image_id": "sha256:8f7684bac15629bd936235cdf75ecd444eb7120c2a2fc379c301c42b186f4602",
+    "image": "cloud-work6-tickets:local",
+    "created": "2026-11-28T12:27:27.684316094Z",
+    "status": "running",
+    "ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18081"
+        }
+      ]
+    }
   }
 }
